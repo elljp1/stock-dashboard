@@ -5082,3 +5082,43 @@ whether HOOD's calibration ceiling ever settles back from 1.15; whether JPM's hi
 weakest among the liquid names as `n` grows further. This sandbox's Yahoo block is unchanged - still
 can only grade and test against the cloud-refreshed build, not fetch fresh data or validate a code
 change end-to-end itself.
+
+## 2026-11-28 (Sat) — Saturday; markets closed, no new session; stats unchanged from Friday; no code change
+
+**Today's data situation.** Ran `fetch_data.py` as instructed. This sandbox's own Python install had
+also been switched to a version missing pandas/numpy/ephem (an environment mix-up unrelated to the
+dashboard's code), which I fixed first so the script could even run. Once fixed, `fetch_data.py` hit
+the same recurring sandbox restriction as every prior review - the network gateway returned an
+immediate "403 Forbidden (agent proxy: no rule or network setting allows this host)" on every
+outbound request to Yahoo's chart API, for all 12 tickers and the pre/post-market quotes. No raw
+per-ticker CSVs exist locally (gitignored by design), so `analyze.py` correctly refused with
+"Incomplete analysis; retaining last published dashboard" and nothing was overwritten locally. It's
+also Saturday, so there was no new trading session to react to regardless - the live dashboard is
+already current from Friday's automatic GitHub Actions refresh (commit 5d11d41, 11:13pm UTC).
+`coherence_check.py` passed cleanly (12/12 tickers), `anomaly_audit.py` reported zero anomalies, all
+147 `pytest` cases (14 subtests) passed, and the full Node/JS test suite (`smoke_test.js`,
+`reliability_test.js`, `pin_test.js`, `hilo_refresh_test.js`, `ui_layout_test.js`, `scheduler_test.mjs`)
+all passed.
+
+**Grades reviewed.** Weighting each ticker's `trackRecord` by its own sample size gives a combined
+11.7% hit rate within 2 days and 15.3% within 3 days across the same 700 resolved predictions as
+Friday - unchanged, as expected with no new trading session. Per-ticker figures are all identical to
+Friday's review: HOOD still pinned at its calibration ceiling (`priceCalibHigh` 1.15, n=78); JPM still
+the weakest liquid name (hit2 8%, hit3 13%, n=92); NVDA still the weakest name overall (hit2 4%, hit3
+7%, n=56); META holds its freshly-confirmed sample at n=14; SPCX unchanged at n=16. No open
+real-money trades (`real_trades.json` unchanged, last closed TSLA 9/11); `SPREAD_JOURNAL.md`'s newest
+entries (#121-123, HOOD/META puts, logged 11/24-11/25) remain voided from last week with nothing new
+added today since the market is shut.
+
+**What changed and why.** No code change. Nothing in the grades moved today because there was no new
+data to move them - the sandbox's data situation is a known, already-diagnosed limitation (not a new
+bug), and none of the standing watch items (HOOD's calibration ceiling, JPM's weak hit rate, NVDA's
+weak hit rate) have a fresh data point to extend their persistence past Friday's count. Honesty
+features (hit-rate displays, random-control comparisons, the grading itself, the coherence gate) are
+untouched. `tickers.txt` is untouched.
+
+**Watch next:** same items as Friday - whether HOOD's calibration ceiling ever settles back from 1.15;
+whether JPM's hit rate stays the weakest among the liquid names as `n` grows; whether NVDA's hit rate
+ever climbs off its weak 4%/7% floor; and whether META's freshly-confirmed trackRecord holds up as its
+small n=14 sample grows. This sandbox's Yahoo block is unchanged - still can only grade and test
+against the cloud-refreshed build, not fetch fresh data or validate a code change end-to-end itself.
