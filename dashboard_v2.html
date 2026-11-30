@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<title>Turns</title>
+<script src="data.js"></script>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#14171c; --dim:#5d6673; --faint:#8a929e; --line:#e3e6eb; --soft:#eef0f3;
+  --up:#13804a; --upbg:#e6f4ec; --dn:#c4322b; --dnbg:#fbe9e7; --acc:#2f5fd0; --accbg:#e8eefb; --warn:#9a6200; --warnbg:#fdf3df;
+  --proj:#7a5cc9;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1116; --card:#171b22; --ink:#e8ebf0; --dim:#9aa3b0; --faint:#6c7582; --line:#262c36; --soft:#1e232b;
+    --up:#3fbf7f; --upbg:#14271d; --dn:#f0675e; --dnbg:#2c1715; --acc:#7da2ff; --accbg:#1a2340; --warn:#e3a93b; --warnbg:#2a210f;
+    --proj:#a68cf0;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1116; --card:#171b22; --ink:#e8ebf0; --dim:#9aa3b0; --faint:#6c7582; --line:#262c36; --soft:#1e232b;
+  --up:#3fbf7f; --upbg:#14271d; --dn:#f0675e; --dnbg:#2c1715; --acc:#7da2ff; --accbg:#1a2340; --warn:#e3a93b; --warnbg:#2a210f;
+  --proj:#a68cf0;
+}
+*{box-sizing:border-box}
+html,body{margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%; font-variant-numeric:tabular-nums}
+#pinGate{background:var(--bg)!important}
+#pinGate div:first-child{color:var(--ink)!important}
+#pinGate input{background:var(--card); color:var(--ink); border-color:var(--line)!important}
+.wrap{max-width:560px; margin:0 auto; padding:max(12px,env(safe-area-inset-top)) 16px 40px}
+header{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:2px 0 12px}
+header h1{font-size:22px; margin:0; letter-spacing:-.3px}
+.pill{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--dim);
+  background:var(--card); border:1px solid var(--line); border-radius:999px; padding:5px 10px; white-space:nowrap}
+.pill .dot{width:7px; height:7px; border-radius:50%; background:var(--faint)}
+.pill.open .dot{background:var(--up)} .pill.pre .dot{background:var(--warn)}
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px}
+.eyebrow{font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin-bottom:6px}
+/* action card */
+#act h2{font-size:20px; margin:0 0 4px; letter-spacing:-.2px}
+#act .sub{color:var(--dim); font-size:14px}
+#act.go{border-color:var(--acc); box-shadow:0 0 0 3px var(--accbg)}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin-top:10px; font-size:14px}
+.kv dt{color:var(--dim)} .kv dd{margin:0; font-weight:600}
+.next{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:10px; padding-top:10px; border-top:1px solid var(--line); font-size:14px}
+/* trust */
+#trust{display:flex; gap:10px; align-items:flex-start; background:var(--warnbg); border-color:transparent}
+#trust b{color:var(--warn)}
+#trust .t{font-size:13.5px; color:var(--ink)}
+#trust .meter{flex:none; width:44px; text-align:center; font-weight:800; font-size:18px; color:var(--warn); line-height:1.1}
+#trust .meter small{display:block; font-size:10px; font-weight:700; color:var(--dim)}
+/* board */
+.board{padding:4px 0}
+.row{display:grid; grid-template-columns:62px 1fr 76px; align-items:center; gap:10px; padding:11px 14px; cursor:pointer;
+  border-top:1px solid var(--line); -webkit-tap-highlight-color:transparent}
+.row:first-child{border-top:0}
+.row:focus-visible{outline:2px solid var(--acc); outline-offset:-2px; border-radius:10px}
+.tk{font-weight:800; font-size:15px}
+.tk small{display:block; font-weight:600; font-size:12.5px; color:var(--dim)}
+.turn{min-width:0}
+.turn .l1{font-weight:700; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.turn .l2{font-size:12.5px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.hi{color:var(--up)} .lo{color:var(--dn)}
+.tag{display:inline-block; font-size:11px; font-weight:800; border-radius:6px; padding:1px 6px; margin-right:6px; vertical-align:1px}
+.tag.hi{background:var(--upbg)} .tag.lo{background:var(--dnbg)}
+.tag.now{background:var(--accbg); color:var(--acc)}
+.spark{width:76px; height:34px; display:block}
+.detail{padding:0 14px 14px; border-top:1px dashed var(--line); display:none}
+.detail.on{display:block}
+.detail h3{font-size:13px; margin:14px 0 6px; color:var(--dim); font-weight:700}
+.big{width:100%; height:auto; display:block; margin-top:10px}
+table{width:100%; border-collapse:collapse; font-size:14px}
+td{padding:6px 0; border-top:1px solid var(--line)} tr:first-child td{border-top:0}
+td.r{text-align:right; font-weight:700}
+.today{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.today div{background:var(--soft); border-radius:10px; padding:8px 10px}
+.today b{display:block; font-size:18px}
+.today span{font-size:12.5px; color:var(--dim)}
+.plan{font-size:14px; background:var(--soft); border-radius:10px; padding:9px 10px}
+.rel{font-size:13.5px; color:var(--dim)}
+.rel b{color:var(--ink)}
+.more{width:100%; background:none; border:0; border-top:1px solid var(--line); color:var(--acc); font:inherit; font-weight:600; padding:11px; cursor:pointer}
+footer{display:flex; justify-content:space-between; align-items:center; gap:10px; color:var(--faint); font-size:12.5px; margin-top:6px}
+footer a{color:var(--acc); font-weight:600; text-decoration:none; white-space:nowrap}
+.note{font-size:12px; color:var(--faint); margin-top:8px}
+@media (max-width:360px){ .row{grid-template-columns:56px 1fr 72px} .spark{width:72px} }
+</style>
+</head>
+<body>
+<!-- PIN gate: keeps casual visitors out. The page is still a public static
+     site, so this is a privacy curtain, not bank-grade security. -->
+<div id="pinGate" style="position:fixed; inset:0; z-index:99999; background:#f7f8fa;
+     display:flex; align-items:center; justify-content:center; flex-direction:column; gap:14px">
+  <div style="font-size:22px; font-weight:700; color:#1a1a2e">Stock Timing Dashboard</div>
+  <div style="color:#667; font-size:14px">Enter PIN to continue</div>
+  <input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="8" autofocus aria-label="PIN"
+         style="font-size:26px; letter-spacing:10px; text-align:center; width:170px; padding:10px;
+                border:2px solid #c9d2e0; border-radius:10px" />
+  <button id="pinGo" style="font-size:16px; padding:10px 34px; border:0; border-radius:10px;
+          background:#2563eb; color:#fff; font-weight:600; cursor:pointer">Unlock</button>
+  <div id="pinMsg" style="color:#c0392b; font-size:13px; min-height:18px"></div>
+</div>
+<script>
+(function(){
+  var GATE_H = "2810766e5bc11ad77d69d4d28fe5cf6b8033c67e2e6ec2237b029f6855436885";
+  var DAYS = 30;
+  function sha256(str){
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(b){
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+  function open_(){ var g = document.getElementById("pinGate"); if(g) g.remove(); }
+  // This script runs before the dashboard's storage helper is initialized.
+  // Read both stores directly so reloads restore a successful unlock.
+  var stores = ["localStorage", "sessionStorage"];
+  var remembered = stores.some(function(name){
+    try {
+      var saved = JSON.parse(window[name].getItem("pinOk") || "null");
+      var age = saved && Date.now() - saved.t;
+      return saved && saved.h === GATE_H && Number.isFinite(saved.t) &&
+        age >= 0 && age < DAYS*864e5;
+    } catch(e){ return false; }
+  });
+  if(remembered){ open_(); return; }
+  var attempt = 0;
+  function tryPin(explicit){
+    var field = document.getElementById("pinIn");
+    if(!field) return;
+    var v = (field.value || "").trim(), current = ++attempt;
+    if(!v) return;
+    sha256("stk-dash-2026|" + v).then(function(h){
+      // An earlier hash must not clear or unlock a newer input.
+      if(current !== attempt || !field.isConnected || field.value.trim() !== v) return;
+      if (h === GATE_H){
+        stores.forEach(function(name){
+          try { window[name].setItem("pinOk", JSON.stringify({h:h, t:Date.now()})); } catch(e){}
+        });
+        open_();
+      } else if(explicit) {
+        document.getElementById("pinMsg").textContent = "Wrong PIN";
+        field.value = "";
+        field.focus({preventScroll:true});
+      }
+    }).catch(function(){
+      if(current === attempt && field.isConnected)
+        document.getElementById("pinMsg").textContent = "PIN verification unavailable. Please reload and try again.";
+    });
+  }
+  document.getElementById("pinGo").addEventListener("click", function(){tryPin(true);});
+  document.getElementById("pinIn").addEventListener("input", function(){
+    document.getElementById("pinMsg").textContent = "";
+    tryPin(false);
+  });
+  document.getElementById("pinIn").addEventListener("keydown", function(e){
+    if (e.key === "Enter") { e.preventDefault(); tryPin(true); }
+  });
+  function focusPin(){
+    var i = document.getElementById("pinIn");
+    if(i && document.activeElement !== document.getElementById("pinGo"))
+      i.focus({preventScroll:true});
+  }
+  focusPin();
+  document.addEventListener("DOMContentLoaded", focusPin, {once:true});
+  requestAnimationFrame(focusPin);
+  window.addEventListener("load", focusPin, {once:true});
+  window.addEventListener("pageshow", focusPin);
+  window.addEventListener("focus", focusPin);
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden) focusPin();
+  });
+  // If browser focus lands on the page, typing digits still enters the PIN.
+  document.addEventListener("keydown", function(e){
+    var field = document.getElementById("pinIn");
+    if(!field || e.target === field || e.ctrlKey || e.metaKey || e.altKey ||
+       e.isComposing || !/^[0-9]$/.test(e.key)) return;
+    e.preventDefault();
+    field.focus({preventScroll:true});
+    if(field.value.length < field.maxLength){
+      field.setRangeText(e.key, field.selectionStart, field.selectionEnd, "end");
+      field.dispatchEvent(new Event("input", {bubbles:true}));
+    }
+  });
+  // Mobile browsers may require a gesture to open the keyboard. Tapping the
+  // gate background also focuses the field, without targeting the small box.
+  document.getElementById("pinGate").addEventListener("click", function(e){
+    if(e.target !== document.getElementById("pinGo")) focusPin();
+  });
+})();
+</script>
+<div class="wrap">
+  <header>
+    <h1>Turns</h1>
+    <span id="mkt" class="pill"><span class="dot"></span><span id="mktTxt">…</span></span>
+  </header>
+
+  <section id="act" class="card" aria-live="polite"></section>
+  <section id="trust" class="card"></section>
+
+  <section class="card board" aria-label="Next turn by stock">
+    <div class="eyebrow" style="padding:8px 14px 0">Next turn</div>
+    <div id="board"></div>
+    <button id="moreBtn" class="more" type="button" aria-expanded="false">More tickers</button>
+    <div id="boardMore" hidden></div>
+  </section>
+
+  <footer>
+    <span id="asof"></span>
+    <a href="https://claude.ai/artifact/83B9JeJriS85QcGxh2FBGR" target="_blank" rel="noopener">My trades ↗</a>
+  </footer>
+  <div class="note">Projections only. Premiums and strikes are confirmed at the broker before any order.</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const D = (typeof DATA_ALL !== "undefined") ? DATA_ALL : {};
+const MAIN = ["GOOGL","HOOD","TSLA","QQQ","META"];
+const NAME = {"GC=F":"GOLD"};
+const HOLIDAYS = new Set(["2026-11-26","2026-12-25","2027-01-01","2027-01-18","2027-02-15","2027-03-26","2027-05-31","2027-06-18","2027-07-05","2027-09-06","2027-11-25","2027-12-24"]);
+const HALF = new Set(["2026-11-27","2026-12-24","2027-11-26"]);
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- time (Eastern) ---------- */
+function etNow(){
+  const p = new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"short"}).formatToParts(new Date());
+  const g = t => (p.find(x => x.type === t) || {}).value;
+  return {iso:`${g("year")}-${g("month")}-${g("day")}`, min:(+g("hour"))*60 + (+g("minute")), wd:g("weekday")};
+}
+const toDate = iso => new Date(iso + "T12:00:00Z");
+const isoOf = d => d.toISOString().slice(0,10);
+function isTradingDay(iso){ const w = toDate(iso).getUTCDay(); return w !== 0 && w !== 6 && !HOLIDAYS.has(iso); }
+function nextTradingDay(iso){ let d = toDate(iso); do { d = new Date(d.getTime() + 864e5); } while(!isTradingDay(isoOf(d))); return isoOf(d); }
+function tradingDaysBetween(a, b){ // sessions from a (exclusive) to b (inclusive); negative if b < a
+  if (a === b) return 0;
+  const sign = b > a ? 1 : -1; let n = 0, d = toDate(a);
+  const step = sign * 864e5;
+  while (isoOf(d) !== b && n < 400){ d = new Date(d.getTime() + step); if (isTradingDay(isoOf(d))) n += sign; }
+  return n;
+}
+function marketState(now){
+  if (!isTradingDay(now.iso)) return {cls:"", txt:"Closed · opens " + shortDay(nextTradingDay(now.iso))};
+  const close = HALF.has(now.iso) ? 13*60 : 16*60;
+  if (now.min < 4*60) return {cls:"", txt:"Closed · opens 9:30a"};
+  if (now.min < 9*60+30) return {cls:"pre", txt:"Pre-market · opens 9:30a"};
+  if (now.min < close) return {cls:"open", txt:"Open · closes " + (close === 13*60 ? "1:00p" : "4:00p")};
+  return {cls:"", txt:"Closed · opens " + shortDay(nextTradingDay(now.iso))};
+}
+const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function shortDay(iso){ const d = toDate(iso); return `${DOW[d.getUTCDay()]} ${d.getUTCMonth()+1}/${d.getUTCDate()}`; }
+function whenWord(iso, now){
+  if (iso === now.iso) return "today";
+  if (iso === nextTradingDay(now.iso)) return isTradingDay(now.iso) ? "tomorrow" : "next session";
+  const n = tradingDaysBetween(now.iso, iso);
+  return n > 0 ? `in ${n} sessions` : `${-n} sessions ago`;
+}
+/* "Saturn 2:07-2:54 PM; Saturn 2:55-3:42 PM" -> "2:07–2:54p" (first window) */
+function clock(t){
+  if (!t) return "";
+  const first = String(t).split(";")[0].replace(/^[A-Za-z ]*?(?=\d)/, "").replace(/\s*ET\b/,"").trim();
+  const m = first.match(/^(\d{1,2}:\d{2})(?:\s*-\s*(\d{1,2}:\d{2}))?\s*(AM|PM)?/i);
+  if (!m) return first;
+  const ap = m[3] ? m[3][0].toLowerCase() : "";
+  return m[2] ? `${m[1]}–${m[2]}${ap}` : `${m[1]}${ap}`;
+}
+const money = v => v == null || isNaN(v) ? "—" : "$" + (v >= 1000 ? v.toLocaleString("en-US",{maximumFractionDigits:0}) : v.toFixed(2));
+const pct = v => (v > 0 ? "+" : "") + v.toFixed(1) + "%";
+
+/* ---------- the trade rule ---------- */
+function setupFor(t, now){
+  const x = D[t]; const legs = (x && x.outlook && x.outlook.legs) || [];
+  if (!legs.length) return null;
+  const d = legs[0], e = legs[1] || null;
+  const soon = d.isoDate === now.iso || d.isoDate === nextTradingDay(now.iso) ||
+               (d.isoDate < now.iso && false);
+  const kind = d.type === "low" ? "put" : "call";
+  // strike: lowest LOW (puts) / highest HIGH (calls) projected through the exit turn
+  // expiry: first weekly (Friday) at least 2 sessions after the exit turn
+  let exp = e ? e.isoDate : d.isoDate; for (let i = 0; i < 2; i++) exp = nextTradingDay(exp);
+  while (toDate(exp).getUTCDay() !== 5) exp = isoOf(new Date(toDate(exp).getTime() + 864e5));
+  const same = legs.filter(l => l.isoDate <= exp && l.type === d.type).map(l => l.price);
+  const strike = kind === "put" ? Math.min(...same) : Math.max(...same);
+  return {t, d, e, soon, kind, strike, exp};
+}
+
+/* ---------- charts (SVG) ---------- */
+function chartSVG(t, opt){
+  const x = D[t]; if (!x || !x.chart) return "";
+  const W = opt.w, H = opt.h, padL = opt.labels ? 6 : 1, padR = opt.labels ? 52 : 3, padT = opt.labels ? 16 : 3, padB = opt.labels ? 18 : 3;
+  const n = opt.days, closes = x.chart.closes.slice(-n), dates = x.chart.dates.slice(-n);
+  const last = dates[dates.length-1];
+  const legs = ((x.outlook && x.outlook.legs) || []).slice(0, opt.labels ? 3 : 2);
+  const fut = legs.map(l => ({...l, k: Math.max(1, tradingDaysBetween(last, l.isoDate))}));
+  const bands = opt.labels ? (x.turnBands || []).filter(b => fut.some(f => f.isoDate === b.isoDate)) : [];
+  const span = closes.length - 1 + (fut.length ? fut[fut.length-1].k : 0);
+  const ys = closes.concat(fut.map(f => f.price), x.price ? [x.price] : []);
+  let lo = Math.min(...ys), hi = Math.max(...ys); const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const X = i => padL + (W - padL - padR) * (i / Math.max(1, span));
+  const Y = v => padT + (H - padT - padB) * (1 - (v - lo) / (hi - lo));
+  let s = `<svg class="${opt.cls}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc((NAME[t]||t) + " recent closes and projected turns")}">`;
+  if (opt.labels){
+    for (let g = 0; g < 4; g++){ const v = lo + (hi - lo) * (g + .5) / 4;
+      s += `<line x1="${padL}" x2="${W-padR}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)" stroke-width="1"/>` +
+           `<text x="${W-padR+6}" y="${(Y(v)+4).toFixed(1)}" font-size="11" fill="var(--faint)">${money(v)}</text>`; }
+    const xNow = X(closes.length-1);
+    s += `<line x1="${xNow}" x2="${xNow}" y1="${padT}" y2="${H-padB}" stroke="var(--line)" stroke-dasharray="2 3"/>`;
+    s += `<text x="${padL}" y="${H-4}" font-size="11" fill="var(--faint)">${shortDay(dates[0]).slice(4)}</text>`;
+    s += `<text x="${xNow}" y="${H-4}" font-size="11" fill="var(--faint)" text-anchor="middle">now</text>`;
+    bands.forEach(b => { const f = fut.find(f => f.isoDate === b.isoDate); const xx = X(closes.length-1+f.k);
+      s += `<rect x="${(xx-4).toFixed(1)}" width="8" y="${Y(b.hi).toFixed(1)}" height="${Math.max(2, Y(b.lo)-Y(b.hi)).toFixed(1)}" rx="4" fill="var(--soft)"/>`; });
+  }
+  const pts = closes.map((c,i) => `${X(i).toFixed(1)},${Y(c).toFixed(1)}`).join(" ");
+  s += `<polyline points="${pts}" fill="none" stroke="var(--ink)" stroke-width="${opt.labels?1.6:1.3}" stroke-linejoin="round" opacity=".85"/>`;
+  if (fut.length){
+    const p0 = `${X(closes.length-1).toFixed(1)},${Y(x.price || closes[closes.length-1]).toFixed(1)}`;
+    const pp = fut.map(f => `${X(closes.length-1+f.k).toFixed(1)},${Y(f.price).toFixed(1)}`);
+    s += `<polyline points="${[p0].concat(pp).join(" ")}" fill="none" stroke="var(--proj)" stroke-width="${opt.labels?1.6:1.3}" stroke-dasharray="4 3"/>`;
+    const placed = [];
+    fut.forEach((f,i) => { const cx = X(closes.length-1+f.k), cy = Y(f.price), col = f.type === "high" ? "var(--up)" : "var(--dn)";
+      s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${opt.labels?4.5:2.6}" fill="var(--card)" stroke="${col}" stroke-width="2"/>`;
+      if (opt.labels){
+        let above = f.type === "high"; let ty = above ? cy - 9 : cy + 17;
+        if (placed.some(q => Math.abs(q.y - ty) < 13 && Math.abs(q.x - cx) < 40)) { above = !above; ty = above ? cy - 9 : cy + 17; }
+        placed.push({x:cx, y:ty});
+        const anchor = i === fut.length-1 ? "end" : "middle";
+        s += `<text x="${cx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="11" font-weight="700" fill="${col}" text-anchor="${anchor}">${shortDay(f.isoDate).slice(4)}</text>`;
+      }
+    });
+  }
+  s += `<circle cx="${X(closes.length-1).toFixed(1)}" cy="${Y(x.price || closes[closes.length-1]).toFixed(1)}" r="${opt.labels?3.5:2.2}" fill="var(--acc)"/>`;
+  return s + "</svg>";
+}
+
+/* ---------- reliability ---------- */
+function rel(t){
+  const r = (D[t] && D[t].timingReview) || {}; const s = r.summary || {};
+  return {hit: s.hitRatePct, chance: r.chanceHitPct, n: s.scored, ok: r.useVerdict && r.useVerdict.status !== "notAboveChance",
+          err: s.medianAbsErrorSessions, ta: D[t] && D[t].timeAccuracy};
+}
+
+/* ---------- render ---------- */
+function renderAction(now){
+  const box = $("act");
+  const setups = MAIN.map(t => setupFor(t, now)).filter(Boolean);
+  const live = setups.filter(s => s.soon);
+  if (live.length){
+    const s = live[0];
+    const nm = NAME[s.t] || s.t, put = s.kind === "put";
+    box.className = "card go";
+    box.innerHTML = `<div class="eyebrow">Setup ${esc(whenWord(s.d.isoDate, now))}</div>
+      <h2>Sell ${put ? "put" : "call"} · ${esc(nm)}</h2>
+      <div class="sub">${put ? "Bullish" : "Bearish"}: ${esc(nm)} stays ${put ? "above" : "below"} ${money(s.strike)} through ${shortDay(s.exp)}.</div>
+      <dl class="kv">
+        <dt>Strike</dt><dd>first listed ${put ? "at or below" : "at or above"} ${money(s.strike)}</dd>
+        <dt>Expiry</dt><dd>${shortDay(s.exp)}</dd>
+        <dt>Place</dt><dd>${shortDay(s.d.isoDate)} ${esc(clock(s.d.time))}</dd>
+        <dt>Exit</dt><dd>50% buy-back GTC · close ${s.e ? shortDay(s.e.isoDate) + " " + esc(clock(s.e.time)) : "at next turn"}</dd>
+        <dt>Stop</dt><dd>2× premium or a close through the strike</dd>
+      </dl>
+      ${live.length > 1 ? `<div class="next"><span>Also: ${live.slice(1).map(x => esc(NAME[x.t]||x.t) + " " + x.kind).join(", ")}</span></div>` : ""}`;
+    return;
+  }
+  const soonest = setups.slice().sort((a,b) => a.d.isoDate < b.d.isoDate ? -1 : 1)[0];
+  box.className = "card";
+  if (!soonest){ box.innerHTML = `<h2>No data</h2>`; return; }
+  const nm = NAME[soonest.t] || soonest.t;
+  box.innerHTML = `<div class="eyebrow">${esc(shortDay(now.iso))}</div>
+    <h2>No trade today</h2>
+    <div class="sub">No turn falls today or next session on ${MAIN.map(t => NAME[t]||t).join(", ")}.</div>
+    <div class="next"><span>Next setup: <b>${esc(nm)}</b> sell ${soonest.kind} at the ${soonest.d.type}</span>
+      <span><b>${shortDay(soonest.d.isoDate)}</b> · ${esc(whenWord(soonest.d.isoDate, now))}</span></div>`;
+}
+
+function renderTrust(){
+  const rs = MAIN.map(rel).filter(r => r.n);
+  const n = rs.reduce((a,r) => a + r.n, 0);
+  const hit = rs.reduce((a,r) => a + r.hit * r.n, 0) / (n || 1);
+  const ch = rs.reduce((a,r) => a + r.chance * r.n, 0) / (n || 1);
+  const ok = rs.filter(r => r.ok).length;
+  $("trust").innerHTML = `<div class="meter">${Math.round(hit)}%<small>vs ${Math.round(ch)}%</small></div>
+    <div class="t"><b>${ok ? ok + " of " + rs.length + " beat chance" : "Turn dates aren't beating chance yet."}</b>
+    Across ${n} graded calls on your 5 stocks, the turn landed within the window ${Math.round(hit)}% of the time, vs ${Math.round(ch)}% by luck. Size trades for that.</div>`;
+}
+
+function rowHTML(t, now){
+  const x = D[t]; if (!x) return "";
+  const legs = (x.outlook && x.outlook.legs) || []; const d = legs[0];
+  const nm = NAME[t] || t;
+  let l1 = "No projected turn", l2 = "";
+  if (d){
+    const mv = x.price ? (d.price / x.price - 1) * 100 : null;
+    const ww = whenWord(d.isoDate, now);
+    const soon = d.isoDate === now.iso || d.isoDate === nextTradingDay(now.iso);
+    l1 = `<span class="tag ${d.type === "high" ? "hi" : "lo"}">${d.type === "high" ? "HIGH" : "LOW"}</span><span class="${d.type === "high" ? "hi" : "lo"}">${money(d.price)}</span>${soon ? ` <span class="tag now">${esc(ww)}</span>` : ""}`;
+    l2 = soon ? `${shortDay(d.isoDate)} ${esc(clock(d.time))}${mv != null ? " · " + pct(mv) : ""}`
+              : `${shortDay(d.isoDate)} · ${esc(ww.replace(" sessions","d"))}${mv != null ? " · " + pct(mv) : ""}`;
+  }
+  return `<div class="row" role="button" tabindex="0" aria-expanded="false" data-t="${esc(t)}">
+      <div class="tk">${esc(nm)}<small>${money(x.price)}</small></div>
+      <div class="turn"><div class="l1">${l1}</div><div class="l2">${l2}</div></div>
+      ${chartSVG(t, {w:76, h:34, days:25, cls:"spark", labels:false})}
+    </div>
+    <div class="detail" id="det-${esc(t.replace(/[^A-Za-z0-9]/g,""))}"></div>`;
+}
+
+function detailHTML(t, now){
+  const x = D[t]; const legs = (x.outlook && x.outlook.legs) || [];
+  const day = (x.dayForecasts || []).find(f => f.date >= now.iso) || null;
+  const r = rel(t);
+  const stood = x.stability && x.stability.stoodDays;
+  const ta = r.ta || {};
+  const within60 = ta.graded ? Math.round(100 * ta.within60 / ta.graded) : null;
+  return `${chartSVG(t, {w:360, h:200, days:22, cls:"big", labels:true})}
+    ${day ? `<h3>${day.date === now.iso ? "Today" : shortDay(day.date)} range</h3>
+      <div class="today"><div><span>High</span><b class="hi">${money(day.high)}</b><span>${esc(clock(day.hiTime)) || "time n/a"}</span></div>
+      <div><span>Low</span><b class="lo">${money(day.low)}</b><span>${esc(clock(day.loTime)) || "time n/a"}</span></div></div>` : ""}
+    <h3>Projected turns</h3>
+    <table>${legs.map(l => `<tr><td><span class="tag ${l.type === "high" ? "hi" : "lo"}">${l.type.toUpperCase()}</span>${shortDay(l.isoDate)} <span style="color:var(--dim)">${esc(clock(l.time))}</span></td>
+      <td class="r ${l.type === "high" ? "hi" : "lo"}">${money(l.price)}</td></tr>`).join("")}</table>
+    ${x.outlook && x.outlook.action ? `<h3>Plan</h3><div class="plan">${esc(x.outlook.action.charAt(0).toUpperCase() + x.outlook.action.slice(1))}.</div>` : ""}
+    <h3>How much to trust it</h3>
+    <div class="rel">Turn dates: <b>${r.hit != null ? r.hit.toFixed(0) + "%" : "—"}</b> hit vs <b>${r.chance != null ? r.chance.toFixed(0) + "%" : "—"}</b> chance (${r.n || 0} graded)${r.ok ? "" : " · <b>not yet above chance</b>"}.
+      ${within60 != null ? `Time of day within 1 hr: <b>${within60}%</b>.` : ""}
+      ${stood ? `This call has held ${stood} day${stood === 1 ? "" : "s"} without revision.` : "This call was revised recently."}</div>`;
+}
+
+function bindRows(root, now){
+  root.querySelectorAll(".row").forEach(row => {
+    const toggle = () => {
+      const t = row.dataset.t, det = row.nextElementSibling, on = !det.classList.contains("on");
+      if (on && !det.dataset.done){ det.innerHTML = detailHTML(t, now); det.dataset.done = "1"; }
+      det.classList.toggle("on", on); row.setAttribute("aria-expanded", on);
+      try { const k = "open"; const s = new Set(JSON.parse(localStorage.getItem(k) || "[]")); on ? s.add(t) : s.delete(t); localStorage.setItem(k, JSON.stringify([...s])); } catch(e){}
+    };
+    row.addEventListener("click", toggle);
+    row.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); toggle(); } });
+  });
+}
+
+function render(){
+  const now = etNow();
+  const m = marketState(now); $("mkt").className = "pill " + m.cls; $("mktTxt").textContent = m.txt;
+  renderAction(now); renderTrust();
+  const rest = Object.keys(D).filter(t => !MAIN.includes(t));
+  $("board").innerHTML = MAIN.filter(t => D[t]).map(t => rowHTML(t, now)).join("");
+  $("boardMore").innerHTML = rest.map(t => rowHTML(t, now)).join("");
+  bindRows($("board"), now); bindRows($("boardMore"), now);
+  $("moreBtn").onclick = () => { const h = $("boardMore").hidden = !$("boardMore").hidden;
+    $("moreBtn").textContent = h ? "More tickers" : "Fewer tickers"; $("moreBtn").setAttribute("aria-expanded", !h); };
+  try { JSON.parse(localStorage.getItem("open") || "[]").forEach(t => { const r = document.querySelector(`.row[data-t="${CSS.escape(t)}"]`); if (r && !r.closest("[hidden]")) r.click(); }); } catch(e){}
+  const any = D[MAIN[0]] || D[Object.keys(D)[0]];
+  $("asof").textContent = any ? "Data " + String(any.generated || "").replace(/ - .*$/,"").replace(/^\d{4}-(\d\d)-(\d\d)/, (_,mo,d) => `${+mo}/${+d}`) : "";
+}
+render();
+})();
+</script>
+</body>
+</html>
