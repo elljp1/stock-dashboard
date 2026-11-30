@@ -5165,3 +5165,49 @@ holds up as its small n=14 sample grows. Monday 11/30 should bring the first new
 Friday - worth checking whether any of these move once live data resumes. This sandbox's Yahoo block
 is unchanged - still can only grade and test against the cloud-refreshed build, not fetch fresh data
 or validate a code change end-to-end itself.
+
+## 2026-11-30 (Mon) — first fresh trading session since Friday; combined hit rates ticked up slightly; grade + log only, no code change
+
+**Today's data situation.** Ran `fetch_data.py` as instructed, after reinstalling pandas/numpy/ephem
+and pytest in this sandbox (another fresh container, nothing pre-installed). `fetch_data.py` hit the
+same recurring sandbox restriction as every prior review - the network gateway returned an immediate
+"403 Forbidden (agent proxy: no rule or network setting allows this host)" on every outbound request
+to Yahoo's chart API, for all 12 tickers and the pre/post-market quotes. No raw per-ticker CSVs exist
+locally, so `analyze.py` correctly refused with "Incomplete analysis; retaining last published
+dashboard" and nothing was overwritten locally. The live dashboard is already current from today's
+automatic GitHub Actions refresh (commit 5089cad, generated 2026-11-30 5:41pm ET, after today's
+close) - this was the first new trading session since Friday, so today's grades reflect real new
+data rather than a frozen weekend. `coherence_check.py` passed cleanly (12/12 tickers), `anomaly_audit.py`
+reported zero anomalies, all 147 `pytest` cases (14 subtests) passed, and the full Node/JS test suite
+(`smoke_test.js`, `reliability_test.js`, `pin_test.js`, `hilo_refresh_test.js`, `ui_layout_test.js`,
+`scheduler_test.mjs`, `card_page_test.js`, 7 suites) all passed.
+
+**Grades reviewed.** Weighting each ticker's `trackRecord` by its own sample size gives a combined
+11.8% hit rate within 2 days and 15.5% within 3 days across 721 resolved predictions - up slightly
+from Friday/Saturday/Sunday's 11.7%/15.3% on 700, as today added ~21 freshly-resolved predictions.
+Per-ticker moves: JPM n=92->93, hit2 8%->9%, hit3 13%->14% (still the weakest liquid name, but ticked
+up, not down); NVDA n=56->58, hit2 4%->5%, hit3 7%->9% (still the weakest name overall, also ticked
+up); HOOD n=78->90, still pinned at its calibration ceiling (`priceCalibHigh` 1.15) - unchanged,
+consistent with the 11/13 finding that this is a deliberate guard, not a bug; META n=14->15; SPCX
+n=16->17. Spot-checked how two of the trade cards logged 11/16 (NVDA RIDE call spread targeting a
+rally into 11/27, HOOD MODEL put sold at the projected 11/16 low riding to an 11/23 high) actually
+fared against `daily_extremes.json`: both would have lost badly - NVDA fell from ~163 to a 124.50 low
+by 11/20 and only partly recovered to ~150 by 11/27, nowhere near the $160/$180 spread's strikes, and
+HOOD fell from ~72 to a 61.75 low by 11/20 and only reached ~70 by 11/23, nowhere near the projected
+80.77 high. This is the same market-wide dip already captured in NVDA's `horizonGrades.daily` 11/23
+error spike (-21.5%/-24.5%) and in the 11/25 log entry - not a new finding, just confirmation that the
+existing error-spike flag correctly describes what happened to real trade ideas in that window. No
+open real-money trades (`real_trades.json` unchanged, last closed TSLA 9/11); `SPREAD_JOURNAL.md`'s
+newest entry (#124, HOOD covered call, logged 11/30 12:15pm) is pending with no outcome yet.
+
+**What changed and why.** No code change. Every per-ticker metric that moved today moved in the
+direction you'd want (hit rates up, not down), and the one new piece of evidence gathered - how the
+11/16 trade cards actually fared - confirms a pattern the dashboard already flags (the 11/23 error
+spike) rather than revealing a new one. Honesty features (hit-rate displays, random-control
+comparisons, the grading itself, the coherence gate) are untouched. `tickers.txt` is untouched.
+
+**Watch next:** whether HOOD's calibration ceiling ever settles back from 1.15; whether JPM's and
+NVDA's hit rates keep climbing off their weak floors as `n` grows, or whether today's uptick reverses;
+and whether META's trackRecord holds up as its small n=15 sample grows. This sandbox's Yahoo block is
+unchanged - still can only grade and test against the cloud-refreshed build, not fetch fresh data or
+validate a code change end-to-end itself.
