@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9">
+<title>Turns</title>
+<script src="data.js"></script>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#14171c; --dim:#5d6673; --faint:#8a929e; --line:#e3e6eb; --soft:#f0f2f5;
+  --up:#13804a; --upbg:#e6f4ec; --dn:#c4322b; --dnbg:#fbe9e7; --acc:#2f5fd0; --accbg:#e8eefb; --warn:#9a6200; --warnbg:#fdf3df;
+  --proj:#7a5cc9; --projbg:#f1ecfb;
+}
+*{box-sizing:border-box}
+html,body{margin:0; background:var(--bg); color:var(--ink);
+  font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%; font-variant-numeric:tabular-nums}
+.wrap{max-width:560px; margin:0 auto; padding:max(12px,env(safe-area-inset-top)) 16px 40px}
+header{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:2px 0 12px}
+header h1{font-size:22px; margin:0; letter-spacing:-.3px}
+.pill{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--dim);
+  background:var(--card); border:1px solid var(--line); border-radius:999px; padding:5px 10px; white-space:nowrap}
+.pill .dot{width:7px; height:7px; border-radius:50%; background:var(--faint)}
+.pill.open .dot{background:var(--up)} .pill.pre .dot{background:var(--warn)}
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px}
+.eyebrow{font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin-bottom:6px}
+h2{font-size:19px; margin:0 0 4px; letter-spacing:-.2px}
+.sub{color:var(--dim); font-size:14px}
+.go{border-color:var(--acc); box-shadow:0 0 0 3px var(--accbg)}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin-top:10px; font-size:14px}
+.kv dt{color:var(--dim)} .kv dd{margin:0; font-weight:600}
+.hi{color:var(--up)} .lo{color:var(--dn)}
+.tag{display:inline-block; font-size:11px; font-weight:800; border-radius:6px; padding:1px 6px; margin-right:6px; vertical-align:1px}
+.tag.hi{background:var(--upbg)} .tag.lo{background:var(--dnbg)} .tag.now{background:var(--accbg); color:var(--acc)}
+.chips{display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; margin-bottom:10px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none; border:1px solid var(--line); background:var(--card); border-radius:10px; padding:6px 10px; font:inherit; font-size:13.5px; font-weight:700; color:var(--ink); cursor:pointer; text-align:left}
+.chip small{display:block; font-size:11.5px; font-weight:600; color:var(--dim)}
+.chip[aria-pressed="true"]{background:var(--acc); border-color:var(--acc); color:#fff}
+.chip[aria-pressed="true"] small{color:#dfe6fb}
+.ctop{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+.ctop .nm{font-size:20px; font-weight:800}
+.ctop .px{font-size:20px; font-weight:800}
+.ctop .chg{font-size:13px; font-weight:700; margin-left:6px}
+.chart{width:100%; height:auto; display:block; margin-top:8px}
+.stats{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+.stats div{background:var(--soft); border-radius:10px; padding:8px 10px}
+.stats b{display:block; font-size:17px}
+.stats span{font-size:12.5px; color:var(--dim)}
+table{width:100%; border-collapse:collapse; font-size:14px}
+td,th{padding:7px 0; border-top:1px solid var(--line); text-align:left} tr:first-child td{border-top:0}
+th{font-size:11.5px; color:var(--faint); text-transform:uppercase; letter-spacing:.05em; border-top:0; padding-top:0}
+td.r,th.r{text-align:right}
+.trustline{font-size:13px; color:var(--warn); background:var(--warnbg); border-radius:10px; padding:8px 10px; margin-top:10px}
+.trustline b{font-weight:800}
+.cal td{font-size:13.5px; vertical-align:top}
+.cal td.d{width:74px; color:var(--dim); font-weight:600; white-space:nowrap}
+.cal .ev{display:inline-block; margin:0 4px 3px 0; border-radius:7px; padding:2px 7px; font-weight:700; font-size:12.5px}
+.cal .ev.hi{background:var(--upbg)} .cal .ev.lo{background:var(--dnbg)}
+.cal tr.today td.d{color:var(--acc)}
+.note{font-size:12px; color:var(--faint); margin-top:8px}
+footer{display:flex; justify-content:space-between; align-items:center; gap:10px; color:var(--faint); font-size:12.5px; margin-top:6px}
+footer a{color:var(--acc); font-weight:600; text-decoration:none}
+/* mockup switcher (preview only) */
+#mockbar{position:sticky; top:0; z-index:5; display:flex; gap:6px; justify-content:center; padding:8px; background:#1d2330}
+#mockbar button{font:inherit; font-size:13px; font-weight:700; border:0; border-radius:8px; padding:6px 12px; background:#323a4b; color:#e8ebf0; cursor:pointer}
+#mockbar button[aria-pressed="true"]{background:#fff; color:#1d2330}
+</style>
+</head>
+<body>
+<div id="mockbar" role="group" aria-label="Mockup">
+  <button data-v="a">A · Chart first</button><button data-v="b">B · All charts</button><button data-v="c">C · Plan + calendar</button>
+</div>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+"use strict";
+const D = (typeof DATA_ALL !== "undefined") ? DATA_ALL : {};
+const MAIN = ["GOOGL","HOOD","TSLA","QQQ","META"];
+const NAME = {"GC=F":"GOLD"};
+const HOLIDAYS = new Set(["2026-11-26","2026-12-25","2027-01-01","2027-01-18","2027-02-15","2027-03-26","2027-05-31","2027-06-18","2027-07-05","2027-09-06","2027-11-25","2027-12-24"]);
+const HALF = new Set(["2026-11-27","2026-12-24","2027-11-26"]);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nm = t => NAME[t] || t;
+
+/* ---- time (Eastern) ---- */
+function etNow(){
+  const p = new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+  const g = t => (p.find(x => x.type === t) || {}).value;
+  return {iso:`${g("year")}-${g("month")}-${g("day")}`, min:(+g("hour"))*60 + (+g("minute"))};
+}
+const toDate = iso => new Date(iso + "T12:00:00Z");
+const isoOf = d => d.toISOString().slice(0,10);
+const isTD = iso => { const w = toDate(iso).getUTCDay(); return w !== 0 && w !== 6 && !HOLIDAYS.has(iso); };
+function nextTD(iso){ let d = toDate(iso); do { d = new Date(d.getTime() + 864e5); } while(!isTD(isoOf(d))); return isoOf(d); }
+function tdBetween(a, b){ if (a === b) return 0; const s = b > a ? 1 : -1; let n = 0, d = toDate(a);
+  while (isoOf(d) !== b && Math.abs(n) < 400){ d = new Date(d.getTime() + s*864e5); if (isTD(isoOf(d))) n += s; } return n; }
+const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const day = iso => { const d = toDate(iso); return `${DOW[d.getUTCDay()]} ${d.getUTCMonth()+1}/${d.getUTCDate()}`; };
+const md = iso => { const d = toDate(iso); return `${d.getUTCMonth()+1}/${d.getUTCDate()}`; };
+function market(now){
+  if (!isTD(now.iso)) return {cls:"", txt:"Closed · opens " + day(nextTD(now.iso))};
+  const close = HALF.has(now.iso) ? 780 : 960;
+  if (now.min < 570) return {cls: now.min >= 240 ? "pre" : "", txt: now.min >= 240 ? "Pre-market · opens 9:30a" : "Closed · opens 9:30a"};
+  if (now.min < close) return {cls:"open", txt:"Open · closes " + (close === 780 ? "1:00p" : "4:00p")};
+  return {cls:"", txt:"Closed · opens " + day(nextTD(now.iso))};
+}
+function when(iso, now){
+  if (iso === now.iso) return "today";
+  if (iso === nextTD(now.iso)) return "tomorrow";
+  const n = tdBetween(now.iso, iso); return n > 0 ? `in ${n}d` : `${-n}d ago`;
+}
+function clock(t){
+  if (!t) return "";
+  const f = String(t).split(";")[0].replace(/^[A-Za-z ]*?(?=\d)/, "").replace(/\s*ET\b/,"").trim();
+  const m = f.match(/^(\d{1,2}:\d{2})(?:\s*-\s*(\d{1,2}:\d{2}))?\s*(AM|PM)?/i);
+  if (!m) return f; const ap = m[3] ? m[3][0].toLowerCase() : "";
+  return m[2] ? `${m[1]}–${m[2]}${ap}` : `${m[1]}${ap}`;
+}
+const money = v => v == null || isNaN(v) ? "—" : "$" + (v >= 1000 ? v.toLocaleString("en-US",{maximumFractionDigits:0}) : v.toFixed(2));
+const pct = v => (v > 0 ? "+" : "") + v.toFixed(1) + "%";
+const legs = t => ((D[t] && D[t].outlook && D[t].outlook.legs) || []);
+function chg(t){ const x = D[t], c = x && x.chart; if (!c || !x.price) return null;
+  const today = etNow().iso; let i = c.dates.length - 1; while (i >= 0 && c.dates[i] >= today) i--;
+  return i < 0 ? null : (x.price / c.closes[i] - 1) * 100; }
+
+/* ---- the trade rule (same as the scans) ---- */
+function setup(t, now){
+  const L = legs(t); if (!L.length) return null;
+  const d = L[0], e = L[1] || null;
+  const soon = d.isoDate === now.iso || d.isoDate === nextTD(now.iso);
+  const kind = d.type === "low" ? "put" : "call";
+  let exp = e ? e.isoDate : d.isoDate; for (let i = 0; i < 2; i++) exp = nextTD(exp);
+  while (toDate(exp).getUTCDay() !== 5) exp = isoOf(new Date(toDate(exp).getTime() + 864e5));
+  const same = L.filter(l => l.isoDate <= exp && l.type === d.type).map(l => l.price);
+  return {t, d, e, soon, kind, exp, strike: kind === "put" ? Math.min(...same) : Math.max(...same)};
+}
+
+/* ---- chart: actual closes + projected turns, every turn labeled with price and date ---- */
+function chart(t, o){
+  const x = D[t]; if (!x || !x.chart) return "";
+  const W = o.w, H = o.h, padL = 4, padR = 50, padT = 26, padB = 24;
+  const closes = x.chart.closes.slice(-o.days), dates = x.chart.dates.slice(-o.days);
+  const last = dates[dates.length-1], px = x.price || closes[closes.length-1];
+  const fut = legs(t).slice(0, o.legs).map(l => ({...l, k: Math.max(1, tdBetween(last, l.isoDate))}));
+  const span = closes.length - 1 + (fut.length ? fut[fut.length-1].k + 1 : 0);
+  const today = o.today ? (x.dayForecasts || []).find(f => f.date >= last) : null;
+  const vals = closes.concat(fut.map(f => f.price), [px], today ? [today.high, today.low] : []);
+  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
+  const X = i => padL + (W - padL - padR) * (i / Math.max(1, span));
+  const Y = v => padT + (H - padT - padB) * (1 - (v - lo) / (hi - lo));
+  const i0 = closes.length - 1, xNow = X(i0);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(nm(t))} price with projected turns">`;
+  // grid + right price axis
+  const step = niceStep((hi - lo) / 6);
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step){
+    s += `<line x1="${padL}" x2="${W-padR}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)"/>`;
+    if (Math.abs(Y(v) - Y(px)) > 13) s += `<text x="${W-padR+5}" y="${(Y(v)+4).toFixed(1)}" font-size="10.5" fill="var(--faint)">${fmtAxis(v)}</text>`;
+  }
+  // future shading
+  if (fut.length) s += `<rect x="${xNow}" y="${padT-6}" width="${(W-padR-xNow).toFixed(1)}" height="${H-padT-padB+6}" fill="var(--projbg)" opacity=".55"/>`;
+  // x labels
+  s += `<text x="${padL}" y="${H-6}" font-size="10.5" fill="var(--faint)">${md(dates[0])}</text>`;
+  s += `<text x="${xNow}" y="${H-6}" font-size="10.5" fill="var(--acc)" font-weight="700" text-anchor="middle">today</text>`;
+  // actual price line + area
+  const pts = closes.map((c,i) => [X(i), Y(c)]);
+  s += `<path d="M${pts.map(p => p[0].toFixed(1)+","+p[1].toFixed(1)).join("L")}L${X(i0).toFixed(1)},${(H-padB).toFixed(1)}L${padL},${(H-padB).toFixed(1)}Z" fill="var(--accbg)" opacity=".6"/>`;
+  s += `<polyline points="${pts.map(p => p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>`;
+  // today's projected range
+  if (today){
+    s += `<line x1="${xNow}" x2="${xNow}" y1="${Y(today.high).toFixed(1)}" y2="${Y(today.low).toFixed(1)}" stroke="var(--faint)" stroke-width="3" stroke-linecap="round" opacity=".5"/>`;
+  }
+  // projection path
+  if (fut.length){
+    const pp = [[xNow, Y(px)]].concat(fut.map(f => [X(i0 + f.k), Y(f.price)]));
+    s += `<polyline points="${pp.map(p => p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="none" stroke="var(--proj)" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+  }
+  // current price tag on the axis
+  s += `<circle cx="${xNow}" cy="${Y(px).toFixed(1)}" r="3.8" fill="var(--acc)"/>`;
+  s += `<rect x="${W-padR+1}" y="${(Y(px)-9).toFixed(1)}" width="${padR-2}" height="18" rx="4" fill="var(--acc)"/>`
+     + `<text x="${W-padR+5}" y="${(Y(px)+4).toFixed(1)}" font-size="10.5" font-weight="700" fill="#fff">${fmtAxis(px)}</text>`;
+  // turn markers + labels (pill: price, then date)
+  const boxes = [];
+  fut.forEach((f, i) => {
+    const cx = X(i0 + f.k), cy = Y(f.price), isH = f.type === "high", col = isH ? "var(--up)" : "var(--dn)";
+    s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="#fff" stroke="${col}" stroke-width="2.2"/>`;
+    const l1 = money(f.price), l2 = md(f.isoDate) + (o.times && f.time ? " " + clock(f.time) : "");
+    const w = Math.max(l1.length, l2.length) * 6.3 + 12, h = 30;
+    let bx = Math.min(Math.max(cx - w/2, padL), W - padR - w), by = isH ? cy - h - 8 : cy + 8;
+    for (let tries = 0; tries < 4 && boxes.some(b => overlap(b, {x:bx, y:by, w, h})); tries++) by += isH ? -(h + 3) : (h + 3);
+    by = Math.max(0, Math.min(H - padB - h + 18, by));
+    boxes.push({x:bx, y:by, w, h});
+    s += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="6" fill="${isH ? "var(--upbg)" : "var(--dnbg)"}" stroke="${col}" stroke-opacity=".35"/>`
+       + `<text x="${(bx + w/2).toFixed(1)}" y="${(by + 13).toFixed(1)}" font-size="11.5" font-weight="800" fill="${col}" text-anchor="middle">${esc(l1)}</text>`
+       + `<text x="${(bx + w/2).toFixed(1)}" y="${(by + 25).toFixed(1)}" font-size="10" font-weight="600" fill="var(--dim)" text-anchor="middle">${esc(l2)}</text>`;
+  });
+  return s + "</svg>";
+}
+const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+function niceStep(raw){ const p = Math.pow(10, Math.floor(Math.log10(raw))); const n = raw / p; return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * p; }
+const fmtAxis = v => v >= 1000 ? Math.round(v).toLocaleString("en-US") : v >= 100 ? v.toFixed(0) : v.toFixed(2);
+
+/* ---- shared pieces ---- */
+function actionCard(now, compact){
+  const ss = MAIN.map(t => setup(t, now)).filter(Boolean);
+  const live = ss.filter(s => s.soon);
+  if (live.length){
+    const s = live[0], put = s.kind === "put";
+    return `<section class="card go"><div class="eyebrow">Setup ${esc(when(s.d.isoDate, now))}</div>
+      <h2>Sell ${put ? "put" : "call"} · ${esc(nm(s.t))} · strike ${put ? "≤" : "≥"} ${money(s.strike)}</h2>
+      <div class="sub">${put ? "Bullish" : "Bearish"}: ${esc(nm(s.t))} stays ${put ? "above" : "below"} ${money(s.strike)} through ${day(s.exp)}.</div>
+      ${compact ? "" : `<dl class="kv"><dt>Expiry</dt><dd>${day(s.exp)}</dd>
+        <dt>Place</dt><dd>${day(s.d.isoDate)} ${esc(clock(s.d.time))}</dd>
+        <dt>Exit</dt><dd>50% buy-back GTC · close ${s.e ? day(s.e.isoDate) + " " + esc(clock(s.e.time)) : "at next turn"}</dd>
+        <dt>Stop</dt><dd>2× premium or a close through the strike</dd></dl>`}</section>`;
+  }
+  const n = ss.slice().sort((a,b) => a.d.isoDate < b.d.isoDate ? -1 : 1)[0];
+  return `<section class="card"><div class="eyebrow">${day(now.iso)}</div><h2>No trade today</h2>
+    ${n ? `<div class="sub">Next setup: <b>${esc(nm(n.t))}</b> sell ${n.kind} at the ${day(n.d.isoDate)} ${n.d.type} (${esc(when(n.d.isoDate, now))}).</div>` : ""}</section>`;
+}
+function trustLine(){
+  const rs = MAIN.map(t => (D[t] && D[t].timingReview) || {}).filter(r => r.summary && r.summary.scored);
+  const n = rs.reduce((a,r) => a + r.summary.scored, 0);
+  const hit = rs.reduce((a,r) => a + r.summary.hitRatePct * r.summary.scored, 0) / (n || 1);
+  const ch = rs.reduce((a,r) => a + r.chanceHitPct * r.summary.scored, 0) / (n || 1);
+  return `<div class="trustline"><b>${Math.round(hit)}% hit vs ${Math.round(ch)}% chance</b> on turn dates (${n} graded). Not yet better than luck — size small.</div>`;
+}
+function head(t){
+  const x = D[t], c = chg(t);
+  return `<div class="ctop"><span class="nm">${esc(nm(t))}</span><span><span class="px">${money(x.price)}</span>${c != null ? `<span class="chg ${c >= 0 ? "hi" : "lo"}">${pct(c)}</span>` : ""}</span></div>`;
+}
+function todayStats(t, now){
+  const f = (D[t].dayForecasts || []).find(z => z.date >= now.iso); if (!f) return "";
+  return `<div class="stats"><div><span>${f.date === now.iso ? "Today" : day(f.date)} high</span><b class="hi">${money(f.high)}</b><span>${esc(clock(f.hiTime)) || "—"}</span></div>
+    <div><span>${f.date === now.iso ? "Today" : day(f.date)} low</span><b class="lo">${money(f.low)}</b><span>${esc(clock(f.loTime)) || "—"}</span></div></div>`;
+}
+function turnTable(t, now){
+  return `<table><tr><th>Turn</th><th>When</th><th class="r">Price</th></tr>${legs(t).map(l => `<tr>
+    <td><span class="tag ${l.type === "high" ? "hi" : "lo"}">${l.type.toUpperCase()}</span></td>
+    <td>${day(l.isoDate)} <span style="color:var(--dim)">${esc(clock(l.time))}</span></td>
+    <td class="r ${l.type === "high" ? "hi" : "lo"}"><b>${money(l.price)}</b></td></tr>`).join("")}</table>`;
+}
+function chips(sel){
+  return `<div class="chips" role="group" aria-label="Stocks">${MAIN.concat(Object.keys(D).filter(t => !MAIN.includes(t))).filter(t => D[t]).map(t =>
+    `<button class="chip" data-t="${esc(t)}" aria-pressed="${t === sel}">${esc(nm(t))}<small>${money(D[t].price)}</small></button>`).join("")}</div>`;
+}
+
+/* ---- variants ---- */
+const V = {
+  a(now, sel){ // chart first
+    return `${chips(sel)}
+      <section class="card">${head(sel)}
+        ${chart(sel, {w:360, h:300, days:30, legs:3, times:false, today:true})}
+        ${todayStats(sel, now)}
+        <div style="margin-top:12px">${turnTable(sel, now)}</div>
+      </section>
+      ${actionCard(now, true)}
+      ${trustLine()}`;
+  },
+  b(now){ // every stock with its own chart
+    return `${actionCard(now, true)}
+      ${MAIN.filter(t => D[t]).map(t => {
+        const d = legs(t)[0];
+        return `<section class="card">${head(t)}
+          ${d ? `<div class="sub" style="margin-top:2px">Next: <span class="${d.type === "high" ? "hi" : "lo"}"><b>${d.type.toUpperCase()} ${money(d.price)}</b></span> · ${day(d.isoDate)} ${esc(clock(d.time))} · ${esc(when(d.isoDate, now))}</div>` : ""}
+          ${chart(t, {w:360, h:210, days:22, legs:2, times:false, today:false})}</section>`;
+      }).join("")}
+      ${trustLine()}`;
+  },
+  c(now, sel){ // plan + turn calendar + chart
+    const rows = []; let d = isTD(now.iso) ? now.iso : nextTD(now.iso);
+    for (let i = 0; i < 10; i++){ rows.push(d); d = nextTD(d); }
+    const ev = {}; MAIN.forEach(t => legs(t).forEach(l => { (ev[l.isoDate] = ev[l.isoDate] || []).push({t, l}); }));
+    return `${actionCard(now, false)}
+      <section class="card"><div class="eyebrow">Turn calendar · next 10 sessions</div>
+        <table class="cal">${rows.map(r => `<tr class="${r === now.iso ? "today" : ""}"><td class="d">${day(r)}</td><td>${(ev[r] || []).map(e =>
+          `<span class="ev ${e.l.type === "high" ? "hi" : "lo"}">${esc(nm(e.t))} ${e.l.type === "high" ? "▲" : "▼"} ${money(e.l.price)}</span>`).join("") || `<span style="color:var(--faint)">—</span>`}</td></tr>`).join("")}</table>
+      </section>
+      ${chips(sel)}
+      <section class="card">${head(sel)}${chart(sel, {w:360, h:260, days:26, legs:3, times:true, today:false})}</section>
+      ${trustLine()}`;
+  }
+};
+
+let state = {v:"a", t:"QQQ"};
+try { const s = JSON.parse(localStorage.getItem("mock") || "null"); if (s && V[s.v] && D[s.t]) state = s; } catch(e){}
+function render(){
+  const now = etNow(), m = market(now);
+  document.getElementById("app").innerHTML = `<header><h1>Turns</h1><span class="pill ${m.cls}"><span class="dot"></span>${esc(m.txt)}</span></header>
+    ${V[state.v](now, state.t)}
+    <footer><span>Data ${esc(String((D.QQQ || {}).generated || "").replace(/ - .*$/,""))}</span><a href="https://claude.ai/artifact/83B9JeJriS85QcGxh2FBGR" target="_blank" rel="noopener">My trades ↗</a></footer>
+    <div class="note">Projections only. Confirm strike and premium at the broker.</div>`;
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { state.t = b.dataset.t; save(); render(); });
+  document.querySelectorAll("#mockbar button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === state.v));
+}
+function save(){ try { localStorage.setItem("mock", JSON.stringify(state)); } catch(e){} }
+document.querySelectorAll("#mockbar button").forEach(b => b.onclick = () => { state.v = b.dataset.v; save(); render(); window.scrollTo(0,0); });
+render();
+})();
+</script>
+</body>
+</html>
