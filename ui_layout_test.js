@@ -22,7 +22,7 @@ function hiloFor(resolved) {
 }
 const ctx = () => new Proxy({}, { get(_t, k) { return k === "measureText" ? () => ({ width: 10 }) : () => {}; }, set() { return true; } });
 function load(hilo) {
-  const html = fs.readFileSync("dashboard.html", "utf8")
+  const html = fs.readFileSync("dashboard_classic.html", "utf8")
     .replace('<script src="data.js"></script>', "<script>" + data + "\nconst HILO = " + JSON.stringify(hilo) + ";</script>");
   return new JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true, url: "https://example.test/",
     beforeParse(w) { w.HTMLCanvasElement.prototype.getContext = () => ctx(); w.fetch = () => new Promise(() => {}); } });

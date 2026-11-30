@@ -3,7 +3,7 @@
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
 
-const template = fs.readFileSync("dashboard.html", "utf8");
+const template = fs.readFileSync("dashboard_classic.html", "utf8");
 const dataRaw = fs.readFileSync("data.js", "utf8").split("\n").filter(l => !l.startsWith("const HILO = ")).join("\n");
 const withHilo = h => dataRaw.replace(/\n*$/, "\n") + "const HILO = " + JSON.stringify(h) + ";\n";   // HILO last, as analyze.py writes it
 const ctx = () => new Proxy({}, { get(_t, k) { return k === "measureText" ? () => ({ width: 10 }) : () => {}; }, set() { return true; } });

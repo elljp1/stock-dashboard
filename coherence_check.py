@@ -69,13 +69,17 @@ for t, D in d.items():
 # (a syntax error here renders a completely blank dashboard)
 try:
     import esprima, re as _re
-    _html = open("index.html", encoding="utf-8").read()
-    for _i, _b in enumerate(_re.findall(r"<script>([\s\S]*?)</script>", _html)):
+    for _page in ("index.html", "classic.html"):
         try:
-            esprima.parseScript(_b)
-        except Exception as _e:
-            fails.append(f"index.html script block {_i} is INVALID JAVASCRIPT -> {_e}. "
-                         f"The live page would render blank.")
+            _html = open(_page, encoding="utf-8").read()
+        except FileNotFoundError:
+            continue
+        for _i, _b in enumerate(_re.findall(r"<script>([\s\S]*?)</script>", _html)):
+            try:
+                esprima.parseScript(_b)
+            except Exception as _e:
+                fails.append(f"{_page} script block {_i} is INVALID JAVASCRIPT -> {_e}. "
+                             f"The live page would render blank.")
 except ImportError:
     print("note: esprima not installed - skipping JavaScript syntax gate")
 except FileNotFoundError:

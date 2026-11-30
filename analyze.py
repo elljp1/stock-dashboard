@@ -2660,7 +2660,12 @@ try:
     # same file under the name GitHub Pages expects, ready to drag-and-drop
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(html)
-    print("dashboard_single.html + index.html written (self-contained)")
+    # the previous single-chart page, kept as a fallback (linked from the main page)
+    with open("dashboard_classic.html", encoding="utf-8") as f:
+        classic = f.read().replace('<script src="data.js"></script>', inline)
+    with open("classic.html", "w", encoding="utf-8") as f:
+        f.write(classic)
+    print("dashboard_single.html + index.html + classic.html written (self-contained)")
 except Exception as e:
     print("single-file build failed:", e)
 

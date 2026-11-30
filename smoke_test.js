@@ -28,7 +28,7 @@ function makeCtx() {
   });
 }
 
-const html = fs.readFileSync("index.html", "utf8");
+const html = fs.readFileSync("classic.html", "utf8");
 const errors = [];
 const dom = new JSDOM(html, {
   runScripts: "dangerously",

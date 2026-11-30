@@ -45,7 +45,7 @@ elif r_time and l_time <= r_time:
     print("local copy is not newer than published - nothing to publish")
 else:
     print(f"published copy stale ({r_time:%I:%M %p ET} vs local {l_time:%I:%M %p ET}) - publishing")
-    for f in ["index.html", "dashboard_single.html", "data.js", "predictions_log.json",
+    for f in ["index.html", "classic.html", "dashboard_single.html", "data.js", "predictions_log.json",
               "daily_extremes.json", "trades.json", "trades_log.json",
               "horizons_log.json", "benchmark.json", "backfill.json"]:
         try:

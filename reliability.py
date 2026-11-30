@@ -136,6 +136,10 @@ def build():
     html = template.replace('<script src="data.js"></script>', '<script>' + script + '</script>')
     for name in ('index.html', 'dashboard_single.html'):
         Path(name).write_text(html)
+    # the previous single-chart page, kept as a fallback at classic.html
+    classic = Path('dashboard_classic.html').read_text()
+    assert '<script src="data.js"></script>' in classic
+    Path('classic.html').write_text(classic.replace('<script src="data.js"></script>', '<script>' + script + '</script>'))
     print(f'Validated {len(data)} tickers; {report["snapshotCount"]} immutable snapshots; {report["scoredOriginals"]} prospective grades')
 
 

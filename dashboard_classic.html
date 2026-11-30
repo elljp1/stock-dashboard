@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stock High/Low</title>
+<script src="data.js"></script>
+<style>
+  :root{--bg:#f6f8fa; --panel:#fff; --border:#d0d7de; --text:#1f2328; --dim:#57606a;
+    --green:#1a7f37; --red:#cf222e; --amber:#9a6700; --blue:#0969da; --accent:#8250df; --pad:16px}
+  @media(max-width:700px){:root{--pad:6px}}
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  body{padding:var(--pad); max-width:1100px; margin:0 auto}
+  #glance{display:flex; flex-direction:column; gap:6px; height:calc(100vh - 2*var(--pad)); height:calc(100svh - 2*var(--pad)); max-height:900px}
+  #gTop{display:flex; align-items:center; gap:6px}
+  #gTk{display:grid; grid-template-columns:repeat(auto-fill, minmax(84px, 1fr)); gap:4px}
+  #gTk button{font:700 13px system-ui,-apple-system,sans-serif; line-height:1.15; padding:3px 4px; min-width:0;
+    border:1px solid var(--border); border-radius:8px; background:var(--panel); color:var(--text); cursor:pointer;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  #gTk button small{display:block; font:600 11px system-ui,-apple-system,sans-serif; color:var(--dim); font-variant-numeric:tabular-nums}
+  #gTk button.on{background:var(--blue); border-color:var(--blue); color:#fff}
+  #gTk button.on small{color:#fff}
+  #gPeriod{display:flex; border:1px solid var(--border); border-radius:8px; overflow:hidden}
+  #gPeriod button{font:700 13px system-ui,-apple-system,sans-serif; width:34px; padding:7px 0; border:0;
+    background:var(--panel); color:var(--dim); cursor:pointer}
+  #gPeriod button.on{background:var(--blue); color:#fff}
+  #gUpd{font:600 12px system-ui,-apple-system,sans-serif; padding:7px 8px; border:1px solid var(--border); border-radius:8px;
+    background:var(--panel); color:var(--dim); cursor:pointer; white-space:nowrap; margin-left:auto}
+  #gUpd .dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--green); margin-right:4px; vertical-align:1px}
+  #gUpd.old .dot{background:var(--amber)} #gUpd.bad .dot{background:var(--red)}
+  #gChartWrap{position:relative; flex:1 1 auto; min-height:140px; background:var(--panel); border:1px solid var(--border); border-radius:10px; overflow:hidden}
+  #chart{display:block; width:100%; height:100%; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+  #gReset{position:absolute; top:6px; left:6px; font:700 12px system-ui,-apple-system,sans-serif; padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--panel); color:var(--blue); cursor:pointer}
+  #gReset[hidden]{display:none}
+  #gRes{display:grid; grid-template-columns:auto 1fr auto; column-gap:10px; row-gap:1px; align-items:baseline;
+    background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:7px 12px; font-variant-numeric:tabular-nums}
+  #gRes .lbl{font-weight:700; font-size:13px; color:var(--dim)}
+  #gRes .val{font-weight:800; font-size:21px}
+  #gRes .val small,#gRes .when small{font-weight:600; font-size:12px; color:var(--dim); margin-left:5px; white-space:nowrap}
+  #gRes .when small{margin-left:0}
+  #gRes .when{font-weight:700; font-size:15px; text-align:right}
+  #gRes .hi{color:var(--green)} #gRes .lo{color:var(--red)}
+  #gMeta{display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:var(--dim)}
+  #gMeta b{color:var(--red)}
+  #gHist summary{cursor:pointer; list-style:none; font-weight:600; color:var(--blue); white-space:nowrap}
+  #gHist summary::-webkit-details-marker{display:none}
+  #gHistBody{position:fixed; inset:8% 3% 3% 3%; z-index:60; background:var(--panel); border:1px solid var(--border);
+    border-radius:12px; padding:12px; overflow:auto; box-shadow:0 8px 30px rgba(0,0,0,.25)}
+  #gHistBody table{border-collapse:collapse; width:100%; font-size:12px; font-variant-numeric:tabular-nums}
+  #gHistBody th,#gHistBody td{padding:4px 6px; border-bottom:1px solid #eaeef2; text-align:left}
+  #gHistBody button{float:right; font-size:14px; border:1px solid var(--border); background:var(--panel); border-radius:6px; padding:2px 10px}
+  #chartTooltip{position:fixed; z-index:1000; pointer-events:none; white-space:pre-line; background:#14233b; color:#fff;
+    padding:8px 12px; border-radius:8px; font-size:13px; line-height:1.45; display:none; max-width:240px}
+</style>
+</head>
+<body>
+<!-- PIN gate: keeps casual visitors out. The page is still a public static
+     site, so this is a privacy curtain, not bank-grade security. -->
+<div id="pinGate" style="position:fixed; inset:0; z-index:99999; background:#f7f8fa;
+     display:flex; align-items:center; justify-content:center; flex-direction:column; gap:14px">
+  <div style="font-size:22px; font-weight:700; color:#1a1a2e">Stock Timing Dashboard</div>
+  <div style="color:#667; font-size:14px">Enter PIN to continue</div>
+  <input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="8" autofocus aria-label="PIN"
+         style="font-size:26px; letter-spacing:10px; text-align:center; width:170px; padding:10px;
+                border:2px solid #c9d2e0; border-radius:10px" />
+  <button id="pinGo" style="font-size:16px; padding:10px 34px; border:0; border-radius:10px;
+          background:#2563eb; color:#fff; font-weight:600; cursor:pointer">Unlock</button>
+  <div id="pinMsg" style="color:#c0392b; font-size:13px; min-height:18px"></div>
+</div>
+<script>
+(function(){
+  var GATE_H = "2810766e5bc11ad77d69d4d28fe5cf6b8033c67e2e6ec2237b029f6855436885";
+  var DAYS = 30;
+  function sha256(str){
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(b){
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+  function open_(){ var g = document.getElementById("pinGate"); if(g) g.remove(); }
+  // This script runs before the dashboard's storage helper is initialized.
+  // Read both stores directly so reloads restore a successful unlock.
+  var stores = ["localStorage", "sessionStorage"];
+  var remembered = stores.some(function(name){
+    try {
+      var saved = JSON.parse(window[name].getItem("pinOk") || "null");
+      var age = saved && Date.now() - saved.t;
+      return saved && saved.h === GATE_H && Number.isFinite(saved.t) &&
+        age >= 0 && age < DAYS*864e5;
+    } catch(e){ return false; }
+  });
+  if(remembered){ open_(); return; }
+  var attempt = 0;
+  function tryPin(explicit){
+    var field = document.getElementById("pinIn");
+    if(!field) return;
+    var v = (field.value || "").trim(), current = ++attempt;
+    if(!v) return;
+    sha256("stk-dash-2026|" + v).then(function(h){
+      // An earlier hash must not clear or unlock a newer input.
+      if(current !== attempt || !field.isConnected || field.value.trim() !== v) return;
+      if (h === GATE_H){
+        stores.forEach(function(name){
+          try { window[name].setItem("pinOk", JSON.stringify({h:h, t:Date.now()})); } catch(e){}
+        });
+        open_();
+      } else if(explicit) {
+        document.getElementById("pinMsg").textContent = "Wrong PIN";
+        field.value = "";
+        field.focus({preventScroll:true});
+      }
+    }).catch(function(){
+      if(current === attempt && field.isConnected)
+        document.getElementById("pinMsg").textContent = "PIN verification unavailable. Please reload and try again.";
+    });
+  }
+  document.getElementById("pinGo").addEventListener("click", function(){tryPin(true);});
+  document.getElementById("pinIn").addEventListener("input", function(){
+    document.getElementById("pinMsg").textContent = "";
+    tryPin(false);
+  });
+  document.getElementById("pinIn").addEventListener("keydown", function(e){
+    if (e.key === "Enter") { e.preventDefault(); tryPin(true); }
+  });
+  function focusPin(){
+    var i = document.getElementById("pinIn");
+    if(i && document.activeElement !== document.getElementById("pinGo"))
+      i.focus({preventScroll:true});
+  }
+  focusPin();
+  document.addEventListener("DOMContentLoaded", focusPin, {once:true});
+  requestAnimationFrame(focusPin);
+  window.addEventListener("load", focusPin, {once:true});
+  window.addEventListener("pageshow", focusPin);
+  window.addEventListener("focus", focusPin);
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden) focusPin();
+  });
+  // If browser focus lands on the page, typing digits still enters the PIN.
+  document.addEventListener("keydown", function(e){
+    var field = document.getElementById("pinIn");
+    if(!field || e.target === field || e.ctrlKey || e.metaKey || e.altKey ||
+       e.isComposing || !/^[0-9]$/.test(e.key)) return;
+    e.preventDefault();
+    field.focus({preventScroll:true});
+    if(field.value.length < field.maxLength){
+      field.setRangeText(e.key, field.selectionStart, field.selectionEnd, "end");
+      field.dispatchEvent(new Event("input", {bubbles:true}));
+    }
+  });
+  // Mobile browsers may require a gesture to open the keyboard. Tapping the
+  // gate background also focuses the field, without targeting the small box.
+  document.getElementById("pinGate").addEventListener("click", function(e){
+    if(e.target !== document.getElementById("pinGo")) focusPin();
+  });
+})();
+</script>
+
+<div id="glance">
+  <div id="gTk" role="group" aria-label="Stocks"></div>
+  <div id="gTop">
+    <div id="gPeriod" role="group" aria-label="Period"><button data-p="D">D</button><button data-p="W">W</button><button data-p="M">M</button><button data-p="Y">Y</button></div>
+    <button id="gUpd" title="Update"><span class="dot"></span><span id="gUpdTime">update</span></button>
+  </div>
+  <div id="gChartWrap"><canvas id="chart" aria-label="Price chart with forecasts. Tap or hover anywhere for the date and price there; touch-and-hold then slide to scrub. Drag to pan, pinch or +/- to zoom, double-tap or 0 to reset." tabindex="0"></canvas><button id="gReset" hidden>Reset</button></div>
+  <div id="gRes"></div>
+  <div id="gMeta"><span id="gAsOf"></span>
+    <details id="gHist"><summary>&#9656; History</summary><div id="gHistBody"></div></details></div>
+</div>
+<div id="chartTooltip" role="status"></div>
+<script>
+/* Stock High/Low: one screen with the chart and the high/low results.
+   The chart and the result rows are both drawn from periodView(), so they always
+   show the same forecast points; actual (already traded) extremes are marked apart. */
+const safeStorage = {
+  getItem(k){try{return localStorage.getItem(k);}catch(e){return null;}},
+  setItem(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+};
+const $ = id => document.getElementById(id);
+const fmt$ = v => "$" + Number(v).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const NICE = {"GC=F": "GOLD"};
+const nice = t => NICE[t] || t;
+const PERIODS = ["D","W","M","Y"];
+// Display preferences only; retain all collected data and history.
+let TICKERS = Object.keys(DATA_ALL).filter(t => !["NVDA", "AMZN", "SPY", "VOO"].includes(t));
+if(TICKERS.includes("META") && TICKERS.includes("QQQ")){
+  TICKERS.splice(TICKERS.indexOf("META"), 1);
+  TICKERS.splice(TICKERS.indexOf("QQQ"), 0, "META");
+}
+let CUR = safeStorage.getItem("tkr"); if(!TICKERS.includes(CUR)) CUR = TICKERS[0];
+let PERIOD = safeStorage.getItem("period"); if(!PERIODS.includes(PERIOD)) PERIOD = "D";
+let HILO_LIVE = (typeof HILO === "undefined") ? null : HILO;
+let LAST_PULL_FAILED = false;
+
+const dayLbl = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-US", {weekday:"short", month:"numeric", day:"numeric"});
+const md = iso => Number(iso.slice(5,7)) + "/" + Number(iso.slice(8,10));
+const t12 = hhmm => { const h = Number(hhmm.slice(0,2)), m = hhmm.slice(3); return ((h % 12) || 12) + ":" + m + (h < 12 ? "a" : "p"); };
+const etToday = () => new Date().toLocaleDateString("en-CA", {timeZone:"America/New_York"});
+
+function hiloValid(h){
+  if(h === null) return true;
+  if(typeof h !== "object" || typeof h.generatedAt !== "string" || isNaN(Date.parse(h.generatedAt))) return false;
+  if(h.failed) return typeof h.failed === "object";
+  if(typeof h.targetSession !== "string" || !h.latest || typeof h.latest !== "object") return false;
+  return Object.values(h.latest).every(slot => slot && Object.values(slot).every(r => r && ["high","low"].every(sd =>
+    r[sd] && [r[sd].price, r[sd].lo, r[sd].hi].every(v => Number.isFinite(v) && v > 0) && typeof r[sd].time === "string")));
+}
+function hiloRec(t){
+  const H = HILO_LIVE;
+  if(!H || H.failed) return null;
+  const slot = (H.latest || {})[t] || {};
+  return slot.intraday || slot.premarket || null;
+}
+
+/* the session's high and low traded so far and the latest price, from the page data (refreshed about every
+   30 minutes), only when that data is for the forecast session itself */
+const etDate = iso => new Date(iso).toLocaleDateString("en-CA", {timeZone:"America/New_York"});
+const atTime = s => { const m = /(\d+):(\d\d)\s*(AM|PM)/.exec((s && s.src === "actual" && s.time) || "");
+  return m ? String((Number(m[1]) % 12) + (m[3] === "PM" ? 12 : 0)).padStart(2, "0") + ":" + m[2] : null; };
+function liveToday(D, S){
+  const r = (D.ranges || {}).daily, hz = (D.horizons || {}).daily || {};
+  if(!r || !S || D.lastDailyBar !== S || !D.priceAsOf || etDate(D.priceAsOf) !== S || !(r.low > 0 && r.high >= r.low)) return null;
+  return {date:S, high:r.high, low:r.low, hiTime:atTime(hz.high), loTime:atTime(hz.low)};
+}
+/* the 80% price range for a projected turn (analyze.py turnBands), when the data carries one */
+const turnBand = (D, p) => (D.turnBands || []).find(b => b.isoDate === p.isoDate && b.type === p.type) || null;
+const short$ = v => v >= 200 ? String(Math.round(v)) : v.toFixed(v >= 20 ? 1 : 2);
+const range$ = (lo, hi) => Math.abs(hi - lo) < 0.005 ? "already set" : short$(lo) + "–" + short$(hi);
+
+/* the single source for chart and results */
+function periodView(D, per){
+  const rec = hiloRec(D.ticker);
+  if(!rec) return {rec:null, per:per, fc:[]};
+  const S = rec.session;
+  const ps = ((HILO_LIVE.periods || {})[D.ticker] || {})[per] || null;
+  const span = per === "D" ? [S, S] : (ps ? [ps.start, ps.end] : [S, S]);
+  const resolved = !!(rec.timing && rec.timing.resolved);
+  const live = liveToday(D, S);
+  // the final high can only be at or above today's high so far (the low at or below), so the day forecast
+  // and its range are lifted (lowered) to what has already traded when the market has gone past them
+  const fc = ["high","low"].map(side => {
+    const f = rec[side], so = live ? live[side] : null, past = side === "high" ? Math.max : Math.min;
+    const p = {src:"day", type:side, date:S, price:f.price, lo:f.lo, hi:f.hi, time: resolved ? f.time : null};
+    if(so){
+      if(p.time && past(f.price, so) === so && so !== f.price) p.time = live[side === "high" ? "hiTime" : "loTime"] || p.time;
+      p.price = past(p.price, so); p.lo = past(p.lo, so); p.hi = past(p.hi, so);
+    }
+    return p;
+  });
+  // the next projected turns (at most five, only those the data supports), dated after the last completed
+  // session; D plots all of them but its results stay the day forecast; W/M/Y keep only those in the period
+  const lastClose = D.chart.dates[D.chart.dates.length - 1];
+  (D.predictions || []).filter(p => p.isoDate > lastClose).slice(0, 5)
+    .filter(p => per === "D" || p.isoDate <= span[1])
+    // no price range on projected turns (user 10/21): far-out ranges were so wide a low's range topped the
+    // high before it, which told the reader nothing; the turn shows its projected price and date only
+    .forEach(p => fc.push({src:"turn", type:p.type, date:p.isoDate, price:p.price, lo:null, hi:null, basis:null}));
+  const pool = per === "D" ? fc.filter(p => p.src === "day") : fc;
+  const best = (type, better) => pool.filter(p => p.type === type).reduce((a, b) => (!a || better(b.price, a.price)) ? b : a, null);
+  // already traded: today so far (D); the period so far through yesterday plus today so far (W/M/Y)
+  let actual = null;
+  if(per === "D") actual = live ? {high:{price:live.high, date:S}, low:{price:live.low, date:S}} : null;
+  else if(ps || live){
+    actual = {high: ps ? ps.high : null, low: ps ? ps.low : null};
+    if(live && live.date >= span[0] && live.date <= span[1]){
+      if(!actual.high || live.high > actual.high.price) actual.high = {price:live.high, date:live.date};
+      if(!actual.low || live.low < actual.low.price) actual.low = {price:live.low, date:live.date};
+    }
+  }
+  return {rec:rec, per:per, S:S, lastClose:lastClose, span:span, fc:fc, timing:rec.timing || null, resolved:resolved,
+          high:best("high", (x, y) => x > y), low:best("low", (x, y) => x < y), actual:actual, live:live};
+}
+
+// Text drawn on the chart next to each prediction. Day view: price and time; when the high/low order is
+// unresolved the time is the honest two-bar window with "?", never one exact time per side.
+// Projected turns, and every point in other views: price and date (a turn's intraday time is not modelled).
+function chartLabels(v){
+  if(!v.rec) return [];
+  let when = "—";
+  if(v.timing && v.timing.consistent !== false){
+    const e = t12(v.timing.early.time), l = t12(v.timing.late.time);
+    when = e === l ? "≈" + e : e + "/" + l + "?";
+  }
+  return v.fc.map(p => ({point:p, main:p === v.high || p === v.low,
+    text: fmt$(p.price) + " " + (v.per === "D" && p.src === "day" ? (p.time ? t12(p.time) : when)
+      : (p.src === "turn" && p.lo != null ? "(" + range$(p.lo, p.hi) + ") " : "") + md(p.date))}));
+}
+
+function renderResults(v){
+  const box = $("gRes");
+  if(!v.rec){
+    const H = HILO_LIVE;
+    box.innerHTML = `<span class="lbl">&nbsp;</span><span class="val"><small>${H && H.failed ? "Forecast unavailable" : "No forecast yet"}</small></span><span></span>`;
+    return;
+  }
+  const rows = [];
+  for(const side of ["high","low"]){
+    const f = v[side], cls = side === "high" ? "hi" : "lo", name = side === "high" ? "High" : "Low";
+    let val, when = "";
+    if(v.per === "D"){
+      val = `${fmt$(f.price)}<small>${range$(f.lo, f.hi)}</small>`;
+      when = f.time ? t12(f.time) : "";
+    } else {
+      val = `${fmt$(f.price)}<small>${f.lo != null ? range$(f.lo, f.hi) + " · " : ""}proj. pt ${esc(md(f.date))}</small>`;
+      const a = v.actual && v.actual[side];
+      when = a ? `<small>so far</small> ${fmt$(a.price)} <small>${md(a.date)}</small>` : "";
+    }
+    rows.push(`<span class="lbl">${name}</span><span class="val ${cls}" data-side="${side}" data-price="${f.price}">${val}</span><span class="when">${when}</span>`);
+  }
+  if(v.per === "D" && v.timing && !v.resolved){
+    const e = v.timing.early.time, l = v.timing.late.time;
+    const txt = v.timing.consistent === false ? "times unclear"
+      : (e === l ? `both ≈${t12(e)}` : `1st ≈${t12(e)} · 2nd ≈${t12(l)}`);
+    rows.push(`<span class="lbl">Time</span><span class="when" style="text-align:left">${txt}</span><span class="when"><small>${e === l || v.timing.consistent === false ? "" : "order ?"}</small></span>`);
+  }
+  if(v.per === "D" && v.live){                                    // where the session stands right now
+    const D = DATA_ALL[CUR], at = new Date(D.priceAsOf).toLocaleTimeString("en-US", {timeZone:"America/New_York", hour:"numeric", minute:"2-digit"}).replace(" AM","a").replace(" PM","p");
+    rows.push(`<span class="lbl">Now</span><span class="when" style="text-align:left">${fmt$(D.price)} <small>${esc(at)}</small></span><span class="when"><small>so far ${fmt$(v.live.low)}–${fmt$(v.live.high)}</small></span>`);
+  }
+  box.innerHTML = rows.join("");
+}
+
+function renderMeta(v){
+  const H = HILO_LIVE, el = $("gAsOf");
+  if(!H){ el.textContent = "forecast pending"; return; }
+  if(H.failed){ el.innerHTML = `<b>forecast unavailable</b>`; return; }
+  if(!v.rec){ el.textContent = nice(CUR) + ": " + (((H.notes || {})[CUR]) || "no forecast"); return; }
+  const stale = v.S < etToday();
+  const cut = new Date(v.rec.dataCutoff).toLocaleString("en-US", {timeZone:"America/New_York", weekday:"short", hour:"numeric", minute:"2-digit"}).replace(" AM","a").replace(" PM","p");
+  const span = v.per === "D" ? dayLbl(v.S) : md(v.span[0]) + "–" + md(v.span[1]);
+  const nt = v.fc.filter(p => p.src === "turn").length;
+  const part = v.per === "D" ? (nt ? ` · + ${nt} turn${nt === 1 ? "" : "s"}` : "") : ` · partial: day + ${nt} turn${nt === 1 ? "" : "s"}`;
+  el.innerHTML = `${esc(span)}${part} · ${v.rec.kind === "intraday" ? "live" : "premarket"} · data ${esc(cut)}` + (stale ? ` · <b>stale</b>` : "") + (v.per === "D" ? " · 80% range" : "");
+}
+
+function renderUpd(D){
+  const b = $("gUpd"), H = HILO_LIVE;
+  const g = H && H.generatedAt ? new Date(H.generatedAt) : null;
+  $("gUpdTime").textContent = g ? g.toLocaleTimeString("en-US", {timeZone:"America/New_York", hour:"numeric", minute:"2-digit"}).replace(" AM","a").replace(" PM","p") : "update";
+  b.className = LAST_PULL_FAILED ? "bad" : (g && Date.now() - g.getTime() > 3 * 3600e3 ? "old" : "");
+  b.title = LAST_PULL_FAILED ? "Last update failed; previous data kept" : "Update";
+}
+
+/* ---------- chart ----------
+   One time window (VIEW) over the whole history plus the forecasts. The default window shows the recent
+   closes and every plotted forecast point; drag pans, pinch / wheel zooms, double-tap or Reset restores it. */
+const DAY = 864e5, tms = d => new Date(d).getTime(), isoOf = t => new Date(t).toISOString().slice(0, 10);
+let VIEW = null, CH = null;
+function chartRange(D, v){
+  const allD = D.chart.dates, last = allD[allD.length - 1];
+  let end = last;
+  for(const p of v.fc || []) if(p.date > end) end = p.date;
+  if(v.per === "W" && v.span && v.span[1] > end) end = v.span[1];
+  let s = Math.max(0, allD.length - ({D:22, W:30, M:45, Y:250}[v.per] || 30));
+  if(v.per === "Y" && v.span){ const i = allD.findIndex(d => d >= v.span[0]); if(i >= 0) s = Math.min(i, allD.length - 30); }
+  const pad = Math.max(2 * DAY, (tms(end) - tms(allD[s])) * 0.03);
+  return {fullA: tms(allD[0]), fullB: tms(end) + pad, defA: tms(allD[s]), defB: tms(end) + pad};
+}
+function setView(a, b){
+  if(!CH) return;
+  const minSpan = 7 * DAY, maxSpan = CH.fullB - CH.fullA;
+  let span = Math.min(Math.max(b - a, minSpan), maxSpan);
+  a = Math.min(Math.max(a, CH.fullA), CH.fullB - span);
+  VIEW = {key: CH.key, a: a, b: a + span};
+  if(Math.abs(VIEW.a - CH.defA) < DAY / 2 && Math.abs(VIEW.b - CH.defB) < DAY / 2) VIEW = null;
+  drawChart(CH.D, CH.v);
+}
+function drawChart(D, v, hover, cross){
+  const c = $("chart"), wrap = c.parentElement, dpr = window.devicePixelRatio || 1;
+  const W = Math.max(260, wrap.clientWidth || 360), H = Math.max(140, wrap.clientHeight || 260);
+  if(c.width !== Math.round(W * dpr) || c.height !== Math.round(H * dpr)){ c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+  c.__w = W; c.__h = H;
+  const x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+  const key = D.ticker + "|" + v.per, rg = chartRange(D, v);
+  if(VIEW && VIEW.key !== key) VIEW = null;
+  const t0 = VIEW ? VIEW.a : rg.defA, t1 = VIEW ? VIEW.b : rg.defB;
+  const L = 6, R = 52, T = 8, B = 18, PW = W - L - R;
+  const X = d => L + ((typeof d === "number" ? d : tms(d)) - t0) / (t1 - t0) * PW;
+  const vis = d => { const t = tms(d); return t >= t0 && t <= t1; };
+  const allD = D.chart.dates, allC = D.chart.closes;
+  let i0 = 0, i1 = allD.length - 1;
+  while(i0 < i1 && tms(allD[i0 + 1]) < t0) i0++;
+  while(i1 > i0 && tms(allD[i1 - 1]) > t1) i1--;
+  const dates = allD.slice(i0, i1 + 1), closes = allC.slice(i0, i1 + 1);
+  const fc = v.fc || [], fcIn = fc.filter(p => vis(p.date));
+  const act = [];
+  if(v.actual){ for(const side of ["high","low"]) if(v.actual[side]) act.push({type:side, date:v.actual[side].date, price:v.actual[side].price}); }
+  const actIn = act.filter(a => vis(a.date));
+  const pxs = closes.filter((_, i) => vis(dates[i])).concat(fcIn.map(p => p.price),
+    fcIn.filter(p => p.src === "day").map(p => [p.lo, p.hi]).flat(), actIn.map(a => a.price));
+  if(!pxs.length) pxs.push.apply(pxs, closes);
+  let pMin = Math.min.apply(null, pxs), pMax = Math.max.apply(null, pxs);
+  const padP = (pMax - pMin) * 0.06 || pMax * 0.01; pMin -= padP; pMax += padP;
+  const Y = p => T + (1 - (p - pMin) / (pMax - pMin)) * (H - T - B);
+  CH = {D: D, v: v, key: key, fullA: rg.fullA, fullB: rg.fullB, defA: rg.defA, defB: rg.defB, t0: t0, t1: t1, L: L, R: R, T: T, B: B, PW: PW, W: W, H: H, X: X, Y: Y,
+        priceAt: py => pMin + (1 - (py - T) / (H - T - B)) * (pMax - pMin)};
+  x.font = "600 11px system-ui,sans-serif"; x.textAlign = "left"; x.fillStyle = "#57606a";
+  const axisBoxes = [];
+  for(let g = 0; g <= 3; g++){
+    const p = pMin + g * (pMax - pMin) / 3, y = Y(p);
+    x.strokeStyle = "#eef1f4"; x.lineWidth = 1; x.beginPath(); x.moveTo(L, y); x.lineTo(W - R, y); x.stroke();
+    x.fillText("$" + (p < 100 ? p.toFixed(2) : Math.round(p).toLocaleString()), W - R + 4, y + 4);
+    axisBoxes.push({l:W - R + 2, r:W, t:y - 9, b:y + 6});
+  }
+  x.save(); x.beginPath(); x.rect(L, 0, PW + 1, H - B); x.clip();
+  if(v.span && v.per !== "D"){                                  // the selected period, lightly shaded
+    const a = Math.max(L, X(v.span[0])), b = Math.min(W - R, X(v.span[1]) + 2);
+    if(b > a){ x.fillStyle = "rgba(9,105,218,0.06)"; x.fillRect(a, T, b - a, H - T - B); }
+  }
+  x.strokeStyle = "#0969da"; x.lineWidth = 2; x.lineJoin = "round"; x.beginPath();
+  dates.forEach((d, i) => { const px = X(d), py = Y(closes[i]); i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke();
+  for(const a of actIn){                                        // already traded: hollow grey
+    x.strokeStyle = "#57606a"; x.lineWidth = 2; x.beginPath(); x.arc(X(a.date), Y(a.price), 5, 0, 7); x.stroke();
+  }
+  const turns = fc.filter(p => p.src === "turn").sort((a, b) => a.date < b.date ? -1 : 1);
+  if(turns.length){                                             // projected turns: purple dashed path from the last close
+    x.strokeStyle = "#8250df"; x.setLineDash([5, 4]); x.lineWidth = 1.4; x.beginPath();
+    x.moveTo(X(allD[allD.length - 1]), Y(allC[allC.length - 1]));
+    for(const p of turns) x.lineTo(X(p.date), Y(p.price)); x.stroke(); x.setLineDash([]);
+  }
+  for(const p of fc){
+    const px = X(p.date), py = Y(p.price), col = p.type === "high" ? "#1a7f37" : "#cf222e";
+    if(p.src === "day"){ x.strokeStyle = col; x.lineWidth = 3; x.beginPath(); x.moveTo(px, Y(p.hi)); x.lineTo(px, Y(p.lo)); x.stroke(); }
+    if(p.src === "turn" && p.lo != null){                       // a turn's 80% range: faint bar with end caps
+      x.strokeStyle = col; x.globalAlpha = 0.35; x.lineWidth = 2; x.beginPath();
+      x.moveTo(px, Y(p.hi)); x.lineTo(px, Y(p.lo)); x.moveTo(px - 4, Y(p.hi)); x.lineTo(px + 4, Y(p.hi)); x.moveTo(px - 4, Y(p.lo)); x.lineTo(px + 4, Y(p.lo));
+      x.stroke(); x.globalAlpha = 1;
+    }
+    if(p.src === "turn"){ x.fillStyle = "#fff"; x.beginPath(); x.arc(px, py, 5.5, 0, 7); x.fill(); x.strokeStyle = col; x.lineWidth = 2; x.stroke(); }
+    else { x.fillStyle = col; x.beginPath(); x.arc(px, py, 4.5, 0, 7); x.fill(); }
+  }
+  for(const p of [v.high, v.low]){                               // the two numbers in the results: ringed
+    if(!p) continue;
+    x.strokeStyle = p.type === "high" ? "#1a7f37" : "#cf222e"; x.lineWidth = 1.5;
+    x.beginPath(); x.arc(X(p.date), Y(p.price), 8.5, 0, 7); x.stroke();
+  }
+  if(hover){ x.strokeStyle = "#425a78"; x.lineWidth = 1; x.setLineDash([3, 3]); x.beginPath(); x.moveTo(X(hover.date), T); x.lineTo(X(hover.date), H - B); x.stroke(); x.setLineDash([]); }
+  if(cross){                                                    // touch-and-hold crosshair: free date/price readout
+    x.strokeStyle = "#425a78"; x.lineWidth = 1; x.setLineDash([3, 3]); x.beginPath();
+    x.moveTo(cross.px, T); x.lineTo(cross.px, H - B); x.moveTo(L, cross.py); x.lineTo(W - R, cross.py); x.stroke(); x.setLineDash([]);
+    for(const m of [cross.close, cross.path]) if(m){
+      x.fillStyle = m === cross.close ? "#0969da" : "#8250df"; x.beginPath(); x.arc(X(m.t), Y(m.price), 4, 0, 7); x.fill();
+    }
+  }
+  x.restore();
+  if(cross){                                                    // the price under the finger, on the price axis
+    const lbl = "$" + (cross.price < 1000 ? cross.price.toFixed(2) : Math.round(cross.price).toLocaleString()), y = Math.min(Math.max(cross.py, T + 8), H - B - 8);
+    x.font = "700 11px system-ui,sans-serif"; const w = x.measureText(lbl).width + 8;
+    x.fillStyle = "#425a78"; x.fillRect(W - R + 1, y - 8, Math.min(w, R - 2), 16);
+    x.fillStyle = "#fff"; x.textAlign = "left"; x.fillText(lbl, W - R + 5, y + 4);
+  }
+  x.textAlign = "center"; x.fillStyle = "#57606a"; x.font = "600 11px system-ui,sans-serif";
+  for(const t of [t0 + (t1 - t0) * 0.04, (t0 + t1) / 2, t1 - (t1 - t0) * 0.04]) x.fillText(md(isoOf(t)), Math.min(Math.max(X(t), L + 16), W - R - 16), H - 4);
+  // every visible prediction labelled on the chart itself; labels never overlap each other or a marker
+  const labels = chartLabels(v), boxes = axisBoxes.slice();
+  for(const p of fcIn.concat(actIn)){ const px = X(p.date), py = Y(p.price); boxes.push({l:px - 6, r:px + 6, t:py - 6, b:py + 6}); }
+  const hit = r => r.l < L || r.r > W - 2 || r.t < T || r.b > H - B || boxes.some(o => r.l < o.r && r.r > o.l && r.t < o.b && r.b > o.t);
+  const order = labels.filter(lb => vis(lb.point.date)).sort((a, b) => (b.main - a.main) || (a.point.src === "day" ? -1 : 1));
+  for(const lb of labels) lb.box = null;
+  for(const lb of order){
+    const p = lb.point, px = X(p.date), py = Y(p.price), col = p.type === "high" ? "#1a7f37" : "#cf222e";
+    x.font = (lb.main ? "700 12px" : "600 11px") + " system-ui,sans-serif";
+    const m = x.measureText(lb.text), w = (m && m.width) || lb.text.length * 6.5, h = lb.main ? 14 : 13;
+    const up = p.type === "high" ? -1 : 1, cand = [];
+    for(let dy = 0; dy <= 16; dy++) for(const sx of [-1, 1, 0]) for(const vy of [up, -up])
+      cand.push({ax: sx < 0 ? px - 11 - w : sx > 0 ? px + 11 : px - w / 2, ay: py + vy * (dy * h) + (vy > 0 ? 4 : -h + 4) + (dy ? 0 : vy * 2) + (sx ? 0 : vy * 6)});
+    let pick = null;
+    for(const cnd of cand){ const r = {l:cnd.ax - 2, r:cnd.ax + w + 2, t:cnd.ay, b:cnd.ay + h}; if(!hit(r)){ pick = r; break; } }
+    if(!pick){ const ax = Math.min(Math.max(L, px - w / 2), W - 2 - w); pick = {l:ax - 2, r:ax + w + 2, t:Math.min(Math.max(T, py - h / 2), H - B - h), b:0}; pick.b = pick.t + h; }
+    boxes.push(pick);
+    const cy = (pick.t + pick.b) / 2;
+    const gap = Math.max(pick.l - px, px - pick.r, 0) + Math.max(pick.t - py, py - pick.b, 0);
+    if(gap > 14){ x.strokeStyle = col; x.lineWidth = 0.8; x.beginPath(); x.moveTo(px, py); x.lineTo(pick.l < px ? pick.r - 2 : pick.l + 2, cy); x.stroke(); }
+    x.textAlign = "left"; x.lineWidth = 3; x.strokeStyle = "rgba(255,255,255,0.9)"; x.lineJoin = "round";
+    x.strokeText(lb.text, pick.l + 2, pick.b - 3); x.fillStyle = col; x.fillText(lb.text, pick.l + 2, pick.b - 3);
+    lb.box = pick;
+  }
+  window.__gLabels = labels;
+  CH.points = dates.map((d, i) => ({date:d, price:closes[i], kind:"Actual daily close"})).filter(p => vis(p.date))
+    .concat(fcIn.map(p => ({date:p.date, price:p.price, kind:(p.src === "day" ? "Day forecast " : "Projected turn ") + p.type + (p.time ? " · " + t12(p.time) : "")})))
+    .concat(actIn.map(a => ({date:a.date, price:a.price, kind:"Already traded " + a.type + (v.per === "D" ? " (today so far)" : " (period so far)")})));
+  $("gReset").hidden = !VIEW;
+  window.__gView = v;
+}
+
+/* chart interaction: tap/hover = crosshair readout at that spot, touch-and-hold then slide = scrub the crosshair, drag = pan, pinch or wheel = zoom,
+   double-tap / Reset = default */
+(function(){
+  const c = $("chart"), tip = $("chartTooltip"), ptrs = new Map();
+  let g = null, lastTap = 0, k = -1, hold = 0;
+  const HOLD_MS = 380;
+  const hide = () => { tip.style.display = "none"; };
+  const stopHold = () => { if(hold){ clearTimeout(hold); hold = 0; } };
+  /* crosshair at a finger position: the day under it, the price at its height, the actual close and the
+     projected path on that day, and any forecast plotted on that day */
+  const crossAt = (cx, cy) => {
+    const r = c.getBoundingClientRect(), D = CH.D, v = CH.v, allD = D.chart.dates, allC = D.chart.closes;
+    const fx = Math.min(Math.max((cx - r.left) * CH.W / r.width, CH.L), CH.L + CH.PW);
+    const py = Math.min(Math.max((cy - r.top) * CH.H / r.height, CH.T), CH.H - CH.B);
+    const day = isoOf(Math.round((CH.t0 + (fx - CH.L) / CH.PW * (CH.t1 - CH.t0)) / DAY) * DAY), td = tms(day);
+    const i = allD.indexOf(day), close = i >= 0 ? {t: td, price: allC[i]} : null;
+    const lastD = allD[allD.length - 1], pts = [{t: tms(lastD), price: allC[allC.length - 1]}]
+      .concat((v.fc || []).filter(p => p.src === "turn").sort((a, b) => a.date < b.date ? -1 : 1).map(p => ({t: tms(p.date), price: p.price})));
+    let path = null;
+    if(day > lastD) for(let j = 1; j < pts.length; j++) if(td <= pts[j].t){
+      const a = pts[j - 1], b = pts[j]; path = {t: td, price: a.price + (b.price - a.price) * (td - a.t) / ((b.t - a.t) || 1)}; break;
+    }
+    return {day: day, px: Math.min(Math.max(CH.X(day), CH.L), CH.L + CH.PW), py: py, price: CH.priceAt(py), close: close, path: path};
+  };
+  const scrub = (cx, cy) => {
+    if(!CH) return;
+    const cr = crossAt(cx, cy), v = CH.v;
+    drawChart(CH.D, CH.v, null, cr);
+    const wd = new Date(cr.day + "T12:00:00").toLocaleDateString("en-US", {weekday:"short"});
+    const lines = [wd + " " + cr.day, "Price here: " + fmt$(cr.price)];
+    if(cr.close) lines.push(v.live && cr.day === v.live.date ? "Latest: " + fmt$(CH.D.price) : "Close: " + fmt$(cr.close.price));
+    if(cr.path) lines.push("Projected path: \u2248" + fmt$(cr.path.price));
+    for(const p of v.fc || []) if(p.date === cr.day){
+      const when = p.src === "day" ? (p.time ? " " + t12(p.time) : "") : "";
+      lines.push((p.src === "day" ? "Forecast " : "Turn ") + p.type + ": " + fmt$(p.price) + when);
+      if(p.lo != null && p.hi - p.lo >= 0.005) lines.push("  80% range " + fmt$(p.lo) + "\u2013" + fmt$(p.hi) + (p.basis ? " (" + p.basis + ")" : ""));
+    }
+    if(v.actual) for(const side of ["high", "low"]) if(v.actual[side] && v.actual[side].date === cr.day) lines.push("Already traded " + side + ": " + fmt$(v.actual[side].price) +
+      (v.live && v.live.date === cr.day && v.live[side === "high" ? "hiTime" : "loTime"] ? " at " + t12(v.live[side === "high" ? "hiTime" : "loTime"]) : ""));
+    tip.textContent = lines.join("\n"); tip.style.display = "block";
+    tip.style.left = Math.max(8, Math.min(cx + 14, window.innerWidth - 250)) + "px";
+    tip.style.top = Math.max(8, cy - 30 - 20 * lines.length) + "px";          // above the finger, not under it
+  };
+  const show = (pt, cx, cy) => {
+    if(!CH) return;
+    drawChart(CH.D, CH.v, pt);
+    tip.textContent = pt.kind + "\n" + pt.date + "\n" + fmt$(pt.price); tip.style.display = "block";
+    tip.style.left = Math.max(8, Math.min(cx + 12, window.innerWidth - 250)) + "px"; tip.style.top = Math.max(8, cy - 60) + "px";
+  };
+  const nearest = (cx, cy) => {
+    const r = c.getBoundingClientRect(), px = (cx - r.left) * CH.W / r.width, py = (cy - r.top) * CH.H / r.height;
+    return CH.points.reduce((a, b) => Math.hypot(CH.X(b.date) - px, CH.Y(b.price) - py) < Math.hypot(CH.X(a.date) - px, CH.Y(a.price) - py) ? b : a);
+  };
+  const inspect = e => { if(CH && CH.points && CH.points.length) show(nearest(e.clientX, e.clientY), e.clientX, e.clientY); };
+  const scale = () => { const r = c.getBoundingClientRect(); return (CH.t1 - CH.t0) / (CH.PW * r.width / CH.W); };   // ms per CSS px
+  const timeAt = cx => { const r = c.getBoundingClientRect(); return CH.t0 + ((cx - r.left) * CH.W / r.width - CH.L) / CH.PW * (CH.t1 - CH.t0); };
+  const zoom = (f, cx) => { const tm = timeAt(cx); setView(tm - (tm - CH.t0) * f, tm + (CH.t1 - tm) * f); };
+  c.onpointerdown = e => {
+    if(e.pointerId === undefined){ inspect(e); return; }
+    try { c.setPointerCapture(e.pointerId); } catch(err) {}
+    ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    const ps = [...ptrs.values()];
+    if(ps.length === 1){
+      g = {kind:"tap", x:e.clientX, y:e.clientY, t0:CH.t0, t1:CH.t1};
+      const id = e.pointerId;
+      stopHold(); hold = setTimeout(() => {
+        hold = 0; const q = ptrs.get(id);
+        if(g && g.kind === "tap" && q){ g = {kind:"scrub"}; scrub(q.x, q.y); }
+      }, HOLD_MS);
+    }
+    else if(ps.length === 2){ stopHold(); hide(); g = {kind:"pinch", d:Math.max(20, Math.abs(ps[0].x - ps[1].x)), mid:(ps[0].x + ps[1].x) / 2, tm:timeAt((ps[0].x + ps[1].x) / 2), span:CH.t1 - CH.t0}; }
+  };
+  c.onpointermove = e => {
+    if(!CH) return;
+    if(!ptrs.has(e.pointerId)){ if(e.pointerType !== "touch") scrub(e.clientX, e.clientY); return; }   // mouse hover: crosshair
+    ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    const ps = [...ptrs.values()];
+    if(g && g.kind === "scrub"){ scrub(e.clientX, e.clientY); return; }
+    if(g && g.kind === "pinch" && ps.length >= 2){
+      const d = Math.max(20, Math.abs(ps[0].x - ps[1].x)), span = g.span * g.d / d, mid = (ps[0].x + ps[1].x) / 2;
+      const f = (timeAt(mid) - CH.t0) / (CH.t1 - CH.t0);
+      setView(g.tm - f * span, g.tm + (1 - f) * span);
+    } else if(g && (g.kind === "tap" || g.kind === "pan")){
+      const dx = e.clientX - g.x;
+      if(g.kind === "tap" && Math.abs(dx) < 8 && Math.abs(e.clientY - g.y) < 8) return;
+      if(g.kind === "tap"){ stopHold(); hide(); g = {kind:"pan", x:g.x, t0:g.t0, t1:g.t1, ms:scale()}; }
+      setView(g.t0 - dx * g.ms, g.t1 - dx * g.ms);
+    }
+  };
+  const end = e => {
+    if(!ptrs.has(e.pointerId)) return;
+    ptrs.delete(e.pointerId);
+    stopHold();
+    if(g && g.kind === "scrub"){ if(!ptrs.size) g = null; return; }            // the readout stays until the next tap
+    if(g && g.kind === "tap" && !ptrs.size){
+      const now = Date.now();
+      if(now - lastTap < 320){ VIEW = null; hide(); drawChart(CH.D, CH.v); lastTap = 0; }
+      else { lastTap = now; scrub(e.clientX, e.clientY); }       // a tap anywhere: date and price at that spot
+    }
+    if(ptrs.size === 1){ const p = [...ptrs.values()][0]; g = {kind:"pan", x:p.x, t0:CH.t0, t1:CH.t1, ms:scale()}; }
+    else if(!ptrs.size) g = null;
+  };
+  c.onpointerup = end; c.onpointercancel = end;
+  c.oncontextmenu = e => { e.preventDefault(); };                              // no long-press menu over the chart
+  c.onpointerleave = e => { if(e && e.pointerType === "touch") return; hide(); if(CH) drawChart(CH.D, CH.v); };
+  c.onwheel = e => { if(!CH) return; e.preventDefault(); hide(); zoom(Math.exp(e.deltaY * 0.0015), e.clientX); };
+  c.onkeydown = e => {
+    if(!CH) return;
+    if(e.key === "Escape"){ hide(); drawChart(CH.D, CH.v); return; }
+    if(e.key === "+" || e.key === "="){ e.preventDefault(); zoom(0.7, c.getBoundingClientRect().left + CH.W / 2); return; }
+    if(e.key === "-"){ e.preventDefault(); zoom(1.4, c.getBoundingClientRect().left + CH.W / 2); return; }
+    if(e.key === "0"){ VIEW = null; drawChart(CH.D, CH.v); return; }
+    if(e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const closes = CH.points.filter(p => p.kind === "Actual daily close");
+    if(!closes.length) return;
+    k = k < 0 || k >= closes.length ? closes.length - 1 : k;
+    k = Math.max(0, Math.min(closes.length - 1, k + (e.key === "ArrowLeft" ? -1 : 1)));
+    const r = c.getBoundingClientRect(), pt = closes[k];
+    show(pt, r.left + CH.X(pt.date) * r.width / CH.W, r.top + CH.Y(pt.price) * r.height / CH.H);
+  };
+  const reset = () => { VIEW = null; hide(); if(CH) drawChart(CH.D, CH.v); };
+  $("gReset").onclick = reset; $("gReset").onpointerup = e => { if(e.pointerType === "touch") reset(); };
+})();
+
+/* ---------- history (behind the arrow) ---------- */
+function renderHistory(){
+  const H = HILO_LIVE, rows = ((H && H.history) || []).filter(r => r.ticker === CUR);
+  $("gHistBody").innerHTML = `<button type="button" onclick="document.getElementById('gHist').open=false">&times;</button>
+    <b>${esc(nice(CUR))}: past forecasts vs actual</b>
+    <table><tr><th>Day</th><th></th><th>Fcst</th><th>Actual</th><th>Err</th><th>Time f/a</th></tr>${rows.map(r =>
+      `<tr><td>${md(r.session)}</td><td>${r.side === "high" ? "H" : "L"}</td><td>${fmt$(r.pred)}</td><td>${fmt$(r.actual)}</td><td>${esc(r.err)}%</td><td>${esc(r.predTime)}/${esc(r.actualTime)}</td></tr>`).join("")
+      || '<tr><td colspan="6">No completed forecast days yet.</td></tr>'}</table>`;
+}
+
+/* ---------- render ---------- */
+function renderAll(){
+  const D = DATA_ALL[CUR];
+  const tk = $("gTk"), had = document.activeElement && document.activeElement.parentElement === tk;
+  tk.innerHTML = TICKERS.map(t => `<button data-t="${esc(t)}" aria-pressed="${t === CUR}"${t === CUR ? ' class="on"' : ""}>${esc(nice(t))}<small>${fmt$(DATA_ALL[t].price)}</small></button>`).join("");
+  if(had){ const b = tk.querySelector("button.on"); if(b) b.focus(); }
+  document.querySelectorAll("#gPeriod button").forEach(b => b.classList.toggle("on", b.dataset.p === PERIOD));
+  const v = periodView(D, PERIOD);
+  renderResults(v); renderMeta(v); renderUpd(D);
+  drawChart(D, v);
+  if($("gHist").open) renderHistory();
+}
+const pickStock = e => {
+  const b = e.target.closest("button[data-t]");
+  if(!b || b.dataset.t === CUR) return;
+  CUR = b.dataset.t; safeStorage.setItem("tkr", CUR); renderAll();
+};
+$("gTk").onclick = pickStock;                                   // mouse and keyboard
+$("gTk").onpointerup = e => { if(e.pointerType === "touch") pickStock(e); };   // a touch right after a chart drag gets no click
+document.querySelectorAll("#gPeriod button").forEach(b => {
+  const pick = () => { if(PERIOD === b.dataset.p) return; PERIOD = b.dataset.p; safeStorage.setItem("period", PERIOD); renderAll(); };
+  b.onclick = pick; b.onpointerup = e => { if(e.pointerType === "touch") pick(); };
+});
+$("gHist").addEventListener("toggle", () => { if($("gHist").open) renderHistory(); });
+
+/* ---------- update: newest published data, validated, rolled back on failure ---------- */
+(function(){
+  const RAW = "https://raw.githubusercontent.com/elljp1/stock-dashboard/main/data.js";
+  function grab(txt, name){
+    const i = txt.indexOf("const " + name + " = ");
+    if(i < 0) return {found:false};
+    let s = txt.slice(i + name.length + 9).split(String.fromCharCode(10) + "const ")[0].trim();
+    if(s.endsWith(";")) s = s.slice(0, -1);
+    try { return {found:true, value:JSON.parse(s)}; } catch(e) { return {found:true, bad:true}; }
+  }
+  function swapIn(txt){
+    const d = grab(txt, "DATA_ALL"), fresh = d.value;
+    if(!fresh || !Object.keys(fresh).length) throw new Error("no data in response");
+    for(const [t, x] of Object.entries(fresh)){
+      if(!x || !Number.isFinite(x.price) || x.price <= 0 || !x.chart || !Array.isArray(x.chart.dates) || !x.chart.dates.length ||
+         x.chart.dates.length !== (x.chart.closes || []).length || !x.chart.closes.every(c => Number.isFinite(c) && c > 0))
+        throw new Error("invalid data for " + t);
+    }
+    if(Object.keys(DATA_ALL).some(t => !fresh[t])) throw new Error("incomplete refresh");
+    const h = grab(txt, "HILO");
+    let nextHilo;
+    if(!h.found) nextHilo = {failed:{at:new Date().toISOString(), reason:"no forecasts in refreshed data"}, stale:true, generatedAt:new Date().toISOString()};
+    else {
+      if(h.bad || !hiloValid(h.value)) throw new Error("forecast data invalid");
+      nextHilo = h.value;
+      if(nextHilo && HILO_LIVE && !nextHilo.failed && !HILO_LIVE.failed && Date.parse(nextHilo.generatedAt) < Date.parse(HILO_LIVE.generatedAt))
+        throw new Error("older forecast rejected");
+    }
+    const backData = JSON.parse(JSON.stringify(DATA_ALL)), backHilo = HILO_LIVE;
+    const assign = (obj, val) => { Object.keys(obj).forEach(k => delete obj[k]); Object.assign(obj, val); };
+    try { assign(DATA_ALL, fresh); HILO_LIVE = nextHilo; renderAll(); }
+    catch(e) { assign(DATA_ALL, backData); HILO_LIVE = backHilo; renderAll(); throw e; }
+  }
+  async function pullLatest(){
+    const btn = $("gUpd"); btn.disabled = true;
+    try {
+      const r = await fetch(RAW + "?t=" + Date.now(), {cache:"no-store"});
+      if(!r.ok) throw new Error("fetch failed " + r.status);
+      swapIn(await r.text()); LAST_PULL_FAILED = false;
+    } catch(e) { LAST_PULL_FAILED = true; }
+    finally { btn.disabled = false; renderUpd(DATA_ALL[CUR]); }
+  }
+  window.__pullLatest = pullLatest;
+  $("gUpd").onclick = pullLatest;
+  setInterval(() => { if(!document.hidden) pullLatest(); }, 5 * 60 * 1000);
+})();
+
+renderAll();
+let _rt = null;
+window.addEventListener("resize", () => { clearTimeout(_rt); _rt = setTimeout(renderAll, 200); });
+</script>
+</body>
+</html>

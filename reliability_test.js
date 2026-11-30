@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 require('node:child_process').execFileSync(process.execPath, ['pin_test.js'], {stdio:'inherit'});
 const fs=require('node:fs');
 const {JSDOM}=require('jsdom');
-const html=fs.readFileSync('index.html','utf8');
+const html=fs.readFileSync('classic.html','utf8');
 const payload=fs.readFileSync('data.js','utf8');
 let response=payload, failNetwork=false;
 const errors=[];
