@@ -62,6 +62,16 @@ td.r,th.r{text-align:right}
 .note{font-size:12px; color:var(--faint); margin-top:8px}
 footer{display:flex; justify-content:space-between; align-items:center; gap:10px; color:var(--faint); font-size:12.5px; margin-top:6px}
 footer a{color:var(--acc); font-weight:600; text-decoration:none}
+.seg{display:flex; gap:4px; background:var(--soft); border-radius:10px; padding:3px; margin:0 0 12px}
+.seg button{flex:1; font:inherit; font-size:13.5px; font-weight:700; border:0; border-radius:8px; padding:6px; background:none; color:var(--dim); cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card); color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tap{cursor:pointer; -webkit-tap-highlight-color:transparent}
+.tap:focus-visible{outline:2px solid var(--acc); outline-offset:2px}
+.tap.on{border-color:var(--acc)}
+.more{font-size:12.5px; font-weight:600; color:var(--acc); text-align:center; margin-top:8px}
+.plan{font-size:14px; background:var(--soft); border-radius:10px; padding:9px 10px; margin-top:12px}
+.rel{font-size:13px; color:var(--dim); margin-top:10px}
+.rel b{color:var(--ink)}
 /* mockup switcher (preview only) */
 #mockbar{position:sticky; top:0; z-index:5; display:flex; gap:6px; justify-content:center; padding:8px; background:#1d2330}
 #mockbar button{font:inherit; font-size:13px; font-weight:700; border:0; border-radius:8px; padding:6px 12px; background:#323a4b; color:#e8ebf0; cursor:pointer}
@@ -148,7 +158,10 @@ function chart(t, o){
   const today = o.today ? (x.dayForecasts || []).find(f => f.date >= last) : null;
   const vals = closes.concat(fut.map(f => f.price), [px], today ? [today.high, today.low] : []);
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
-  const X = i => padL + (W - padL - padR) * (i / Math.max(1, span));
+  // past history fills the left 2/3; the forecast always gets the right 1/3, whatever the range
+  const plotW = W - padL - padR, split = fut.length ? padL + plotW * 0.66 : W - padR;
+  const fk = fut.length ? fut[fut.length-1].k + 1 : 1, nPast = closes.length - 1;
+  const X = i => i <= nPast ? padL + (split - padL) * (i / Math.max(1, nPast)) : split + (W - padR - split) * ((i - nPast) / fk);
   const Y = v => padT + (H - padT - padB) * (1 - (v - lo) / (hi - lo));
   const i0 = closes.length - 1, xNow = X(i0);
   let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(nm(t))} price with projected turns">`;
@@ -226,6 +239,11 @@ function trustLine(){
   const ch = rs.reduce((a,r) => a + r.chanceHitPct * r.summary.scored, 0) / (n || 1);
   return `<div class="trustline"><b>${Math.round(hit)}% hit vs ${Math.round(ch)}% chance</b> on turn dates (${n} graded). Not yet better than luck — size small.</div>`;
 }
+function rel(t){
+  const x = D[t] || {}, tr = x.timingReview || {}, sm = tr.summary || {}, ta = x.timeAccuracy || {};
+  return {hit: sm.hitRatePct != null ? Math.round(sm.hitRatePct) : "—", ch: tr.chanceHitPct != null ? Math.round(tr.chanceHitPct) : "—", n: sm.scored || 0,
+          within60: ta.graded ? Math.round(100 * ta.within60 / ta.graded) : null, stood: x.stability && x.stability.stoodDays};
+}
 function head(t){
   const x = D[t], c = chg(t);
   return `<div class="ctop"><span class="nm">${esc(nm(t))}</span><span><span class="px">${money(x.price)}</span>${c != null ? `<span class="chg ${c >= 0 ? "hi" : "lo"}">${pct(c)}</span>` : ""}</span></div>`;
@@ -258,13 +276,22 @@ const V = {
       ${actionCard(now, true)}
       ${trustLine()}`;
   },
-  b(now){ // every stock with its own chart
+  b(now){ // every stock with its own chart; tap a card for more
+    const R = {"1M":22, "3M":63, "6M":126};
     return `${actionCard(now, true)}
+      <div class="seg" role="group" aria-label="Chart range">${Object.keys(R).map(k =>
+        `<button data-r="${k}" aria-pressed="${state.r === k}">${k}</button>`).join("")}</div>
       ${MAIN.filter(t => D[t]).map(t => {
-        const d = legs(t)[0];
-        return `<section class="card">${head(t)}
+        const d = legs(t)[0], open = state.open.includes(t), r = rel(t);
+        return `<section class="card tap${open ? " on" : ""}" data-open="${esc(t)}" role="button" tabindex="0" aria-expanded="${open}">${head(t)}
           ${d ? `<div class="sub" style="margin-top:2px">Next: <span class="${d.type === "high" ? "hi" : "lo"}"><b>${d.type.toUpperCase()} ${money(d.price)}</b></span> · ${day(d.isoDate)} ${esc(clock(d.time))} · ${esc(when(d.isoDate, now))}</div>` : ""}
-          ${chart(t, {w:360, h:210, days:22, legs:2, times:false, today:false})}</section>`;
+          ${chart(t, {w:360, h: open ? 280 : 210, days:R[state.r], legs: open ? 3 : 2, times: open, today: open})}
+          ${open ? `${todayStats(t, now)}
+            <div style="margin-top:12px">${turnTable(t, now)}</div>
+            ${D[t].outlook && D[t].outlook.action ? `<div class="plan">${esc(D[t].outlook.action.charAt(0).toUpperCase() + D[t].outlook.action.slice(1))}.</div>` : ""}
+            <div class="rel">${esc(nm(t))} turn dates: <b>${r.hit}%</b> hit vs <b>${r.ch}%</b> chance (${r.n} graded)${r.within60 != null ? ` · time of day within 1 hr: <b>${r.within60}%</b>` : ""}${r.stood ? ` · call unchanged ${r.stood} day${r.stood === 1 ? "" : "s"}` : ""}.</div>
+            <div class="more">Tap to close ▲</div>` : `<div class="more">Tap for turns, today's range and accuracy ▼</div>`}
+        </section>`;
       }).join("")}
       ${trustLine()}`;
   },
@@ -283,8 +310,8 @@ const V = {
   }
 };
 
-let state = {v:"a", t:"QQQ"};
-try { const s = JSON.parse(localStorage.getItem("mock") || "null"); if (s && V[s.v] && D[s.t]) state = s; } catch(e){}
+let state = {v:"a", t:"QQQ", r:"1M", open:[]};
+try { const s = JSON.parse(localStorage.getItem("mock") || "null"); if (s && V[s.v] && D[s.t]) state = Object.assign(state, s); } catch(e){}
 function render(){
   const now = etNow(), m = market(now);
   document.getElementById("app").innerHTML = `<header><h1>Turns</h1><span class="pill ${m.cls}"><span class="dot"></span>${esc(m.txt)}</span></header>
@@ -292,6 +319,12 @@ function render(){
     <footer><span>Data ${esc(String((D.QQQ || {}).generated || "").replace(/ - .*$/,""))}</span><a href="https://claude.ai/artifact/83B9JeJriS85QcGxh2FBGR" target="_blank" rel="noopener">My trades ↗</a></footer>
     <div class="note">Projections only. Confirm strike and premium at the broker.</div>`;
   document.querySelectorAll(".chip").forEach(b => b.onclick = () => { state.t = b.dataset.t; save(); render(); });
+  document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { state.r = b.dataset.r; save(); render(); });
+  document.querySelectorAll("[data-open]").forEach(c => {
+    const go = () => { const t = c.dataset.open; state.open = state.open.includes(t) ? state.open.filter(z => z !== t) : state.open.concat(t); save(); render();
+      const el = document.querySelector(`[data-open="${CSS.escape(t)}"]`); if (el) el.scrollIntoView({block:"nearest"}); };
+    c.onclick = go; c.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } };
+  });
   document.querySelectorAll("#mockbar button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === state.v));
 }
 function save(){ try { localStorage.setItem("mock", JSON.stringify(state)); } catch(e){} }
