@@ -112,8 +112,12 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | Joint | Sell to open QQQ $625 put 12/18 x1 | $16.00 GFD (extended hours) | filled 11/19 4:00pm at $16.00 (QQQ ~645.10); buy to close $8.00 GTC (placed 11/27) filled 11/30 7:30am, +$800 (+50%); against the app's leg at entry (QQQ low 11/23 ~634.49) | $62,500 | 11/19 3:37pm |
 | Individual | Sell to open META $630 call 12/31 x1 (covered by 100 shares) | $37.00 GTC (extended hours) | cancelled 11/30 7:33am, unfilled | 100 META shares | 11/27 2:21pm |
 | Joint | Sell to open META $630 call 12/31 x1 (covered by 100 shares) | $37.00 GTC (extended hours) | cancelled 11/30 7:33am, unfilled | 100 META shares | 11/27 2:21pm |
-| Individual | Sell to open META $650 call 12/31 x1 (covered by 100 shares) | $28.00 GTC (extended hours) | filled 11/30 9:36am at $28.00 (META ~639.6); no exit order | 100 META shares | 11/30 9:18am |
-| Joint | Sell to open META $650 call 12/31 x1 (covered by 100 shares) | $28.00 GTC (extended hours) | filled 11/30 9:36am at $28.00 (META ~639.6); no exit order | 100 META shares | 11/30 9:18am |
+| Individual | Sell to open META $650 call 12/31 x1 (covered by 100 shares) | $28.00 GTC (extended hours) | filled 11/30 9:36am at $28.00 (META ~639.6); bought to close 10:09am at $21.00, +$700 (+25%) | 100 META shares | 11/30 9:18am |
+| Joint | Sell to open META $650 call 12/31 x1 (covered by 100 shares) | $28.00 GTC (extended hours) | filled 11/30 9:36am at $28.00 (META ~639.6); bought to close 10:09am at $21.00, +$700 (+25%) | 100 META shares | 11/30 9:18am |
+| Individual | Sell to open META $650 call 12/31 x1 (covered, re-offer) | $28.00 GTC (extended hours) | resting | 100 META shares | 11/30 10:13am |
+| Joint | Sell to open META $650 call 12/31 x1 (covered, re-offer) | $28.00 GTC (extended hours) | resting | 100 META shares | 11/30 10:13am |
+| Individual | Sell to open QQQ $675 call 12/31 x1 (covered by 100 shares) | $13.00 GTC (extended hours) | resting | 100 QQQ shares | 11/30 10:04am |
+| Joint | Sell to open QQQ $675 call 12/31 x1 (covered by 100 shares) | $13.00 GTC (extended hours) | resting | 100 QQQ shares | 11/30 10:04am |
 
 ## Alert log (graded at expiry, taken or not)
 
