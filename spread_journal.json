@@ -60,7 +60,8 @@
     ],
     "maxTotalOpenRiskPct": 25,
     "method": "User 12/1 11:45am ET ('1'): dip/pop rules replace turn timing. Sell a put when the price is 4%+ below the 10-day high; sell a call after a 5%+ rise in 3 sessions. ~30-day expiry (22-36), strike ~4% out of the money, premium at least 1% of strike, 1 contract. GTC buy-back at 50% right after the fill; no time exit, no stop order (2x premium or a close through the strike is a warning only). App turns are information only (5-year test: 14% land within 2 days). Alerts lock for 3 trading days; every alert is paper-scored.",
-    "alertStyle": "10/30 11:47am ET user: no more spread alerts; scans alert single-leg sold puts (at projected LOWs) and sold calls (at projected HIGHs) only, premium >= 1% of strike, 1 contract, exit 50% buy-back or at the exit turn, stop 2x premium."
+    "alertStyle": "10/30 11:47am ET user: no more spread alerts; scans alert single-leg sold puts (at projected LOWs) and sold calls (at projected HIGHs) only, premium >= 1% of strike, 1 contract, exit 50% buy-back or at the exit turn, stop 2x premium.",
+    "exitLadder": "User 12/1 3:20pm ('1'): take profit at 20% on days 1-2, 30% on days 3-4, 50% on days 5-7, 75% from day 8 (50% GTC on the fill day). 8-month test: 1.21x holding to expiry, best $ per position-day."
   },
   "monthly": [
     {
@@ -5233,17 +5234,13 @@
         "pctOfStrike": 4.94,
         "coverage": "covered: Individual holds 700 HOOD (up to 7 calls)",
         "breakeven": 82.9,
-        "plannedExit": "GTC buy-back $1.95 (50%) right after the fill; warning only at $7.80 (2x) or a close above the strike",
+        "plannedExit": "Ladder: GTC buy-back at 50% on day 0, then 20% on days 1-2, 30% on days 3-4, 50% on days 5-7, 75% from day 8; warning only at 2x or a close above the strike",
         "validUntil": "2026-12-04",
         "appLine": "App's next turn: high 12/01 ~$77.87 (information only)",
         "reason": "Pop: up 14.8% in 3 sessions (from $65.78 close 11/25); premium 4.94% of strike; no earnings before expiry.",
         "contracts": 1,
         "taken": false,
-        "outcome": "pending",
-        "paper": {
-          "status": "open",
-          "entry": 3.9
-        }
+        "outcome": "pending"
       },
       {
         "id": 130,
@@ -5261,17 +5258,13 @@
         "pctOfStrike": 2.85,
         "coverage": "uncovered: needs 100 shares or naked-call approval",
         "breakeven": 457.68,
-        "plannedExit": "GTC buy-back $6.35 (50%) right after the fill; warning only at $25.35 (2x) or a close above the strike",
+        "plannedExit": "Ladder: GTC buy-back at 50% on day 0, then 20% on days 1-2, 30% on days 3-4, 50% on days 5-7, 75% from day 8; warning only at 2x or a close above the strike",
         "validUntil": "2026-12-04",
         "appLine": "App's next turn: high 12/04 ~$442.88 (information only)",
         "reason": "Pop: up 11.7% in 3 sessions (from $380.14 close 11/25); premium 2.85% of strike; no earnings before expiry.",
         "contracts": 1,
         "taken": false,
-        "outcome": "pending",
-        "paper": {
-          "status": "open",
-          "entry": 12.675
-        }
+        "outcome": "pending"
       },
       {
         "id": 131,
@@ -5289,17 +5282,13 @@
         "pctOfStrike": 1.02,
         "coverage": "uncovered: Individual/Joint QQQ shares already cover the 12/31 675C",
         "breakeven": 702.06,
-        "plannedExit": "GTC buy-back $3.53 (50%) right after the fill; warning only at $14.11 (2x) or a close above the strike",
+        "plannedExit": "Ladder: GTC buy-back at 50% on day 0, then 20% on days 1-2, 30% on days 3-4, 50% on days 5-7, 75% from day 8; warning only at 2x or a close above the strike",
         "validUntil": "2026-12-04",
         "appLine": "App's next turn: high 12/02 ~$667.99 (information only)",
         "reason": "Pop: up 5.4% in 3 sessions (from $633.93 close 11/25); premium 1.02% of strike; no earnings before expiry.",
         "contracts": 1,
         "taken": false,
-        "outcome": "pending",
-        "paper": {
-          "status": "open",
-          "entry": 7.055
-        }
+        "outcome": "pending"
       },
       {
         "id": 132,
@@ -5317,17 +5306,13 @@
         "pctOfStrike": 2.52,
         "coverage": "uncovered: Individual/Joint META shares already cover the 12/31 650C",
         "breakeven": 697.15,
-        "plannedExit": "GTC buy-back $8.60 (50%) right after the fill; warning only at $34.30 (2x) or a close above the strike",
+        "plannedExit": "Ladder: GTC buy-back at 50% on day 0, then 20% on days 1-2, 30% on days 3-4, 50% on days 5-7, 75% from day 8; warning only at 2x or a close above the strike",
         "validUntil": "2026-12-04",
         "appLine": "App's next turn: high 12/08 ~$678.76 (information only)",
         "reason": "Pop: up 6.6% in 3 sessions (from $609.89 close 11/25); premium 2.52% of strike; no earnings before expiry.",
         "contracts": 1,
         "taken": false,
-        "outcome": "pending",
-        "paper": {
-          "status": "open",
-          "entry": 17.15
-        }
+        "outcome": "pending"
       },
       {
         "id": 133,
@@ -5345,27 +5330,126 @@
         "pctOfStrike": 1.88,
         "coverage": "uncovered: needs 100 shares or naked-call approval",
         "breakeven": 320.93,
-        "plannedExit": "GTC buy-back $2.95 (50%) right after the fill; warning only at $11.85 (2x) or a close above 315",
+        "plannedExit": "Ladder: GTC buy-back at 50% on day 0, then 20% on days 1-2, 30% on days 3-4, 50% on days 5-7, 75% from day 8; warning only at 2x or a close above the strike",
         "validUntil": "2026-12-04",
         "appLine": "App's next turn: high 12/08 ~$300.40 (information only)",
         "reason": "Pop: up 9.7% in 3 sessions (from $273.10 close 11/25); premium 1.88% of strike; mid up $0.45 since #128; no earnings before expiry.",
         "contracts": 1,
         "taken": false,
-        "outcome": "pending",
-        "paper": {
-          "status": "open",
-          "entry": 5.925
-        }
+        "outcome": "pending"
       }
     ],
-    "paperScore": {
+    "paperTest": {
       "since": "2026-12-01",
-      "alerts": 6,
-      "won": 0,
-      "lost": 0,
-      "open": 5,
-      "winPct": null,
-      "paperPnl": 0
+      "until": "about 2026-12-29",
+      "ladder": "day 0: 50%, days 1-2: 20%, days 3-4: 30%, days 5-7: 50%, day 8+: 75% (closed at the 4:00pm mark; expiry at intrinsic; no stop)",
+      "WAIT": {
+        "open": [
+          {
+            "alert": 129,
+            "symbol": "HOOD",
+            "side": "call",
+            "contract": "HOOD 12/31 79C",
+            "instrumentId": "daa078a9-0cf8-4e70-b3d5-f5664feb480c",
+            "entry": 3.9,
+            "entryDate": "2026-12-01"
+          },
+          {
+            "alert": 130,
+            "symbol": "TSLA",
+            "side": "call",
+            "contract": "TSLA 12/31 445C",
+            "instrumentId": "ab2839a7-e9be-49d5-a9be-d3a70e2d3bfa",
+            "entry": 12.675,
+            "entryDate": "2026-12-01"
+          },
+          {
+            "alert": 131,
+            "symbol": "QQQ",
+            "side": "call",
+            "contract": "QQQ 12/31 695C",
+            "instrumentId": "b6889b83-34c1-4bbd-b293-84dcb1d7ce97",
+            "entry": 7.055,
+            "entryDate": "2026-12-01"
+          },
+          {
+            "alert": 132,
+            "symbol": "META",
+            "side": "call",
+            "contract": "META 12/31 680C",
+            "instrumentId": "8873daad-1a45-457c-96b2-e63836ba8f7c",
+            "entry": 17.15,
+            "entryDate": "2026-12-01"
+          },
+          {
+            "alert": 133,
+            "symbol": "GOOGL",
+            "side": "call",
+            "contract": "GOOGL 12/31 315C",
+            "instrumentId": "884e6433-0df5-4c39-8dd5-7e708440f98d",
+            "entry": 5.925,
+            "entryDate": "2026-12-01"
+          }
+        ],
+        "closed": [],
+        "closedPnl": 0,
+        "openMtm": 0,
+        "total": 0
+      },
+      "RESELL": {
+        "open": [
+          {
+            "alert": 129,
+            "symbol": "HOOD",
+            "side": "call",
+            "contract": "HOOD 12/31 79C",
+            "instrumentId": "daa078a9-0cf8-4e70-b3d5-f5664feb480c",
+            "entry": 3.9,
+            "entryDate": "2026-12-01"
+          },
+          {
+            "alert": 130,
+            "symbol": "TSLA",
+            "side": "call",
+            "contract": "TSLA 12/31 445C",
+            "instrumentId": "ab2839a7-e9be-49d5-a9be-d3a70e2d3bfa",
+            "entry": 12.675,
+            "entryDate": "2026-12-01"
+          },
+          {
+            "alert": 131,
+            "symbol": "QQQ",
+            "side": "call",
+            "contract": "QQQ 12/31 695C",
+            "instrumentId": "b6889b83-34c1-4bbd-b293-84dcb1d7ce97",
+            "entry": 7.055,
+            "entryDate": "2026-12-01"
+          },
+          {
+            "alert": 132,
+            "symbol": "META",
+            "side": "call",
+            "contract": "META 12/31 680C",
+            "instrumentId": "8873daad-1a45-457c-96b2-e63836ba8f7c",
+            "entry": 17.15,
+            "entryDate": "2026-12-01"
+          },
+          {
+            "alert": 133,
+            "symbol": "GOOGL",
+            "side": "call",
+            "contract": "GOOGL 12/31 315C",
+            "instrumentId": "884e6433-0df5-4c39-8dd5-7e708440f98d",
+            "entry": 5.925,
+            "entryDate": "2026-12-01"
+          }
+        ],
+        "closed": [],
+        "closedPnl": 0,
+        "openMtm": 0,
+        "total": 0
+      },
+      "note": "WAIT re-enters only on a new alert; RESELL re-sells the same symbol/side at once after each exit."
     }
   },
   "executedTrades": {

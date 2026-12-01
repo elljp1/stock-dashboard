@@ -477,7 +477,7 @@ function renderAction(){
       <div class="sub">${why(s)}. Price ${fmt$(s.px)}.</div>
       <dl class="kv"><dt>Expiry</dt><dd>about 30 days out (22–36)</dd>
         <dt>Premium</dt><dd>at least 1% of the strike</dd>
-        <dt>Exit</dt><dd>GTC buy-back at 50% of the premium, placed right after the fill</dd>
+        <dt>Exit</dt><dd>take profit at 20% on days 1–2, 30% on days 3–4, 50% on days 5–7, 75% after (GTC, moved up as days pass)</dd>
         <dt>Watch</dt><dd>2× premium or a close through the strike (warning only)</dd></dl>
       ${live.length > 1 ? `<div class="sub" style="margin-top:6px">Also: ${live.slice(1).map(x => esc(nice(x.t)) + " sell " + x.kind).join(", ")}</div>` : ""}`;
     return;

@@ -5232,3 +5232,11 @@ not a rule.
 4%+ dip from the 10-day high, call after a 5%+ rise in 3 sessions; ~30-day expiry; strike ~4%
 out of the money; GTC buy-back at 50%). Turns are information only. Alerts lock for 3 trading
 days and are paper-scored from today so the rule's live record can be checked.
+
+**Later on 12/1 — exit ladder and re-entry test.** The user's profit ladder (20% if reached on days 1–2,
+30% on days 3–4, 50% after; tested with 75% from day 8) gave 1.21x the total of holding to expiry and the
+best profit per position-day on the same 8 months (modelled prices). Exiting early and waiting for the next
+dip/pop setup gave only 1.05–1.2x holding; re-selling at once after each exit gave about 2.8x in the model,
+an effect large enough to need live checking. Alerts now carry the ladder, and a paper test to about 12/29
+tracks both re-entry styles from real quotes. Strike distance (2–6% out of the money) made little difference;
+3% was best on total, 2% had the worst tail.
