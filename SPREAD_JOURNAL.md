@@ -116,8 +116,8 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | Joint | Sell to open META $650 call 12/31 x1 (covered by 100 shares) | $28.00 GTC (extended hours) | filled 11/30 9:36am at $28.00 (META ~639.6); bought to close 10:09am at $21.00, +$700 (+25%) | 100 META shares | 11/30 9:18am |
 | Individual | Sell to open META $650 call 12/31 x1 (covered, re-offer) | $28.00 GTC (extended hours) | cancelled 12/01 6:11am, unfilled | 100 META shares | 11/30 10:13am |
 | Joint | Sell to open META $650 call 12/31 x1 (covered, re-offer) | $28.00 GTC (extended hours) | cancelled 12/01 6:11am, unfilled | 100 META shares | 11/30 10:13am |
-| Individual | Sell to open META $650 call 12/31 x1 (covered, re-offer 2) | $28.00 GTC (extended hours) | resting | 100 META shares | 12/01 9:41am |
-| Joint | Sell to open META $650 call 12/31 x1 (covered, re-offer 2) | $28.00 GTC (extended hours) | resting | 100 META shares | 12/01 9:42am |
+| Individual | Sell to open META $650 call 12/31 x1 (covered, re-offer 2) | $28.00 GTC (extended hours) | filled 12/01 9:53am at $28.00 (META ~643); buy-to-close $21.00 GTC resting (placed 9:56am, 25%) | 100 META shares | 12/01 9:41am |
+| Joint | Sell to open META $650 call 12/31 x1 (covered, re-offer 2) | $28.00 GTC (extended hours) | filled 12/01 9:53am at $28.00 (META ~643); buy-to-close $21.00 GTC resting (placed 9:57am, 25%) | 100 META shares | 12/01 9:42am |
 | Individual | Sell to open QQQ $675 call 12/31 x1 (covered by 100 shares) | $13.00 GTC (extended hours) | filled 11/30 10:54am at $13.00; buy to close $6.50 GTC resting (10:59am) | 100 QQQ shares | 11/30 10:04am |
 | Joint | Sell to open QQQ $675 call 12/31 x1 (covered by 100 shares) | $13.00 GTC (extended hours) | filled 11/30 10:54am at $13.00; buy to close $6.50 GTC resting (10:59am) | 100 QQQ shares | 11/30 10:04am |
 
@@ -251,6 +251,7 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 124 | 11/30 12:15pm | SELL CALL HOOD 12/18 73C (timing: 12/01 high ~72.34, leg down to 12/10 low ~59.20; premium 3.6%; covered by Individual's 700 HOOD) | $2.62 (limit $2.62, 1x) | Pushed, open; superseded 12/01 9:37am by #125 (app high moved to ~80.78; HOOD 72.97, mid $4.45) | superseded |
 | 125 | 12/01 9:37am | SELL CALL HOOD 12/24 81C (timing: today's high ~80.78, leg down to 12/21 low ~65.22; premium 2.6%; covered by Individual's 700 HOOD; replaces #124) | $2.09 (limit $2.05, 1x) | Pushed, open; superseded 9:45am by #126 (app cut the high to ~76.11; HOOD 74.00, mid $2.40) | superseded |
 | 126 | 12/01 9:45am | SELL CALL HOOD 12/24 77C (timing: today's high ~76.11, leg down to 12/21 low ~61.89; premium 4.9%; covered by Individual's 700 HOOD; replaces #125) | $3.75 (limit $3.70, 1x) | Pushed, open | pending |
+| 127 | 12/01 10:37am | SELL CALL QQQ 12/09 668C (timing: Wed 12/02 high ~667.99 2:07-2:54pm, leg down to Mon 12/07 low ~636.74; premium 1.27%; uncovered) | $8.47 (limit $8.45, 1x) | Pushed, open | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
