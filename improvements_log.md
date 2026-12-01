@@ -5240,3 +5240,25 @@ dip/pop setup gave only 1.05–1.2x holding; re-selling at once after each exit 
 an effect large enough to need live checking. Alerts now carry the ladder, and a paper test to about 12/29
 tracks both re-entry styles from real quotes. Strike distance (2–6% out of the money) made little difference;
 3% was best on total, 2% had the worst tail.
+
+## 2026-12-01 (Tue, evening) — grade + log only, no code change
+
+**Today's sandbox couldn't reach Yahoo at all** (the network proxy here blocks finance.yahoo.com
+outright), so this review skipped the usual fetch/rebuild and graded the dashboard exactly as the
+separate cloud refresh had already built it this afternoon (data current as of 5:41 PM ET). The
+coherence gate passed for all 12 tickers, and the full test suite (147 Python tests, all JS smoke
+tests) passed clean - no bug found.
+
+**Grades:** the last five graded sessions (11/24-11/30) are all within normal error ranges across
+every ticker; the one outsized miss (11/23, a volatile day already flagged in an earlier review)
+is old news, not a new pattern. Calibration factors are all close to 1.0 and stable. Yesterday's
+switch from turn-timed alerts to the dip/pop rule with the profit ladder is live and already
+produced new alerts today (SPREAD_JOURNAL #124-133) - too new to grade yet.
+
+**What changed and why:** nothing. No 3+ day pattern and no bug surfaced, so per the usual
+discipline this is a log-only day.
+
+**Watch next:** how the dip/pop + ladder alerts placed today (#128-133, QQQ/GOOGL/HOOD/TSLA/META)
+actually resolve over the next few sessions, and whether this sandbox's Yahoo block is a permanent
+network policy (it looks that way - instant 403 from the proxy, not a timeout) or something that
+clears on its own.
