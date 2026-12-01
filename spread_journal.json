@@ -5211,9 +5211,9 @@
         "reason": "Pop: up 9.5% in 3 sessions (from $273.10 close 11/25); premium 1.74% of strike; no earnings before expiry.",
         "contracts": 1,
         "taken": false,
-        "outcome": "pending",
+        "outcome": "replaced: better price (#133, 2:37pm)",
         "paper": {
-          "status": "open",
+          "status": "replaced",
           "entry": 5.475
         }
       },
@@ -5328,11 +5328,39 @@
           "status": "open",
           "entry": 17.15
         }
+      },
+      {
+        "id": 133,
+        "kind": "sell call",
+        "rule": "pop",
+        "date": "2026-12-01",
+        "time": "14:37 ET",
+        "symbol": "GOOGL",
+        "contract": "GOOGL 12/31 315C",
+        "midAtAlert": 5.925,
+        "suggestedLimit": 5.9,
+        "delta": 0.33,
+        "spot": 299.55,
+        "popBase": 273.1,
+        "pctOfStrike": 1.88,
+        "coverage": "uncovered: needs 100 shares or naked-call approval",
+        "breakeven": 320.93,
+        "plannedExit": "GTC buy-back $2.95 (50%) right after the fill; warning only at $11.85 (2x) or a close above 315",
+        "validUntil": "2026-12-04",
+        "appLine": "App's next turn: high 12/08 ~$300.40 (information only)",
+        "reason": "Pop: up 9.7% in 3 sessions (from $273.10 close 11/25); premium 1.88% of strike; mid up $0.45 since #128; no earnings before expiry.",
+        "contracts": 1,
+        "taken": false,
+        "outcome": "pending",
+        "paper": {
+          "status": "open",
+          "entry": 5.925
+        }
       }
     ],
     "paperScore": {
       "since": "2026-12-01",
-      "alerts": 5,
+      "alerts": 6,
       "won": 0,
       "lost": 0,
       "open": 5,
