@@ -7,6 +7,7 @@ with the fields below before anything is placed, then a result row when closed.
 Robinhood rejects multi-leg orders placed through the agent in agentic accounts (confirmed 2026-09-09). Spreads are entered by hand in the app; the agent scans, reviews, tracks positions, and keeps this journal.
 
 ## Rules
+- **Method (user, 12/1 11:45am ET): dip/pop, no turn timing.** Sell a put when the stock is 4%+ below its 10-day high; sell a call after a 5%+ rise in 3 sessions. ~30-day expiry, strike ~4% out of the money, premium at least 1% of the strike, 1 contract. GTC buy-back at 50% placed right after the fill; no time exit and no stop order (2x premium or a close through the strike is a warning only). The app's projected turns are shown for information only. Alerts stay valid 3 trading days and are paper-scored. Replaces the 9/23 timing-led method below.
 - **Method (user, 9/23 4:15pm ET): timing-led.** Trade the app's current leg: next projected turn a LOW = call credit spread, a HIGH = put credit spread. Expiry just after the turn; exit at the turn or 50%; stop 2x credit. Replaces the down-day/RSI triggers and the 28-50 DTE window.
 - Risk per trade: 8% to 13% of account value (max loss, not collateral); raised from 5-8% by the user on 9/18. Usually 3-4 contracts on a $5-wide GOOGL/HOOD spread, 1-2 on a $10-wide TSLA/QQQ spread. Total open risk across spreads under 25%.
 - Entry: limit orders only, never market; don't chase below the planned floor
@@ -250,8 +251,8 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 123 | 11/25 9:37am | SELL PUT META 12/11 557.5P (timing: 11/26 low ~557.56 on the holiday, leg up to 12/08 high ~622.73; premium 3.1%; collateral $55,750) | $17.28 (limit $17.25, 1x) | Pushed, open; re-pushed 9:45am at $20.23 (limit $20.20); void 12:15pm (app dropped the 11/26 low) | void |
 | 124 | 11/30 12:15pm | SELL CALL HOOD 12/18 73C (timing: 12/01 high ~72.34, leg down to 12/10 low ~59.20; premium 3.6%; covered by Individual's 700 HOOD) | $2.62 (limit $2.62, 1x) | Pushed, open; superseded 12/01 9:37am by #125 (app high moved to ~80.78; HOOD 72.97, mid $4.45) | superseded |
 | 125 | 12/01 9:37am | SELL CALL HOOD 12/24 81C (timing: today's high ~80.78, leg down to 12/21 low ~65.22; premium 2.6%; covered by Individual's 700 HOOD; replaces #124) | $2.09 (limit $2.05, 1x) | Pushed, open; superseded 9:45am by #126 (app cut the high to ~76.11; HOOD 74.00, mid $2.40) | superseded |
-| 126 | 12/01 9:45am | SELL CALL HOOD 12/24 77C (timing: today's high ~76.11, leg down to 12/21 low ~61.89; premium 4.9%; covered by Individual's 700 HOOD; replaces #125) | $3.75 (limit $3.70, 1x) | Pushed, open | pending |
-| 127 | 12/01 10:37am | SELL CALL QQQ 12/09 668C (timing: Wed 12/02 high ~667.99 2:07-2:54pm, leg down to Mon 12/07 low ~636.74; premium 1.27%; uncovered) | $8.47 (limit $8.45, 1x) | Pushed, open | pending |
+| 126 | 12/01 9:45am | SELL CALL HOOD 12/24 77C (timing: today's high ~76.11, leg down to 12/21 low ~61.89; premium 4.9%; covered by Individual's 700 HOOD; replaces #125) | $3.75 (limit $3.70, 1x) | Pushed, open | retired 12/1 (rules changed) |
+| 127 | 12/01 10:37am | SELL CALL QQQ 12/09 668C (timing: Wed 12/02 high ~667.99 2:07-2:54pm, leg down to Mon 12/07 low ~636.74; premium 1.27%; uncovered) | $8.47 (limit $8.45, 1x) | Pushed, open | retired 12/1 (rules changed) |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 

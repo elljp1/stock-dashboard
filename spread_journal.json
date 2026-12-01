@@ -59,12 +59,7 @@
       }
     ],
     "maxTotalOpenRiskPct": 25,
-    "method": {
-      "from": "2026-09-23T16:15 ET",
-      "setBy": "user",
-      "quote": "The app's primary focus was date and time. And then from that predict the price.",
-      "summary": "Timing-led. Direction = the app's current leg (next projected turn LOW -> call credit spread; HIGH -> put credit spread). Expiry = first listed expiry >= 2 trading days after the turn, before earnings. Enter any day with >= 2 trading days left in the leg; exit at the projected turn or 50% of credit; stop 2x credit or short strike breached. Put short strike >= 3% below any projected low before expiry. Replaces the down-day/RSI triggers and the fixed 28-50 DTE window. Option-mechanics and sizing rules unchanged; TSLA bearish rule unchanged."
-    },
+    "method": "User 12/1 11:45am ET ('1'): dip/pop rules replace turn timing. Sell a put when the price is 4%+ below the 10-day high; sell a call after a 5%+ rise in 3 sessions. ~30-day expiry (22-36), strike ~4% out of the money, premium at least 1% of strike, 1 contract. GTC buy-back at 50% right after the fill; no time exit, no stop order (2x premium or a close through the strike is a warning only). App turns are information only (5-year test: 14% land within 2 days). Alerts lock for 3 trading days; every alert is paper-scored.",
     "alertStyle": "10/30 11:47am ET user: no more spread alerts; scans alert single-leg sold puts (at projected LOWs) and sold calls (at projected HIGHs) only, premium >= 1% of strike, 1 contract, exit 50% buy-back or at the exit turn, stop 2x premium."
   },
   "monthly": [
@@ -5166,7 +5161,7 @@
         "time": "9:45 ET",
         "contracts": 1,
         "taken": false,
-        "outcome": "pending"
+        "outcome": "retired: rules changed 12/1 (turn timing dropped)"
       },
       {
         "id": 127,
@@ -5192,9 +5187,18 @@
         "time": "10:37 ET",
         "contracts": 1,
         "taken": false,
-        "outcome": "pending"
+        "outcome": "retired: rules changed 12/1 (turn timing dropped)"
       }
-    ]
+    ],
+    "paperScore": {
+      "since": "2026-12-01",
+      "alerts": 0,
+      "won": 0,
+      "lost": 0,
+      "open": 0,
+      "winPct": null,
+      "paperPnl": 0
+    }
   },
   "executedTrades": {
     "note": "Numbered 1..N in fill order, all accounts. Only filled trades get a number. Internal trade ids and alert ids are kept as 'ref'.",

@@ -450,35 +450,42 @@ function chartSVG(t, v, big){
 }
 
 /* ---------- the sell-put / sell-call setup (same rule as the scheduled scans) ---------- */
+/* Setup rule (user 12/1, tested on 8 months of data): sell a put after a dip of 4% or more from the
+   10-day high, sell a call after a pop of 5% or more in 3 sessions. ~30-day expiry, strike ~4% out of
+   the money, GTC buy-back at 50%. The app's projected turns are information only. */
 function setupFor(t){
-  const L = ((DATA_ALL[t] || {}).outlook || {}).legs || [];
-  if(!L.length) return null;
-  const d = L[0], e = L[1] || null, today = etToday();
-  const soon = d.isoDate === today || d.isoDate === nextTD(today);
-  const kind = d.type === "low" ? "put" : "call";
-  let exp = e ? e.isoDate : d.isoDate; for(let i = 0; i < 2; i++) exp = nextTD(exp);
-  while(toD(exp).getUTCDay() !== 5) exp = isoD(new Date(toD(exp).getTime() + 864e5));
-  const same = L.filter(l => l.isoDate <= exp && l.type === d.type).map(l => l.price);
-  return {t, d, e, soon, kind, exp, strike: kind === "put" ? Math.min(...same) : Math.max(...same)};
+  const D = DATA_ALL[t] || {}, today = etToday(), px = D.price;
+  const ex = ((D.history || {}).extremes || []).filter(x => x.date < today);
+  if(ex.length < 10 || !px) return null;
+  const hi10 = Math.max(...ex.slice(-10).map(x => x.h), ((D.ranges || {}).daily || {}).high || 0);
+  const base = ex[ex.length - 3], dipPct = (1 - px / hi10) * 100, popPct = (px / base.c - 1) * 100;
+  const kind = dipPct >= 4 ? "put" : popPct >= 5 ? "call" : null;
+  return {t, px, hi10, base, dipPct, popPct, kind, live: !!kind,
+          strike: kind === "put" ? px * 0.96 : px * 1.04,
+          gap: Math.min(4 - dipPct, 5 - popPct)};
 }
 function renderAction(){
-  const ss = TRADED.filter(t => DATA_ALL[t]).map(setupFor).filter(Boolean), live = ss.filter(s => s.soon), box = $("act");
+  const ss = TRADED.filter(t => DATA_ALL[t]).map(setupFor).filter(Boolean), live = ss.filter(s => s.live), box = $("act");
+  const why = s => s.kind === "put"
+    ? `Dip: ${s.dipPct.toFixed(1)}% below its 10-day high of ${fmt$(s.hi10)}`
+    : `Pop: up ${s.popPct.toFixed(1)}% in 3 sessions (from ${fmt$(s.base.c)} on ${esc(dayLbl(s.base.date))})`;
   if(live.length){
     const s = live[0], put = s.kind === "put";
     box.className = "card go";
-    box.innerHTML = `<div class="eyebrow">Setup ${esc(whenWord(s.d.isoDate))}</div>
+    box.innerHTML = `<div class="eyebrow">Setup now</div>
       <h2>Sell ${put ? "put" : "call"} · ${esc(nice(s.t))} · strike ${put ? "≤" : "≥"} ${fmt$(s.strike)}</h2>
-      <div class="sub">Projected ${s.d.type} at ${fmt$(s.d.price)} ${esc(dayLbl(s.d.isoDate))} ${esc(clock(s.d.time))}${s.e ? `, then ${s.e.type} ${fmt$(s.e.price)} ${esc(dayLbl(s.e.isoDate))}` : ""}.</div>
-      <dl class="kv"><dt>Expiry</dt><dd>${esc(dayLbl(s.exp))} or the first listed after</dd>
-        <dt>Exit</dt><dd>50% buy-back GTC · close ${s.e ? esc(dayLbl(s.e.isoDate)) + " " + esc(clock(s.e.time)) : "at the next turn"}</dd>
-        <dt>Stop</dt><dd>2× premium or a close through the strike</dd></dl>
+      <div class="sub">${why(s)}. Price ${fmt$(s.px)}.</div>
+      <dl class="kv"><dt>Expiry</dt><dd>about 30 days out (22–36)</dd>
+        <dt>Premium</dt><dd>at least 1% of the strike</dd>
+        <dt>Exit</dt><dd>GTC buy-back at 50% of the premium, placed right after the fill</dd>
+        <dt>Watch</dt><dd>2× premium or a close through the strike (warning only)</dd></dl>
       ${live.length > 1 ? `<div class="sub" style="margin-top:6px">Also: ${live.slice(1).map(x => esc(nice(x.t)) + " sell " + x.kind).join(", ")}</div>` : ""}`;
     return;
   }
-  const n = ss.slice().sort((a, b) => a.d.isoDate < b.d.isoDate ? -1 : 1)[0];
+  const n = ss.slice().sort((a, b) => a.gap - b.gap)[0];
   box.className = "card";
-  box.innerHTML = `<div class="eyebrow">${esc(dayLbl(etToday()))}</div><h2>No setup today</h2>
-    ${n ? `<div class="sub">Next: <b>${esc(nice(n.t))}</b> sell ${n.kind} at the ${esc(dayLbl(n.d.isoDate))} ${n.d.type} (${esc(whenWord(n.d.isoDate))}).</div>` : ""}`;
+  box.innerHTML = `<div class="eyebrow">${esc(dayLbl(etToday()))}</div><h2>No setup now</h2>
+    ${n ? `<div class="sub">Closest: <b>${esc(nice(n.t))}</b> is ${n.dipPct.toFixed(1)}% below its 10-day high (put at 4%) and ${n.popPct >= 0 ? "up" : "down"} ${Math.abs(n.popPct).toFixed(1)}% in 3 sessions (call at +5%).</div>` : ""}`;
 }
 function renderTrust(){
   const rs = TRADED.map(t => (DATA_ALL[t] || {}).timingReview || {}).filter(r => r.summary && r.summary.scored);

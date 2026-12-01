@@ -61,7 +61,9 @@ const synthetic = hilo => fs.readFileSync("dashboard.html", "utf8")
     check(JSON.stringify(cards) === JSON.stringify(DISPLAYED), "one card per displayed stock, same order: " + cards.join(", "));
     check(d.querySelectorAll("#cards svg.chart").length === DISPLAYED.length, "every card needs its chart");
     check(d.querySelectorAll("#gPeriod button").length === 4, "period picker must offer D W M Y");
-    check(/setup|No setup/i.test(d.getElementById("act").textContent), "setup card did not render");
+    const act = d.getElementById("act").textContent;
+    check(/Setup now|No setup now/.test(act), "setup card did not render");
+    check(/Dip: |Pop: |Closest: /.test(act) && !/Projected (high|low)/.test(act), "setup card must follow the dip/pop rule, not projected turns: " + act.slice(0, 120));
     check(!/proven edge|trade this|REAL EDGE/i.test(d.body.textContent), "labels must not claim an edge or instruct trading");
     // every stock, every period: open card results equal the plotted points
     for (const t of DISPLAYED) {

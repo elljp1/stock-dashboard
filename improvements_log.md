@@ -5211,3 +5211,24 @@ NVDA's hit rates keep climbing off their weak floors as `n` grows, or whether to
 and whether META's trackRecord holds up as its small n=15 sample grows. This sandbox's Yahoo block is
 unchanged - still can only grade and test against the cloud-refreshed build, not fetch fresh data or
 validate a code change end-to-end itself.
+
+## 2026-12-01 (Tue) — alerts switch from turn timing to dip/pop rules
+
+**Why:** the app's own 5-year test of 2,275 projected turns found 14% landed within 2 days
+(26% within 3); META 1.6%. Over the same weeks the user's simple rules did better than the
+turn-timed alerts, most of which were voided or redrawn before they could work.
+
+**Test (8 months of daily data, GOOGL/HOOD/TSLA/QQQ/META, option prices modelled from realized
+volatility, so approximate):** selling ~30-day options about 4% out of the money with an early
+buy-back won 82–90% of trades whether entries used the dip/pop rule, no timing, or the opposite
+timing. The edge is selling premium and taking profit early, not predicting turns.
+Taking 25% instead of 50% gave a similar total with about half the days in the trade.
+
+**Split-sell test (12 weeks of 5-minute bars):** after a strong open, a second order placed
+0.25–1% further away did no better on average than selling at once (within ±0.2%), so it is
+not a rule.
+
+**Changes:** scan alerts and the main page's setup card now use the dip/pop rule (put after a
+4%+ dip from the 10-day high, call after a 5%+ rise in 3 sessions; ~30-day expiry; strike ~4%
+out of the money; GTC buy-back at 50%). Turns are information only. Alerts lock for 3 trading
+days and are paper-scored from today so the rule's live record can be checked.
