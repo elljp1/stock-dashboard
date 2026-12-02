@@ -1,1064 +1,1064 @@
 {
- "generatedAt": "2026-12-01T23:11:30+00:00",
+ "generatedAt": "2026-12-02T21:10:23+00:00",
  "model": "hilo-2",
- "targetSession": "2026-12-02",
+ "targetSession": "2026-12-03",
  "kind": "premarket",
  "method": "Price: prior close x (1 + median move to the high/low over the last 20 sessions); 80% band = 10th-90th percentile of that move over up to 60 sessions. Time: the modal 15-minute bar of past highs/lows (up to 60 sessions) with its probability; separately, the centre of the +/-60 min window holding the most probability (a window centre, not the likeliest time). Intraday revisions forecast the FINAL full-session high/low, including what already traded, from exactly the bars up to a fixed checkpoint, by replaying the rest of each earlier session from the same bar. Regular session only; NYSE holidays and half-days applied.",
  "latest": {
   "TSLA": {
    "premarket": {
-    "anchor": 424.99,
+    "target": "full-session high and low of 2026-12-03",
+    "anchor": 424.49,
     "anchorKind": "prior close",
-    "dataCutoff": "2026-12-01T16:00:00-05:00",
     "high": {
-     "hi": 444.69,
-     "lo": 423.8,
-     "pBar": 0.35,
-     "price": 433.71,
+     "price": 433.2,
+     "lo": 423.3,
+     "hi": 443.9,
      "time": "09:30",
-     "timeBasis": "marginal mode",
+     "pBar": 0.35,
      "topBins": [
       {
-       "p": 0.35,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.35
       },
       {
-       "p": 0.117,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.117
       },
       {
-       "p": 0.083,
-       "time": "10:00"
+       "time": "10:00",
+       "p": 0.083
       }
      ],
      "window": {
       "centre": "10:30",
-      "p30": 0.233,
-      "p60": 0.683
-     }
+      "p60": 0.683,
+      "p30": 0.233
+     },
+     "timeBasis": "marginal mode"
+    },
+    "low": {
+     "price": 417.13,
+     "lo": 408.62,
+     "hi": 430.55,
+     "time": "09:30",
+     "pBar": 0.467,
+     "topBins": [
+      {
+       "time": "09:30",
+       "p": 0.467
+      },
+      {
+       "time": "09:45",
+       "p": 0.083
+      },
+      {
+       "time": "10:00",
+       "p": 0.05
+      }
+     ],
+     "window": {
+      "centre": "10:30",
+      "p60": 0.767,
+      "p30": 0.133
+     },
+     "timeBasis": "marginal mode"
     },
     "history": {
-     "from": "2026-09-08",
      "n": 60,
-     "to": "2026-12-01"
+     "from": "2026-09-09",
+     "to": "2026-12-02"
     },
-    "id": "ba5fd3f2f7d0c476",
-    "issuedAt": "2026-12-01T21:05:49+00:00",
-    "kind": "premarket",
-    "lastBar": "2026-12-01 15:45",
-    "low": {
-     "hi": 431.06,
-     "lo": 409.1,
-     "pBar": 0.467,
-     "price": 417.94,
-     "time": "09:30",
-     "timeBasis": "marginal mode",
-     "topBins": [
-      {
-       "p": 0.467,
-       "time": "09:30"
-      },
-      {
-       "p": 0.083,
-       "time": "09:45"
-      },
-      {
-       "p": 0.05,
-       "time": "10:00"
-      }
-     ],
-     "window": {
-      "centre": "10:30",
-      "p30": 0.133,
-      "p60": 0.767
-     }
-    },
-    "model": "hilo-2",
-    "prevHash": "708f06ec437c2288b9b8bcbee395363bcbf956195e1207868e5e436b2bac0887",
-    "session": "2026-12-02",
-    "target": "full-session high and low of 2026-12-02",
-    "ticker": "TSLA",
+    "dataCutoff": "2026-12-02T16:00:00-05:00",
+    "lastBar": "2026-12-02 15:45",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 0.967,
+      "time": "09:30",
       "pBar": 0.783,
-      "time": "09:30"
+      "p60": 0.967
      },
      "late": {
-      "p60": 0.333,
+      "time": "15:45",
       "pBar": 0.15,
-      "time": "15:45"
+      "p60": 0.35
      },
-     "n": 60,
-     "pHighFirst": 0.433,
      "pPair": 0.133,
+     "pHighFirst": 0.433,
      "pPairHighFirst": 0.25,
      "pSameBar": 0.033,
-     "resolved": false
+     "consistent": true,
+     "resolved": false,
+     "n": 60,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "TSLA",
+    "session": "2026-12-03",
+    "kind": "premarket",
+    "issuedAt": "2026-12-02T21:10:23+00:00",
+    "prevHash": "8e60455f084eab48130b68a1af2b47d1d863d73a1381e46dcb21520e10b50706",
+    "id": "33a451a5c0bc4d1e"
    }
   },
   "HOOD": {
    "premarket": {
-    "anchor": 73.87,
+    "target": "full-session high and low of 2026-12-03",
+    "anchor": 75.43,
     "anchorKind": "prior close",
-    "dataCutoff": "2026-12-01T16:00:00-05:00",
     "high": {
-     "hi": 78.25,
-     "lo": 72.89,
-     "pBar": 0.35,
-     "price": 75.13,
+     "price": 76.73,
+     "lo": 74.43,
+     "hi": 79.91,
      "time": "09:30",
-     "timeBasis": "marginal mode",
+     "pBar": 0.333,
      "topBins": [
       {
-       "p": 0.35,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.333
       },
       {
-       "p": 0.133,
-       "time": "10:00"
+       "time": "10:00",
+       "p": 0.133
       },
       {
-       "p": 0.1,
-       "time": "09:45"
+       "time": "09:45",
+       "p": 0.1
       }
      ],
      "window": {
       "centre": "10:30",
-      "p30": 0.25,
-      "p60": 0.783
-     }
+      "p60": 0.767,
+      "p30": 0.25
+     },
+     "timeBasis": "marginal mode"
+    },
+    "low": {
+     "price": 73.57,
+     "lo": 69.81,
+     "hi": 76.29,
+     "time": "09:30",
+     "pBar": 0.35,
+     "topBins": [
+      {
+       "time": "09:30",
+       "p": 0.35
+      },
+      {
+       "time": "15:45",
+       "p": 0.133
+      },
+      {
+       "time": "09:45",
+       "p": 0.083
+      }
+     ],
+     "window": {
+      "centre": "10:15",
+      "p60": 0.6,
+      "p30": 0.183
+     },
+     "timeBasis": "marginal mode"
     },
     "history": {
-     "from": "2026-09-08",
      "n": 60,
-     "to": "2026-12-01"
+     "from": "2026-09-09",
+     "to": "2026-12-02"
     },
-    "id": "94e981e44a005acd",
-    "issuedAt": "2026-12-01T21:05:49+00:00",
-    "kind": "premarket",
-    "lastBar": "2026-12-01 15:45",
-    "low": {
-     "hi": 74.71,
-     "lo": 68.37,
-     "pBar": 0.333,
-     "price": 72.05,
-     "time": "09:30",
-     "timeBasis": "marginal mode",
-     "topBins": [
-      {
-       "p": 0.333,
-       "time": "09:30"
-      },
-      {
-       "p": 0.15,
-       "time": "15:45"
-      },
-      {
-       "p": 0.083,
-       "time": "09:45"
-      }
-     ],
-     "window": {
-      "centre": "10:30",
-      "p30": 0.133,
-      "p60": 0.583
-     }
-    },
-    "model": "hilo-2",
-    "prevHash": "3bd669b407aa94119cd642bb771831570028edd06fe158f7dc9c2b2a19817976",
-    "session": "2026-12-02",
-    "target": "full-session high and low of 2026-12-02",
-    "ticker": "HOOD",
+    "dataCutoff": "2026-12-02T16:00:00-05:00",
+    "lastBar": "2026-12-02 15:45",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 0.933,
+      "time": "09:30",
       "pBar": 0.65,
-      "time": "09:30"
+      "p60": 0.933
      },
      "late": {
-      "p60": 0.3,
-      "pBar": 0.2,
-      "time": "15:45"
+      "time": "15:45",
+      "pBar": 0.183,
+      "p60": 0.283
      },
-     "n": 60,
-     "pHighFirst": 0.533,
-     "pPair": 0.1,
-     "pPairHighFirst": 0.833,
+     "pPair": 0.083,
+     "pHighFirst": 0.517,
+     "pPairHighFirst": 0.8,
      "pSameBar": 0.033,
-     "resolved": false
+     "consistent": true,
+     "resolved": false,
+     "n": 60,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "HOOD",
+    "session": "2026-12-03",
+    "kind": "premarket",
+    "issuedAt": "2026-12-02T21:10:23+00:00",
+    "prevHash": "ceb35d297e472736625962011de0fa5a3cd8ab0590106ef106cc4d04c902744a",
+    "id": "51bd311ee1f5127b"
    }
   },
   "QQQ": {
    "premarket": {
-    "anchor": 670.005,
+    "target": "full-session high and low of 2026-12-03",
+    "anchor": 666.24,
     "anchorKind": "prior close",
-    "dataCutoff": "2026-12-01T16:00:00-05:00",
     "high": {
-     "hi": 687.04,
-     "lo": 665.77,
-     "pBar": 0.167,
-     "price": 676.66,
+     "price": 671.18,
+     "lo": 662.03,
+     "hi": 683.18,
      "time": "09:30",
-     "timeBasis": "marginal mode",
+     "pBar": 0.15,
      "topBins": [
       {
-       "p": 0.167,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.15
       },
       {
-       "p": 0.133,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.133
       },
       {
-       "p": 0.117,
-       "time": "10:00"
+       "time": "10:00",
+       "p": 0.117
       }
      ],
      "window": {
       "centre": "10:30",
-      "p30": 0.283,
-      "p60": 0.617
-     }
+      "p60": 0.617,
+      "p30": 0.283
+     },
+     "timeBasis": "marginal mode"
     },
-    "history": {
-     "from": "2026-09-08",
-     "n": 60,
-     "to": "2026-12-01"
-    },
-    "id": "3f9c4cfb1514f63c",
-    "issuedAt": "2026-12-01T21:05:49+00:00",
-    "kind": "premarket",
-    "lastBar": "2026-12-01 15:45",
     "low": {
-     "hi": 675.93,
-     "lo": 650.74,
-     "pBar": 0.317,
-     "price": 662.87,
+     "price": 657.18,
+     "lo": 647.08,
+     "hi": 672.14,
      "time": "09:30",
-     "timeBasis": "marginal mode",
+     "pBar": 0.317,
      "topBins": [
       {
-       "p": 0.317,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.317
       },
       {
-       "p": 0.1,
-       "time": "09:45"
+       "time": "09:45",
+       "p": 0.1
       },
       {
-       "p": 0.1,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.1
       }
      ],
      "window": {
       "centre": "10:15",
-      "p30": 0.283,
-      "p60": 0.7
-     }
+      "p60": 0.7,
+      "p30": 0.283
+     },
+     "timeBasis": "marginal mode"
     },
-    "model": "hilo-2",
-    "prevHash": "64d9c7a309943218ec4f507b001d0c258f28147a6e60fd81ef5dbaeea929e78e",
-    "session": "2026-12-02",
-    "target": "full-session high and low of 2026-12-02",
-    "ticker": "QQQ",
+    "history": {
+     "n": 60,
+     "from": "2026-09-09",
+     "to": "2026-12-02"
+    },
+    "dataCutoff": "2026-12-02T16:00:00-05:00",
+    "lastBar": "2026-12-02 15:45",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 0.9,
-      "pBar": 0.483,
-      "time": "09:30"
+      "time": "09:30",
+      "pBar": 0.467,
+      "p60": 0.9
      },
      "late": {
-      "p60": 0.4,
+      "time": "15:45",
       "pBar": 0.233,
-      "time": "15:45"
+      "p60": 0.4
      },
-     "n": 60,
-     "pHighFirst": 0.45,
      "pPair": 0.067,
+     "pHighFirst": 0.45,
      "pPairHighFirst": 0.25,
      "pSameBar": 0.0,
-     "resolved": false
+     "consistent": true,
+     "resolved": false,
+     "n": 60,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "QQQ",
+    "session": "2026-12-03",
+    "kind": "premarket",
+    "issuedAt": "2026-12-02T21:10:23+00:00",
+    "prevHash": "2d3649775e586f5c72a64549c1d4e0581ed00b0a3bbb1b07bf7fb90e55368548",
+    "id": "5c43e5a4419160a4"
    }
   },
   "JPM": {
    "premarket": {
-    "anchor": 324.285,
+    "target": "full-session high and low of 2026-12-03",
+    "anchor": 325.18,
     "anchorKind": "prior close",
-    "dataCutoff": "2026-12-01T16:00:00-05:00",
     "high": {
-     "hi": 331.42,
-     "lo": 324.19,
-     "pBar": 0.533,
-     "price": 327.97,
+     "price": 329.03,
+     "lo": 325.1,
+     "hi": 332.33,
      "time": "09:30",
-     "timeBasis": "order-assigned",
+     "pBar": 0.517,
      "topBins": [
       {
-       "p": 0.533,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.517
       },
       {
-       "p": 0.083,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.083
       },
       {
-       "p": 0.05,
-       "time": "09:45"
+       "time": "09:45",
+       "p": 0.05
       }
      ],
      "window": {
       "centre": "10:15",
-      "p30": 0.167,
-      "p60": 0.733
-     }
+      "p60": 0.733,
+      "p30": 0.183
+     },
+     "timeBasis": "order-assigned"
     },
-    "history": {
-     "from": "2026-09-08",
-     "n": 60,
-     "to": "2026-12-01"
-    },
-    "id": "c410d57c37328882",
-    "issuedAt": "2026-12-01T21:05:49+00:00",
-    "kind": "premarket",
-    "lastBar": "2026-12-01 15:45",
     "low": {
-     "hi": 325.91,
-     "lo": 316.33,
-     "pBar": 0.1,
-     "price": 322.04,
+     "price": 324.09,
+     "lo": 317.2,
+     "hi": 326.81,
      "time": "15:45",
-     "timeBasis": "order-assigned",
+     "pBar": 0.083,
      "topBins": [
       {
-       "p": 0.267,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.283
       },
       {
-       "p": 0.1,
-       "time": "10:00"
+       "time": "10:00",
+       "p": 0.1
       },
       {
-       "p": 0.1,
-       "time": "15:45"
+       "time": "09:45",
+       "p": 0.083
       }
      ],
      "window": {
       "centre": "10:30",
-      "p30": 0.267,
-      "p60": 0.683
-     }
+      "p60": 0.7,
+      "p30": 0.267
+     },
+     "timeBasis": "order-assigned"
     },
-    "model": "hilo-2",
-    "prevHash": "428013669ac0e9ebccaf853b9acb6ab82de1ba86f3c208cebbdf609559136d33",
-    "session": "2026-12-02",
-    "target": "full-session high and low of 2026-12-02",
-    "ticker": "JPM",
+    "history": {
+     "n": 60,
+     "from": "2026-09-09",
+     "to": "2026-12-02"
+    },
+    "dataCutoff": "2026-12-02T16:00:00-05:00",
+    "lastBar": "2026-12-02 15:45",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 0.95,
+      "time": "09:30",
       "pBar": 0.767,
-      "time": "09:30"
+      "p60": 0.95
      },
      "late": {
-      "p60": 0.333,
-      "pBar": 0.183,
-      "time": "15:45"
+      "time": "15:45",
+      "pBar": 0.167,
+      "p60": 0.317
      },
-     "n": 60,
-     "pHighFirst": 0.617,
-     "pPair": 0.15,
-     "pPairHighFirst": 0.667,
+     "pPair": 0.133,
+     "pHighFirst": 0.6,
+     "pPairHighFirst": 0.625,
      "pSameBar": 0.033,
-     "resolved": true
+     "consistent": true,
+     "resolved": true,
+     "n": 60,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "JPM",
+    "session": "2026-12-03",
+    "kind": "premarket",
+    "issuedAt": "2026-12-02T21:10:23+00:00",
+    "prevHash": "75a5b58dede7c37cdbb1a2bd5389a26129103d047fa85322147b711997d6775a",
+    "id": "ac5e7b5207125db9"
    }
   },
   "GOOGL": {
    "premarket": {
-    "anchor": 299.96,
+    "target": "full-session high and low of 2026-12-03",
+    "anchor": 291.76,
     "anchorKind": "prior close",
-    "dataCutoff": "2026-12-01T16:00:00-05:00",
     "high": {
-     "hi": 310.5,
-     "lo": 298.7,
-     "pBar": 0.417,
-     "price": 307.06,
+     "price": 298.67,
+     "lo": 290.53,
+     "hi": 302.02,
      "time": "09:30",
-     "timeBasis": "order-assigned",
+     "pBar": 0.433,
      "topBins": [
       {
-       "p": 0.417,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.433
       },
       {
-       "p": 0.083,
-       "time": "09:45"
+       "time": "09:45",
+       "p": 0.083
       },
       {
-       "p": 0.067,
-       "time": "10:00"
+       "time": "10:00",
+       "p": 0.067
       }
      ],
      "window": {
       "centre": "10:30",
-      "p30": 0.167,
-      "p60": 0.733
-     }
+      "p60": 0.75,
+      "p30": 0.167
+     },
+     "timeBasis": "order-assigned"
+    },
+    "low": {
+     "price": 288.94,
+     "lo": 281.37,
+     "hi": 293.93,
+     "time": "15:45",
+     "pBar": 0.183,
+     "topBins": [
+      {
+       "time": "09:30",
+       "p": 0.317
+      },
+      {
+       "time": "15:45",
+       "p": 0.183
+      },
+      {
+       "time": "10:15",
+       "p": 0.083
+      }
+     ],
+     "window": {
+      "centre": "10:30",
+      "p60": 0.6,
+      "p30": 0.2
+     },
+     "timeBasis": "order-assigned"
     },
     "history": {
-     "from": "2026-09-08",
      "n": 60,
-     "to": "2026-12-01"
+     "from": "2026-09-09",
+     "to": "2026-12-02"
     },
-    "id": "a00555752bc1505a",
-    "issuedAt": "2026-12-01T21:05:49+00:00",
-    "kind": "premarket",
-    "lastBar": "2026-12-01 15:45",
-    "low": {
-     "hi": 302.19,
-     "lo": 289.28,
-     "pBar": 0.183,
-     "price": 297.69,
-     "time": "15:45",
-     "timeBasis": "order-assigned",
-     "topBins": [
-      {
-       "p": 0.317,
-       "time": "09:30"
-      },
-      {
-       "p": 0.183,
-       "time": "15:45"
-      },
-      {
-       "p": 0.067,
-       "time": "09:45"
-      }
-     ],
-     "window": {
-      "centre": "10:30",
-      "p30": 0.2,
-      "p60": 0.6
-     }
-    },
-    "model": "hilo-2",
-    "prevHash": "00bcb1348ffc18a922a34582bdcafc256f7daed23daa89e472d05cc9d0bb89f6",
-    "session": "2026-12-02",
-    "target": "full-session high and low of 2026-12-02",
-    "ticker": "GOOGL",
+    "dataCutoff": "2026-12-02T16:00:00-05:00",
+    "lastBar": "2026-12-02 15:45",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 0.95,
-      "pBar": 0.733,
-      "time": "09:30"
+      "time": "09:30",
+      "pBar": 0.75,
+      "p60": 0.95
      },
      "late": {
-      "p60": 0.367,
+      "time": "15:45",
       "pBar": 0.25,
-      "time": "15:45"
+      "p60": 0.367
      },
-     "n": 60,
-     "pHighFirst": 0.6,
      "pPair": 0.183,
+     "pHighFirst": 0.617,
      "pPairHighFirst": 0.636,
      "pSameBar": 0.0,
-     "resolved": true
+     "consistent": true,
+     "resolved": true,
+     "n": 60,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "GOOGL",
+    "session": "2026-12-03",
+    "kind": "premarket",
+    "issuedAt": "2026-12-02T21:10:23+00:00",
+    "prevHash": "2e1d92d9adaef0dc6af9e19602bc552dc53f2b5dc1cf245adbc25e67ff3c479d",
+    "id": "8d9978c2ed46e416"
    }
   },
   "NVDA": {
    "premarket": {
-    "anchor": 156.635,
+    "target": "full-session high and low of 2026-12-03",
+    "anchor": 151.83,
     "anchorKind": "prior close",
-    "dataCutoff": "2026-12-01T16:00:00-05:00",
     "high": {
-     "hi": 162.04,
-     "lo": 153.44,
-     "pBar": 0.383,
-     "price": 158.71,
+     "price": 152.55,
+     "lo": 148.7,
+     "hi": 157.07,
      "time": "09:30",
-     "timeBasis": "marginal mode",
+     "pBar": 0.367,
      "topBins": [
       {
-       "p": 0.383,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.367
       },
       {
-       "p": 0.117,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.117
       },
       {
-       "p": 0.1,
-       "time": "09:45"
+       "time": "09:45",
+       "p": 0.1
       }
      ],
      "window": {
       "centre": "10:00",
-      "p30": 0.65,
-      "p60": 0.7
-     }
+      "p60": 0.683,
+      "p30": 0.633
+     },
+     "timeBasis": "marginal mode"
     },
-    "history": {
-     "from": "2026-09-08",
-     "n": 60,
-     "to": "2026-12-01"
-    },
-    "id": "40e92ea313574eec",
-    "issuedAt": "2026-12-01T21:05:49+00:00",
-    "kind": "premarket",
-    "lastBar": "2026-12-01 15:45",
     "low": {
-     "hi": 158.49,
-     "lo": 145.22,
-     "pBar": 0.283,
-     "price": 151.03,
+     "price": 145.5,
+     "lo": 140.77,
+     "hi": 153.63,
      "time": "09:30",
-     "timeBasis": "marginal mode",
+     "pBar": 0.283,
      "topBins": [
       {
-       "p": 0.283,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.283
       },
       {
-       "p": 0.167,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.15
       },
       {
-       "p": 0.1,
-       "time": "09:45"
+       "time": "09:45",
+       "p": 0.1
       }
      ],
      "window": {
       "centre": "10:30",
-      "p30": 0.117,
-      "p60": 0.517
-     }
+      "p60": 0.533,
+      "p30": 0.133
+     },
+     "timeBasis": "marginal mode"
     },
-    "model": "hilo-2",
-    "prevHash": "c5c788534ffd05b8f56174bf1343f5df9d3d7be8bf3689c8739d8ad7012deda4",
-    "session": "2026-12-02",
-    "target": "full-session high and low of 2026-12-02",
-    "ticker": "NVDA",
+    "history": {
+     "n": 60,
+     "from": "2026-09-09",
+     "to": "2026-12-02"
+    },
+    "dataCutoff": "2026-12-02T16:00:00-05:00",
+    "lastBar": "2026-12-02 15:45",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 0.95,
-      "pBar": 0.65,
-      "time": "09:30"
+      "time": "09:30",
+      "pBar": 0.633,
+      "p60": 0.95
      },
      "late": {
-      "p60": 0.517,
-      "pBar": 0.283,
-      "time": "15:45"
+      "time": "15:45",
+      "pBar": 0.267,
+      "p60": 0.5
      },
-     "n": 60,
-     "pHighFirst": 0.625,
-     "pPair": 0.183,
-     "pPairHighFirst": 0.545,
+     "pPair": 0.167,
+     "pHighFirst": 0.608,
+     "pPairHighFirst": 0.5,
      "pSameBar": 0.017,
-     "resolved": false
+     "consistent": true,
+     "resolved": false,
+     "n": 60,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "NVDA",
+    "session": "2026-12-03",
+    "kind": "premarket",
+    "issuedAt": "2026-12-02T21:10:23+00:00",
+    "prevHash": "2e27a59c7c1643fbd8eed4e098f6292e838632eef5ab1b561518fcef75be0041",
+    "id": "19b86a2298657a8b"
    }
   },
   "AMZN": {
    "premarket": {
-    "anchor": 262.525,
+    "target": "full-session high and low of 2026-12-03",
+    "anchor": 262.56,
     "anchorKind": "prior close",
-    "dataCutoff": "2026-12-01T16:00:00-05:00",
     "high": {
-     "hi": 273.29,
-     "lo": 260.42,
-     "pBar": 0.1,
-     "price": 268.51,
+     "price": 267.81,
+     "lo": 260.46,
+     "hi": 273.32,
      "time": "15:45",
-     "timeBasis": "order-assigned",
+     "pBar": 0.1,
      "topBins": [
       {
-       "p": 0.267,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.283
       },
       {
-       "p": 0.117,
-       "time": "09:45"
+       "time": "09:45",
+       "p": 0.117
       },
       {
-       "p": 0.1,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.1
       }
      ],
      "window": {
       "centre": "10:30",
-      "p30": 0.167,
-      "p60": 0.6
-     }
+      "p60": 0.617,
+      "p30": 0.167
+     },
+     "timeBasis": "order-assigned"
     },
-    "history": {
-     "from": "2026-09-08",
-     "n": 60,
-     "to": "2026-12-01"
-    },
-    "id": "a465a4528f4cdfa0",
-    "issuedAt": "2026-12-01T21:05:49+00:00",
-    "kind": "premarket",
-    "lastBar": "2026-12-01 15:45",
     "low": {
-     "hi": 264.92,
-     "lo": 251.68,
-     "pBar": 0.433,
-     "price": 259.84,
+     "price": 259.87,
+     "lo": 251.71,
+     "hi": 264.96,
      "time": "09:30",
-     "timeBasis": "order-assigned",
+     "pBar": 0.433,
      "topBins": [
       {
-       "p": 0.433,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.433
       },
       {
-       "p": 0.133,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.133
       },
       {
-       "p": 0.083,
-       "time": "09:45"
+       "time": "09:45",
+       "p": 0.083
       }
      ],
      "window": {
       "centre": "10:15",
-      "p30": 0.217,
-      "p60": 0.7
-     }
+      "p60": 0.683,
+      "p30": 0.2
+     },
+     "timeBasis": "order-assigned"
     },
-    "model": "hilo-2",
-    "prevHash": "6a78103bb5151b76ea1b5fba1cc70b34398f6a1b9ed095737137400acd250ca0",
-    "session": "2026-12-02",
-    "target": "full-session high and low of 2026-12-02",
-    "ticker": "AMZN",
+    "history": {
+     "n": 60,
+     "from": "2026-09-09",
+     "to": "2026-12-02"
+    },
+    "dataCutoff": "2026-12-02T16:00:00-05:00",
+    "lastBar": "2026-12-02 15:45",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 0.967,
-      "pBar": 0.667,
-      "time": "09:30"
+      "time": "09:30",
+      "pBar": 0.683,
+      "p60": 0.967
      },
      "late": {
-      "p60": 0.417,
+      "time": "15:45",
       "pBar": 0.233,
-      "time": "15:45"
+      "p60": 0.417
      },
-     "n": 60,
-     "pHighFirst": 0.383,
      "pPair": 0.117,
+     "pHighFirst": 0.4,
      "pPairHighFirst": 0.286,
      "pSameBar": 0.033,
-     "resolved": true
+     "consistent": true,
+     "resolved": true,
+     "n": 60,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "AMZN",
+    "session": "2026-12-03",
+    "kind": "premarket",
+    "issuedAt": "2026-12-02T21:10:23+00:00",
+    "prevHash": "18ac00620ba06ee0c7dc2342ec913f40fa0d275bb52d84054ca5ebb0962e6133",
+    "id": "f260d1f532e4839d"
    }
   },
   "SPY": {
    "premarket": {
-    "anchor": 739.16,
+    "target": "full-session high and low of 2026-12-03",
+    "anchor": 738.82,
     "anchorKind": "prior close",
-    "dataCutoff": "2026-12-01T16:00:00-05:00",
     "high": {
-     "hi": 749.12,
-     "lo": 737.58,
-     "pBar": 0.233,
-     "price": 743.17,
+     "price": 741.82,
+     "lo": 737.24,
+     "hi": 748.77,
      "time": "09:30",
-     "timeBasis": "marginal mode",
+     "pBar": 0.217,
      "topBins": [
       {
-       "p": 0.233,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.217
       },
       {
-       "p": 0.117,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.117
       },
       {
-       "p": 0.083,
-       "time": "10:00"
+       "time": "09:45",
+       "p": 0.083
       }
      ],
      "window": {
       "centre": "10:30",
-      "p30": 0.217,
-      "p60": 0.6
-     }
+      "p60": 0.6,
+      "p30": 0.217
+     },
+     "timeBasis": "marginal mode"
+    },
+    "low": {
+     "price": 733.03,
+     "lo": 725.6,
+     "hi": 743.15,
+     "time": "09:30",
+     "pBar": 0.2,
+     "topBins": [
+      {
+       "time": "09:30",
+       "p": 0.2
+      },
+      {
+       "time": "09:45",
+       "p": 0.1
+      },
+      {
+       "time": "10:45",
+       "p": 0.1
+      }
+     ],
+     "window": {
+      "centre": "10:30",
+      "p60": 0.7,
+      "p30": 0.3
+     },
+     "timeBasis": "marginal mode"
     },
     "history": {
-     "from": "2026-09-08",
      "n": 60,
-     "to": "2026-12-01"
+     "from": "2026-09-09",
+     "to": "2026-12-02"
     },
-    "id": "8d63e42a41b45b18",
-    "issuedAt": "2026-12-01T21:05:49+00:00",
-    "kind": "premarket",
-    "lastBar": "2026-12-01 15:45",
-    "low": {
-     "hi": 743.49,
-     "lo": 725.94,
-     "pBar": 0.183,
-     "price": 733.36,
-     "time": "09:30",
-     "timeBasis": "marginal mode",
-     "topBins": [
-      {
-       "p": 0.183,
-       "time": "09:30"
-      },
-      {
-       "p": 0.1,
-       "time": "09:45"
-      },
-      {
-       "p": 0.1,
-       "time": "10:45"
-      }
-     ],
-     "window": {
-      "centre": "10:30",
-      "p30": 0.3,
-      "p60": 0.683
-     }
-    },
-    "model": "hilo-2",
-    "prevHash": "6dc3915cee39fd2e62169e994d98717482bb3788f26aeefdcb839e99582924c7",
-    "session": "2026-12-02",
-    "target": "full-session high and low of 2026-12-02",
-    "ticker": "SPY",
+    "dataCutoff": "2026-12-02T16:00:00-05:00",
+    "lastBar": "2026-12-02 15:45",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 0.933,
+      "time": "10:15",
       "pBar": 0.083,
-      "time": "10:15"
+      "p60": 0.933
      },
      "late": {
-      "p60": 0.417,
-      "pBar": 0.2,
-      "time": "15:45"
+      "time": "15:45",
+      "pBar": 0.183,
+      "p60": 0.4
      },
-     "n": 60,
-     "pHighFirst": 0.45,
      "pPair": 0.067,
+     "pHighFirst": 0.433,
      "pPairHighFirst": 0.25,
      "pSameBar": 0.0,
-     "resolved": false
+     "consistent": true,
+     "resolved": false,
+     "n": 60,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "SPY",
+    "session": "2026-12-03",
+    "kind": "premarket",
+    "issuedAt": "2026-12-02T21:10:23+00:00",
+    "prevHash": "04f7017f68820fd4f15bdb4f76e239f727a309f5dd876da7cda9504c8e879d93",
+    "id": "e3dafee4e5b1f033"
    }
   },
   "VOO": {
    "premarket": {
-    "anchor": 679.6,
+    "target": "full-session high and low of 2026-12-03",
+    "anchor": 679.1343,
     "anchorKind": "prior close",
-    "dataCutoff": "2026-12-01T16:00:00-05:00",
     "high": {
-     "hi": 688.75,
-     "lo": 678.1,
-     "pBar": 0.233,
-     "price": 683.32,
+     "price": 681.92,
+     "lo": 677.63,
+     "hi": 688.28,
      "time": "09:30",
-     "timeBasis": "marginal mode",
+     "pBar": 0.217,
      "topBins": [
       {
-       "p": 0.233,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.217
       },
       {
-       "p": 0.117,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.117
       },
       {
-       "p": 0.083,
-       "time": "10:00"
+       "time": "10:00",
+       "p": 0.083
       }
      ],
      "window": {
       "centre": "10:30",
-      "p30": 0.217,
-      "p60": 0.583
-     }
+      "p60": 0.583,
+      "p30": 0.217
+     },
+     "timeBasis": "marginal mode"
+    },
+    "low": {
+     "price": 673.82,
+     "lo": 666.97,
+     "hi": 683.17,
+     "time": "09:30",
+     "pBar": 0.2,
+     "topBins": [
+      {
+       "time": "09:30",
+       "p": 0.2
+      },
+      {
+       "time": "09:45",
+       "p": 0.1
+      },
+      {
+       "time": "10:45",
+       "p": 0.1
+      }
+     ],
+     "window": {
+      "centre": "10:30",
+      "p60": 0.7,
+      "p30": 0.317
+     },
+     "timeBasis": "marginal mode"
     },
     "history": {
-     "from": "2026-09-08",
      "n": 60,
-     "to": "2026-12-01"
+     "from": "2026-09-09",
+     "to": "2026-12-02"
     },
-    "id": "c42220318bb944df",
-    "issuedAt": "2026-12-01T21:05:49+00:00",
-    "kind": "premarket",
-    "lastBar": "2026-12-01 15:45",
-    "low": {
-     "hi": 683.64,
-     "lo": 667.43,
-     "pBar": 0.183,
-     "price": 674.29,
-     "time": "09:30",
-     "timeBasis": "marginal mode",
-     "topBins": [
-      {
-       "p": 0.183,
-       "time": "09:30"
-      },
-      {
-       "p": 0.1,
-       "time": "09:45"
-      },
-      {
-       "p": 0.1,
-       "time": "10:45"
-      }
-     ],
-     "window": {
-      "centre": "10:30",
-      "p30": 0.317,
-      "p60": 0.683
-     }
-    },
-    "model": "hilo-2",
-    "prevHash": "c01614ef77352687c59bcbe646c0f777a33241aaed047f3b5e6c1c17f8a06efe",
-    "session": "2026-12-02",
-    "target": "full-session high and low of 2026-12-02",
-    "ticker": "VOO",
+    "dataCutoff": "2026-12-02T16:00:00-05:00",
+    "lastBar": "2026-12-02 15:45",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 0.817,
+      "time": "09:30",
       "pBar": 0.417,
-      "time": "09:30"
+      "p60": 0.817
      },
      "late": {
-      "p60": 0.3,
+      "time": "11:15",
       "pBar": 0.1,
-      "time": "11:15"
+      "p60": 0.3
      },
-     "n": 60,
-     "pHighFirst": 0.45,
      "pPair": 0.05,
+     "pHighFirst": 0.433,
      "pPairHighFirst": 0.333,
      "pSameBar": 0.0,
-     "resolved": false
+     "consistent": true,
+     "resolved": false,
+     "n": 60,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "VOO",
+    "session": "2026-12-03",
+    "kind": "premarket",
+    "issuedAt": "2026-12-02T21:10:23+00:00",
+    "prevHash": "fe78595bf9ddc466cc9f7d0fd45d5f181f8104ac5e7a4aa81b8efb9e9a877c18",
+    "id": "0b910e3e3f2d8606"
    }
   },
   "META": {
    "premarket": {
-    "anchor": 648.06,
+    "target": "full-session high and low of 2026-12-03",
+    "anchor": 646.52,
     "anchorKind": "prior close",
-    "dataCutoff": "2026-12-01T16:00:00-05:00",
     "high": {
-     "hi": 676.75,
-     "lo": 646.9,
-     "pBar": 0.417,
-     "price": 661.44,
+     "price": 656.42,
+     "lo": 645.37,
+     "hi": 675.14,
      "time": "09:30",
-     "timeBasis": "marginal mode",
+     "pBar": 0.433,
      "topBins": [
       {
-       "p": 0.417,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.433
       },
       {
-       "p": 0.1,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.1
       },
       {
-       "p": 0.083,
-       "time": "10:00"
+       "time": "10:00",
+       "p": 0.083
       }
      ],
      "window": {
       "centre": "10:15",
-      "p30": 0.217,
-      "p60": 0.7
-     }
+      "p60": 0.717,
+      "p30": 0.217
+     },
+     "timeBasis": "marginal mode"
+    },
+    "low": {
+     "price": 636.97,
+     "lo": 621.79,
+     "hi": 651.52,
+     "time": "09:30",
+     "pBar": 0.383,
+     "topBins": [
+      {
+       "time": "09:30",
+       "p": 0.383
+      },
+      {
+       "time": "15:45",
+       "p": 0.133
+      },
+      {
+       "time": "15:30",
+       "p": 0.067
+      }
+     ],
+     "window": {
+      "centre": "10:15",
+      "p60": 0.633,
+      "p30": 0.2
+     },
+     "timeBasis": "marginal mode"
     },
     "history": {
-     "from": "2026-09-08",
      "n": 60,
-     "to": "2026-12-01"
+     "from": "2026-09-09",
+     "to": "2026-12-02"
     },
-    "id": "73c31d3c66fef309",
-    "issuedAt": "2026-12-01T21:05:49+00:00",
-    "kind": "premarket",
-    "lastBar": "2026-12-01 15:45",
-    "low": {
-     "hi": 653.07,
-     "lo": 623.27,
-     "pBar": 0.383,
-     "price": 639.33,
-     "time": "09:30",
-     "timeBasis": "marginal mode",
-     "topBins": [
-      {
-       "p": 0.383,
-       "time": "09:30"
-      },
-      {
-       "p": 0.133,
-       "time": "15:45"
-      },
-      {
-       "p": 0.067,
-       "time": "15:30"
-      }
-     ],
-     "window": {
-      "centre": "10:15",
-      "p30": 0.183,
-      "p60": 0.617
-     }
-    },
-    "model": "hilo-2",
-    "prevHash": "ddad0bf40a2365f75ac5a14e3c84761f636c061166c381f32e271a4a75e3abd1",
-    "session": "2026-12-02",
-    "target": "full-session high and low of 2026-12-02",
-    "ticker": "META",
+    "dataCutoff": "2026-12-02T16:00:00-05:00",
+    "lastBar": "2026-12-02 15:45",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 0.9,
-      "pBar": 0.783,
-      "time": "09:30"
+      "time": "09:30",
+      "pBar": 0.8,
+      "p60": 0.917
      },
      "late": {
-      "p60": 0.417,
+      "time": "15:45",
       "pBar": 0.233,
-      "time": "15:45"
+      "p60": 0.4
      },
-     "n": 60,
-     "pHighFirst": 0.55,
      "pPair": 0.117,
+     "pHighFirst": 0.558,
      "pPairHighFirst": 0.571,
-     "pSameBar": 0.033,
-     "resolved": false
+     "pSameBar": 0.017,
+     "consistent": true,
+     "resolved": false,
+     "n": 60,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "META",
+    "session": "2026-12-03",
+    "kind": "premarket",
+    "issuedAt": "2026-12-02T21:10:23+00:00",
+    "prevHash": "e349ae41af3dfcde94bcf7d1fedee71b5cd6c0b0365ccdb88bf13019d66fc610",
+    "id": "fc4103c7f44cc288"
    }
   },
   "SPCX": {
    "premarket": {
-    "anchor": 137.485,
+    "target": "full-session high and low of 2026-12-03",
+    "anchor": 139.88,
     "anchorKind": "prior close",
-    "dataCutoff": "2026-12-01T16:00:00-05:00",
     "high": {
-     "hi": 146.56,
-     "lo": 136.45,
-     "pBar": 0.383,
-     "price": 140.67,
+     "price": 142.68,
+     "lo": 138.83,
+     "hi": 149.12,
      "time": "09:30",
-     "timeBasis": "marginal mode",
+     "pBar": 0.383,
      "topBins": [
       {
-       "p": 0.383,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.383
       },
       {
-       "p": 0.083,
-       "time": "09:45"
+       "time": "09:45",
+       "p": 0.083
       },
       {
-       "p": 0.067,
-       "time": "10:00"
+       "time": "10:00",
+       "p": 0.067
       }
      ],
      "window": {
       "centre": "10:15",
-      "p30": 0.3,
-      "p60": 0.75
-     }
+      "p60": 0.75,
+      "p30": 0.3
+     },
+     "timeBasis": "marginal mode"
     },
-    "history": {
-     "from": "2026-09-08",
-     "n": 60,
-     "to": "2026-12-01"
-    },
-    "id": "d51570c45a169f25",
-    "issuedAt": "2026-12-01T21:05:49+00:00",
-    "kind": "premarket",
-    "lastBar": "2026-12-01 15:45",
     "low": {
-     "hi": 138.69,
-     "lo": 128.47,
-     "pBar": 0.4,
-     "price": 134.23,
+     "price": 136.57,
+     "lo": 130.71,
+     "hi": 141.11,
      "time": "09:30",
-     "timeBasis": "marginal mode",
+     "pBar": 0.4,
      "topBins": [
       {
-       "p": 0.4,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.4
       },
       {
-       "p": 0.15,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.15
       },
       {
-       "p": 0.067,
-       "time": "09:45"
+       "time": "09:45",
+       "p": 0.067
       }
      ],
      "window": {
       "centre": "10:30",
-      "p30": 0.117,
-      "p60": 0.6
-     }
+      "p60": 0.6,
+      "p30": 0.117
+     },
+     "timeBasis": "marginal mode"
     },
-    "model": "hilo-2",
-    "prevHash": "742b0e2f2763917b26a976f67500a5e5e06ea4c975f60910c74d77a39895134e",
-    "session": "2026-12-02",
-    "target": "full-session high and low of 2026-12-02",
-    "ticker": "SPCX",
+    "history": {
+     "n": 60,
+     "from": "2026-09-09",
+     "to": "2026-12-02"
+    },
+    "dataCutoff": "2026-12-02T16:00:00-05:00",
+    "lastBar": "2026-12-02 15:45",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 0.95,
+      "time": "09:30",
       "pBar": 0.767,
-      "time": "09:30"
+      "p60": 0.95
      },
      "late": {
-      "p60": 0.4,
+      "time": "15:45",
       "pBar": 0.217,
-      "time": "15:45"
+      "p60": 0.417
      },
-     "n": 60,
-     "pHighFirst": 0.525,
      "pPair": 0.133,
+     "pHighFirst": 0.525,
      "pPairHighFirst": 0.625,
      "pSameBar": 0.017,
-     "resolved": false
+     "consistent": true,
+     "resolved": false,
+     "n": 60,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "SPCX",
+    "session": "2026-12-03",
+    "kind": "premarket",
+    "issuedAt": "2026-12-02T21:10:23+00:00",
+    "prevHash": "6b36fcf2cc69ff634678b5ffb4aa9b979cedb33d1309d0f16368b86edff20364",
+    "id": "c91162c5b6e7c1b9"
    }
   }
  },
@@ -1068,219 +1068,219 @@
  },
  "ledger": {
   "ok": true,
-  "records": 2516
+  "records": 2527
  },
  "otherModelRecords": 10,
  "lateIntradayRecords": 370,
  "storedSessions": {
-  "TSLA": 96,
-  "HOOD": 96,
-  "QQQ": 96,
-  "JPM": 96,
-  "GOOGL": 96,
-  "NVDA": 96,
-  "AMZN": 96,
-  "SPY": 96,
-  "VOO": 96,
-  "META": 96,
-  "SPCX": 91
+  "TSLA": 97,
+  "HOOD": 97,
+  "QQQ": 97,
+  "JPM": 97,
+  "GOOGL": 97,
+  "NVDA": 97,
+  "AMZN": 97,
+  "SPY": 97,
+  "VOO": 97,
+  "META": 97,
+  "SPCX": 92
  },
  "forward": {
   "premarket": {
    "high": {
-    "n": 391,
-    "sessions": 36,
+    "n": 402,
+    "sessions": 37,
     "from": "2026-10-12",
-    "to": "2026-12-01",
+    "to": "2026-12-02",
     "price": {
-     "model": 1.131,
-     "within05": 23.8,
-     "within1": 45.5,
-     "bandCoverage": 65.5,
+     "model": 1.106,
+     "within05": 23.9,
+     "within1": 46.0,
+     "bandCoverage": 66.2,
      "comparators": {
       "legacy app": {
-       "n": 380,
-       "comparator": 1.706,
-       "modelSameRows": 1.092
+       "n": 391,
+       "comparator": 1.694,
+       "modelSameRows": 1.086
       },
       "prior-day extreme": {
-       "n": 391,
-       "comparator": 1.443,
-       "modelSameRows": 1.131,
+       "n": 402,
+       "comparator": 1.384,
+       "modelSameRows": 1.106,
        "diffCI": [
-        -0.245,
-        0.054
+        -0.237,
+        0.087
        ]
       }
      },
      "strongest": "prior-day extreme"
     },
     "timeBar": {
-     "model": 31.7,
-     "within30": 49.9,
-     "within60": 58.1,
+     "model": 31.3,
+     "within30": 50.0,
+     "within60": 58.0,
      "comparators": {
       "opening bar": {
-       "n": 391,
-       "comparator": 31.7,
-       "modelSameRows": 31.7,
+       "n": 402,
+       "comparator": 31.6,
+       "modelSameRows": 31.3,
        "diffCI": [
-        -1.023,
-        1.02
+        -1.25,
+        0.752
        ]
       }
      },
      "strongest": "opening bar"
     },
     "timeNear": {
-     "model": 58.1,
+     "model": 58.0,
      "comparators": {
       "legacy app": {
-       "n": 377,
+       "n": 388,
        "comparator": 28.1,
-       "modelSameRows": 58.6
+       "modelSameRows": 58.5
       },
       "prior-60 best fixed window": {
-       "n": 391,
-       "comparator": 72.1,
-       "modelSameRows": 58.1,
+       "n": 402,
+       "comparator": 71.9,
+       "modelSameRows": 58.0,
        "diffCI": [
-        -21.266,
-        -7.436
+        -20.75,
+        -7.673
        ]
       },
       "the open +/-60": {
-       "n": 391,
-       "comparator": 58.6,
-       "modelSameRows": 58.1
+       "n": 402,
+       "comparator": 58.7,
+       "modelSameRows": 58.0
       }
      },
      "strongest": "prior-60 best fixed window"
     },
     "timeWindow": {
-     "model": 72.1,
+     "model": 71.9,
      "comparators": {
       "legacy app": {
-       "n": 377,
+       "n": 388,
        "comparator": 28.1,
-       "modelSameRows": 72.9
+       "modelSameRows": 72.7
       },
       "prior-60 best fixed window": {
-       "n": 391,
-       "comparator": 72.1,
-       "modelSameRows": 72.1
+       "n": 402,
+       "comparator": 71.9,
+       "modelSameRows": 71.9
       },
       "the open +/-60": {
-       "n": 391,
-       "comparator": 58.6,
-       "modelSameRows": 72.1,
+       "n": 402,
+       "comparator": 58.7,
+       "modelSameRows": 71.9,
        "diffCI": [
-        7.161,
-        20.812
+        6.983,
+        19.849
        ]
       }
      },
      "strongest": "the open +/-60"
     },
     "timeOrderFree": {
-     "n": 391,
-     "earlyBar": 62.1,
-     "early60": 95.7,
-     "lateBar": 14.6,
-     "late60": 33.8,
-     "orderRight": 51.7
+     "n": 402,
+     "earlyBar": 62.4,
+     "early60": 95.8,
+     "lateBar": 14.2,
+     "late60": 33.3,
+     "orderRight": 51.5
     }
    },
    "low": {
-    "n": 391,
-    "sessions": 36,
+    "n": 402,
+    "sessions": 37,
     "from": "2026-10-12",
-    "to": "2026-12-01",
+    "to": "2026-12-02",
     "price": {
-     "model": 1.526,
-     "within05": 19.4,
-     "within1": 35.5,
-     "bandCoverage": 59.3,
+     "model": 1.501,
+     "within05": 20.4,
+     "within1": 36.8,
+     "bandCoverage": 60.4,
      "comparators": {
       "legacy app": {
-       "n": 380,
-       "comparator": 1.51,
-       "modelSameRows": 1.516
+       "n": 391,
+       "comparator": 1.475,
+       "modelSameRows": 1.48
       },
       "prior-day extreme": {
-       "n": 391,
-       "comparator": 1.468,
-       "modelSameRows": 1.526,
+       "n": 402,
+       "comparator": 1.437,
+       "modelSameRows": 1.501,
        "diffCI": [
-        -0.181,
-        0.105
+        -0.176,
+        0.084
        ]
       }
      },
      "strongest": "prior-day extreme"
     },
     "timeBar": {
-     "model": 30.9,
+     "model": 31.3,
      "within30": 46.5,
-     "within60": 52.4,
+     "within60": 52.7,
      "comparators": {
       "opening bar": {
-       "n": 391,
-       "comparator": 33.5,
-       "modelSameRows": 30.9,
+       "n": 402,
+       "comparator": 34.1,
+       "modelSameRows": 31.3,
        "diffCI": [
-        -4.37,
-        -1.023
+        -4.478,
+        -1.244
        ]
       }
      },
      "strongest": "opening bar"
     },
     "timeNear": {
-     "model": 52.4,
+     "model": 52.7,
      "comparators": {
       "legacy app": {
-       "n": 375,
-       "comparator": 28.3,
-       "modelSameRows": 52.5
+       "n": 386,
+       "comparator": 28.8,
+       "modelSameRows": 52.8
       },
       "prior-60 best fixed window": {
-       "n": 391,
-       "comparator": 65.7,
-       "modelSameRows": 52.4,
+       "n": 402,
+       "comparator": 66.4,
+       "modelSameRows": 52.7,
        "diffCI": [
-        -20.408,
-        -6.87
+        -20.885,
+        -7.232
        ]
       },
       "the open +/-60": {
-       "n": 391,
-       "comparator": 55.5,
-       "modelSameRows": 52.4
+       "n": 402,
+       "comparator": 56.2,
+       "modelSameRows": 52.7
       }
      },
      "strongest": "prior-60 best fixed window"
     },
     "timeWindow": {
-     "model": 65.7,
+     "model": 66.4,
      "comparators": {
       "legacy app": {
-       "n": 375,
-       "comparator": 28.3,
-       "modelSameRows": 65.3
+       "n": 386,
+       "comparator": 28.8,
+       "modelSameRows": 66.1
       },
       "prior-60 best fixed window": {
-       "n": 391,
-       "comparator": 65.7,
-       "modelSameRows": 65.7
+       "n": 402,
+       "comparator": 66.4,
+       "modelSameRows": 66.4
       },
       "the open +/-60": {
-       "n": 391,
-       "comparator": 55.5,
-       "modelSameRows": 65.7,
+       "n": 402,
+       "comparator": 56.2,
+       "modelSameRows": 66.4,
        "diffCI": [
-        3.836,
-        17.557
+        4.051,
+        17.822
        ]
       }
      },
@@ -2357,99 +2357,99 @@
  },
  "status": {
   "highPrice": {
-   "sessions": 36,
-   "records": 391,
+   "sessions": 37,
+   "records": 402,
    "note": "observational; not proof of an edge",
    "price": {
-    "model": 1.131,
+    "model": 1.106,
     "strongestComparator": "prior-day extreme",
     "comparison": {
-     "n": 391,
-     "comparator": 1.443,
-     "modelSameRows": 1.131,
+     "n": 402,
+     "comparator": 1.384,
+     "modelSameRows": 1.106,
      "diffCI": [
-      -0.245,
-      0.054
+      -0.237,
+      0.087
      ]
     }
    }
   },
   "highTime": {
-   "sessions": 36,
-   "records": 391,
+   "sessions": 37,
+   "records": 402,
    "note": "observational; not proof of an edge",
    "timeBar": {
-    "model": 31.7,
+    "model": 31.3,
     "strongestComparator": "opening bar",
     "comparison": {
-     "n": 391,
-     "comparator": 31.7,
-     "modelSameRows": 31.7,
+     "n": 402,
+     "comparator": 31.6,
+     "modelSameRows": 31.3,
      "diffCI": [
-      -1.023,
-      1.02
+      -1.25,
+      0.752
      ]
     }
    },
    "timeNear": {
-    "model": 58.1,
+    "model": 58.0,
     "strongestComparator": "prior-60 best fixed window",
     "comparison": {
-     "n": 391,
-     "comparator": 72.1,
-     "modelSameRows": 58.1,
+     "n": 402,
+     "comparator": 71.9,
+     "modelSameRows": 58.0,
      "diffCI": [
-      -21.266,
-      -7.436
+      -20.75,
+      -7.673
      ]
     }
    }
   },
   "lowPrice": {
-   "sessions": 36,
-   "records": 391,
+   "sessions": 37,
+   "records": 402,
    "note": "observational; not proof of an edge",
    "price": {
-    "model": 1.526,
+    "model": 1.501,
     "strongestComparator": "prior-day extreme",
     "comparison": {
-     "n": 391,
-     "comparator": 1.468,
-     "modelSameRows": 1.526,
+     "n": 402,
+     "comparator": 1.437,
+     "modelSameRows": 1.501,
      "diffCI": [
-      -0.181,
-      0.105
+      -0.176,
+      0.084
      ]
     }
    }
   },
   "lowTime": {
-   "sessions": 36,
-   "records": 391,
+   "sessions": 37,
+   "records": 402,
    "note": "observational; not proof of an edge",
    "timeBar": {
-    "model": 30.9,
+    "model": 31.3,
     "strongestComparator": "opening bar",
     "comparison": {
-     "n": 391,
-     "comparator": 33.5,
-     "modelSameRows": 30.9,
+     "n": 402,
+     "comparator": 34.1,
+     "modelSameRows": 31.3,
      "diffCI": [
-      -4.37,
-      -1.023
+      -4.478,
+      -1.244
      ]
     }
    },
    "timeNear": {
-    "model": 52.4,
+    "model": 52.7,
     "strongestComparator": "prior-60 best fixed window",
     "comparison": {
-     "n": 391,
-     "comparator": 65.7,
-     "modelSameRows": 52.4,
+     "n": 402,
+     "comparator": 66.4,
+     "modelSameRows": 52.7,
      "diffCI": [
-      -20.408,
-      -6.87
+      -20.885,
+      -7.232
      ]
     }
    }
@@ -2689,199 +2689,199 @@
   "hilo-2": {
    "premarket": {
     "high": {
-     "n": 391,
-     "sessions": 36,
+     "n": 402,
+     "sessions": 37,
      "from": "2026-10-12",
-     "to": "2026-12-01",
+     "to": "2026-12-02",
      "price": {
-      "model": 1.131,
-      "within05": 23.8,
-      "within1": 45.5,
-      "bandCoverage": 65.5,
+      "model": 1.106,
+      "within05": 23.9,
+      "within1": 46.0,
+      "bandCoverage": 66.2,
       "comparators": {
        "legacy app": {
-        "n": 380,
-        "comparator": 1.706,
-        "modelSameRows": 1.092
+        "n": 391,
+        "comparator": 1.694,
+        "modelSameRows": 1.086
        },
        "prior-day extreme": {
-        "n": 391,
-        "comparator": 1.443,
-        "modelSameRows": 1.131,
+        "n": 402,
+        "comparator": 1.384,
+        "modelSameRows": 1.106,
         "diffCI": [
-         -0.245,
-         0.054
+         -0.237,
+         0.087
         ]
        }
       },
       "strongest": "prior-day extreme"
      },
      "timeBar": {
-      "model": 31.7,
-      "within30": 49.9,
-      "within60": 58.1,
+      "model": 31.3,
+      "within30": 50.0,
+      "within60": 58.0,
       "comparators": {
        "opening bar": {
-        "n": 391,
-        "comparator": 31.7,
-        "modelSameRows": 31.7,
+        "n": 402,
+        "comparator": 31.6,
+        "modelSameRows": 31.3,
         "diffCI": [
-         -1.023,
-         1.02
+         -1.25,
+         0.752
         ]
        }
       },
       "strongest": "opening bar"
      },
      "timeNear": {
-      "model": 58.1,
+      "model": 58.0,
       "comparators": {
        "legacy app": {
-        "n": 377,
+        "n": 388,
         "comparator": 28.1,
-        "modelSameRows": 58.6
+        "modelSameRows": 58.5
        },
        "prior-60 best fixed window": {
-        "n": 391,
-        "comparator": 72.1,
-        "modelSameRows": 58.1,
+        "n": 402,
+        "comparator": 71.9,
+        "modelSameRows": 58.0,
         "diffCI": [
-         -21.266,
-         -7.436
+         -20.75,
+         -7.673
         ]
        },
        "the open +/-60": {
-        "n": 391,
-        "comparator": 58.6,
-        "modelSameRows": 58.1
+        "n": 402,
+        "comparator": 58.7,
+        "modelSameRows": 58.0
        }
       },
       "strongest": "prior-60 best fixed window"
      },
      "timeWindow": {
-      "model": 72.1,
+      "model": 71.9,
       "comparators": {
        "legacy app": {
-        "n": 377,
+        "n": 388,
         "comparator": 28.1,
-        "modelSameRows": 72.9
+        "modelSameRows": 72.7
        },
        "prior-60 best fixed window": {
-        "n": 391,
-        "comparator": 72.1,
-        "modelSameRows": 72.1
+        "n": 402,
+        "comparator": 71.9,
+        "modelSameRows": 71.9
        },
        "the open +/-60": {
-        "n": 391,
-        "comparator": 58.6,
-        "modelSameRows": 72.1,
+        "n": 402,
+        "comparator": 58.7,
+        "modelSameRows": 71.9,
         "diffCI": [
-         7.161,
-         20.812
+         6.983,
+         19.849
         ]
        }
       },
       "strongest": "the open +/-60"
      },
      "timeOrderFree": {
-      "n": 391,
-      "earlyBar": 62.1,
-      "early60": 95.7,
-      "lateBar": 14.6,
-      "late60": 33.8,
-      "orderRight": 51.7
+      "n": 402,
+      "earlyBar": 62.4,
+      "early60": 95.8,
+      "lateBar": 14.2,
+      "late60": 33.3,
+      "orderRight": 51.5
      }
     },
     "low": {
-     "n": 391,
-     "sessions": 36,
+     "n": 402,
+     "sessions": 37,
      "from": "2026-10-12",
-     "to": "2026-12-01",
+     "to": "2026-12-02",
      "price": {
-      "model": 1.526,
-      "within05": 19.4,
-      "within1": 35.5,
-      "bandCoverage": 59.3,
+      "model": 1.501,
+      "within05": 20.4,
+      "within1": 36.8,
+      "bandCoverage": 60.4,
       "comparators": {
        "legacy app": {
-        "n": 380,
-        "comparator": 1.51,
-        "modelSameRows": 1.516
+        "n": 391,
+        "comparator": 1.475,
+        "modelSameRows": 1.48
        },
        "prior-day extreme": {
-        "n": 391,
-        "comparator": 1.468,
-        "modelSameRows": 1.526,
+        "n": 402,
+        "comparator": 1.437,
+        "modelSameRows": 1.501,
         "diffCI": [
-         -0.181,
-         0.105
+         -0.176,
+         0.084
         ]
        }
       },
       "strongest": "prior-day extreme"
      },
      "timeBar": {
-      "model": 30.9,
+      "model": 31.3,
       "within30": 46.5,
-      "within60": 52.4,
+      "within60": 52.7,
       "comparators": {
        "opening bar": {
-        "n": 391,
-        "comparator": 33.5,
-        "modelSameRows": 30.9,
+        "n": 402,
+        "comparator": 34.1,
+        "modelSameRows": 31.3,
         "diffCI": [
-         -4.37,
-         -1.023
+         -4.478,
+         -1.244
         ]
        }
       },
       "strongest": "opening bar"
      },
      "timeNear": {
-      "model": 52.4,
+      "model": 52.7,
       "comparators": {
        "legacy app": {
-        "n": 375,
-        "comparator": 28.3,
-        "modelSameRows": 52.5
+        "n": 386,
+        "comparator": 28.8,
+        "modelSameRows": 52.8
        },
        "prior-60 best fixed window": {
-        "n": 391,
-        "comparator": 65.7,
-        "modelSameRows": 52.4,
+        "n": 402,
+        "comparator": 66.4,
+        "modelSameRows": 52.7,
         "diffCI": [
-         -20.408,
-         -6.87
+         -20.885,
+         -7.232
         ]
        },
        "the open +/-60": {
-        "n": 391,
-        "comparator": 55.5,
-        "modelSameRows": 52.4
+        "n": 402,
+        "comparator": 56.2,
+        "modelSameRows": 52.7
        }
       },
       "strongest": "prior-60 best fixed window"
      },
      "timeWindow": {
-      "model": 65.7,
+      "model": 66.4,
       "comparators": {
        "legacy app": {
-        "n": 375,
-        "comparator": 28.3,
-        "modelSameRows": 65.3
+        "n": 386,
+        "comparator": 28.8,
+        "modelSameRows": 66.1
        },
        "prior-60 best fixed window": {
-        "n": 391,
-        "comparator": 65.7,
-        "modelSameRows": 65.7
+        "n": 402,
+        "comparator": 66.4,
+        "modelSameRows": 66.4
        },
        "the open +/-60": {
-        "n": 391,
-        "comparator": 55.5,
-        "modelSameRows": 65.7,
+        "n": 402,
+        "comparator": 56.2,
+        "modelSameRows": 66.4,
         "diffCI": [
-         3.836,
-         17.557
+         4.051,
+         17.822
         ]
        }
       },
@@ -3960,6 +3960,380 @@
  "history": [
   {
    "ticker": "TSLA",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "high",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 433.71,
+   "actual": 427.86,
+   "err": 1.367,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "15:00",
+   "tErr": 330,
+   "barHit": false
+  },
+  {
+   "ticker": "TSLA",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "low",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 417.94,
+   "actual": 415.48,
+   "err": 0.592,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "09:30",
+   "tErr": 0,
+   "barHit": true
+  },
+  {
+   "ticker": "HOOD",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "high",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 75.13,
+   "actual": 75.74,
+   "err": 0.806,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "12:45",
+   "tErr": 195,
+   "barHit": false
+  },
+  {
+   "ticker": "HOOD",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "low",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 72.05,
+   "actual": 72.362,
+   "err": 0.431,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "09:30",
+   "tErr": 0,
+   "barHit": true
+  },
+  {
+   "ticker": "QQQ",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "high",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 676.66,
+   "actual": 669.61,
+   "err": 1.053,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "09:45",
+   "tErr": 15,
+   "barHit": false
+  },
+  {
+   "ticker": "QQQ",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "low",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 662.87,
+   "actual": 662.01,
+   "err": 0.13,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "10:15",
+   "tErr": 45,
+   "barHit": false
+  },
+  {
+   "ticker": "JPM",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "high",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 327.97,
+   "actual": 329.91,
+   "err": 0.588,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "10:00",
+   "tErr": 30,
+   "barHit": false
+  },
+  {
+   "ticker": "JPM",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "low",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 322.04,
+   "actual": 324.72,
+   "err": 0.825,
+   "inBand": true,
+   "predTime": "15:45",
+   "actualTime": "09:30",
+   "tErr": 375,
+   "barHit": false
+  },
+  {
+   "ticker": "GOOGL",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "high",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 307.06,
+   "actual": 299.935,
+   "err": 2.376,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "09:30",
+   "tErr": 0,
+   "barHit": true
+  },
+  {
+   "ticker": "GOOGL",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "low",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 297.69,
+   "actual": 290.8,
+   "err": 2.369,
+   "inBand": true,
+   "predTime": "15:45",
+   "actualTime": "10:15",
+   "tErr": 330,
+   "barHit": false
+  },
+  {
+   "ticker": "NVDA",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "high",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 158.71,
+   "actual": 153.43,
+   "err": 3.441,
+   "inBand": false,
+   "predTime": "09:30",
+   "actualTime": "14:15",
+   "tErr": 285,
+   "barHit": false
+  },
+  {
+   "ticker": "NVDA",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "low",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 151.03,
+   "actual": 149.22,
+   "err": 1.213,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "10:15",
+   "tErr": 45,
+   "barHit": false
+  },
+  {
+   "ticker": "AMZN",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "high",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 268.51,
+   "actual": 267.0,
+   "err": 0.566,
+   "inBand": true,
+   "predTime": "15:45",
+   "actualTime": "09:30",
+   "tErr": 375,
+   "barHit": false
+  },
+  {
+   "ticker": "AMZN",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "low",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 259.84,
+   "actual": 260.891,
+   "err": 0.403,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "13:30",
+   "tErr": 240,
+   "barHit": false
+  },
+  {
+   "ticker": "SPY",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "high",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 743.17,
+   "actual": 741.32,
+   "err": 0.25,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "09:45",
+   "tErr": 15,
+   "barHit": false
+  },
+  {
+   "ticker": "SPY",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "low",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 733.36,
+   "actual": 736.753,
+   "err": 0.46,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "09:30",
+   "tErr": 0,
+   "barHit": true
+  },
+  {
+   "ticker": "VOO",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "high",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 683.32,
+   "actual": 681.44,
+   "err": 0.276,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "09:45",
+   "tErr": 15,
+   "barHit": false
+  },
+  {
+   "ticker": "VOO",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "low",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 674.29,
+   "actual": 677.286,
+   "err": 0.442,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "09:30",
+   "tErr": 0,
+   "barHit": true
+  },
+  {
+   "ticker": "META",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "high",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 661.44,
+   "actual": 655.75,
+   "err": 0.868,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "09:30",
+   "tErr": 0,
+   "barHit": true
+  },
+  {
+   "ticker": "META",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "low",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 639.33,
+   "actual": 637.707,
+   "err": 0.255,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "10:45",
+   "tErr": 75,
+   "barHit": false
+  },
+  {
+   "ticker": "SPCX",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "high",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 140.67,
+   "actual": 140.28,
+   "err": 0.278,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "15:00",
+   "tErr": 330,
+   "barHit": false
+  },
+  {
+   "ticker": "SPCX",
+   "session": "2026-12-02",
+   "kind": "premarket",
+   "side": "low",
+   "model": "hilo-2",
+   "checkpoint": null,
+   "issuedAt": "2026-12-01T21:05:49+00:00",
+   "pred": 134.23,
+   "actual": 135.275,
+   "err": 0.773,
+   "inBand": true,
+   "predTime": "09:30",
+   "actualTime": "09:30",
+   "tErr": 0,
+   "barHit": true
+  },
+  {
+   "ticker": "TSLA",
    "session": "2026-12-01",
    "kind": "intraday",
    "side": "high",
@@ -4603,380 +4977,6 @@
    "actualTime": "10:15",
    "tErr": 0,
    "barHit": true
-  },
-  {
-   "ticker": "VOO",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "high",
-   "model": "hilo-2",
-   "checkpoint": 18,
-   "issuedAt": "2026-12-01T19:09:31+00:00",
-   "pred": 679.87,
-   "actual": 680.45,
-   "err": 0.085,
-   "inBand": true,
-   "predTime": "10:45",
-   "actualTime": "15:45",
-   "tErr": 300,
-   "barHit": false
-  },
-  {
-   "ticker": "VOO",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "low",
-   "model": "hilo-2",
-   "checkpoint": 18,
-   "issuedAt": "2026-12-01T19:09:31+00:00",
-   "pred": 674.2,
-   "actual": 674.2,
-   "err": 0.0,
-   "inBand": true,
-   "predTime": "10:15",
-   "actualTime": "10:15",
-   "tErr": 0,
-   "barHit": true
-  },
-  {
-   "ticker": "META",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "high",
-   "model": "hilo-2",
-   "checkpoint": 18,
-   "issuedAt": "2026-12-01T19:09:31+00:00",
-   "pred": 654.44,
-   "actual": 652.55,
-   "err": 0.29,
-   "inBand": true,
-   "predTime": "15:45",
-   "actualTime": "14:00",
-   "tErr": 105,
-   "barHit": false
-  },
-  {
-   "ticker": "META",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "low",
-   "model": "hilo-2",
-   "checkpoint": 18,
-   "issuedAt": "2026-12-01T19:09:31+00:00",
-   "pred": 631.79,
-   "actual": 631.79,
-   "err": 0.0,
-   "inBand": true,
-   "predTime": "09:30",
-   "actualTime": "09:30",
-   "tErr": 0,
-   "barHit": true
-  },
-  {
-   "ticker": "SPCX",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "high",
-   "model": "hilo-2",
-   "checkpoint": 18,
-   "issuedAt": "2026-12-01T19:09:31+00:00",
-   "pred": 140.41,
-   "actual": 140.41,
-   "err": 0.0,
-   "inBand": true,
-   "predTime": "09:30",
-   "actualTime": "09:30",
-   "tErr": 0,
-   "barHit": true
-  },
-  {
-   "ticker": "SPCX",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "low",
-   "model": "hilo-2",
-   "checkpoint": 18,
-   "issuedAt": "2026-12-01T19:09:31+00:00",
-   "pred": 136.42,
-   "actual": 137.2,
-   "err": 0.569,
-   "inBand": true,
-   "predTime": "15:45",
-   "actualTime": "14:00",
-   "tErr": 105,
-   "barHit": false
-  },
-  {
-   "ticker": "TSLA",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "high",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 426.84,
-   "actual": 425.66,
-   "err": 0.277,
-   "inBand": true,
-   "predTime": "15:45",
-   "actualTime": "11:45",
-   "tErr": 240,
-   "barHit": false
-  },
-  {
-   "ticker": "TSLA",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "low",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 413.13,
-   "actual": 413.13,
-   "err": 0.0,
-   "inBand": true,
-   "predTime": "09:30",
-   "actualTime": "09:30",
-   "tErr": 0,
-   "barHit": true
-  },
-  {
-   "ticker": "HOOD",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "high",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 75.38,
-   "actual": 75.87,
-   "err": 0.646,
-   "inBand": true,
-   "predTime": "10:45",
-   "actualTime": "11:45",
-   "tErr": 60,
-   "barHit": false
-  },
-  {
-   "ticker": "HOOD",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "low",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 72.0,
-   "actual": 72.0,
-   "err": 0.0,
-   "inBand": true,
-   "predTime": "09:30",
-   "actualTime": "09:30",
-   "tErr": 0,
-   "barHit": true
-  },
-  {
-   "ticker": "QQQ",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "high",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 669.37,
-   "actual": 671.0,
-   "err": 0.243,
-   "inBand": true,
-   "predTime": "15:45",
-   "actualTime": "15:45",
-   "tErr": 0,
-   "barHit": true
-  },
-  {
-   "ticker": "QQQ",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "low",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 659.5,
-   "actual": 659.5,
-   "err": 0.0,
-   "inBand": true,
-   "predTime": "09:30",
-   "actualTime": "09:30",
-   "tErr": 0,
-   "barHit": true
-  },
-  {
-   "ticker": "JPM",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "high",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 325.91,
-   "actual": 326.1,
-   "err": 0.058,
-   "inBand": true,
-   "predTime": "09:30",
-   "actualTime": "13:45",
-   "tErr": 255,
-   "barHit": false
-  },
-  {
-   "ticker": "JPM",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "low",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 322.95,
-   "actual": 322.95,
-   "err": 0.0,
-   "inBand": true,
-   "predTime": "10:15",
-   "actualTime": "10:15",
-   "tErr": 0,
-   "barHit": true
-  },
-  {
-   "ticker": "GOOGL",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "high",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 299.8,
-   "actual": 301.68,
-   "err": 0.623,
-   "inBand": false,
-   "predTime": "10:00",
-   "actualTime": "13:00",
-   "tErr": 180,
-   "barHit": false
-  },
-  {
-   "ticker": "GOOGL",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "low",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 294.55,
-   "actual": 294.55,
-   "err": 0.0,
-   "inBand": true,
-   "predTime": "09:30",
-   "actualTime": "09:30",
-   "tErr": 0,
-   "barHit": true
-  },
-  {
-   "ticker": "NVDA",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "high",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 159.98,
-   "actual": 159.98,
-   "err": 0.0,
-   "inBand": true,
-   "predTime": "09:45",
-   "actualTime": "09:45",
-   "tErr": 0,
-   "barHit": true
-  },
-  {
-   "ticker": "NVDA",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "low",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 155.83,
-   "actual": 155.57,
-   "err": 0.167,
-   "inBand": true,
-   "predTime": "09:30",
-   "actualTime": "13:45",
-   "tErr": 255,
-   "barHit": false
-  },
-  {
-   "ticker": "AMZN",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "high",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 258.26,
-   "actual": 262.96,
-   "err": 1.787,
-   "inBand": false,
-   "predTime": "10:45",
-   "actualTime": "15:45",
-   "tErr": 300,
-   "barHit": false
-  },
-  {
-   "ticker": "AMZN",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "low",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 251.15,
-   "actual": 251.15,
-   "err": 0.0,
-   "inBand": true,
-   "predTime": "09:30",
-   "actualTime": "09:30",
-   "tErr": 0,
-   "barHit": true
-  },
-  {
-   "ticker": "SPY",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "high",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 740.42,
-   "actual": 740.24,
-   "err": 0.024,
-   "inBand": true,
-   "predTime": "10:45",
-   "actualTime": "15:45",
-   "tErr": 300,
-   "barHit": false
-  },
-  {
-   "ticker": "SPY",
-   "session": "2026-12-01",
-   "kind": "intraday",
-   "side": "low",
-   "model": "hilo-2",
-   "checkpoint": 8,
-   "issuedAt": "2026-12-01T16:40:09+00:00",
-   "pred": 733.44,
-   "actual": 733.44,
-   "err": 0.0,
-   "inBand": true,
-   "predTime": "10:15",
-   "actualTime": "10:15",
-   "tErr": 0,
-   "barHit": true
   }
  ],
  "periods": {
@@ -4985,8 +4985,8 @@
     "start": "2026-11-30",
     "end": "2026-12-04",
     "high": {
-     "price": 425.66,
-     "date": "2026-12-01"
+     "price": 427.86,
+     "date": "2026-12-02"
     },
     "low": {
      "price": 404.11,
@@ -4997,8 +4997,8 @@
     "start": "2026-12-01",
     "end": "2026-12-31",
     "high": {
-     "price": 425.66,
-     "date": "2026-12-01"
+     "price": 427.86,
+     "date": "2026-12-02"
     },
     "low": {
      "price": 413.13,
@@ -5061,7 +5061,7 @@
     "start": "2026-11-30",
     "end": "2026-12-04",
     "high": {
-     "price": 671.0,
+     "price": 671.01,
      "date": "2026-12-01"
     },
     "low": {
@@ -5073,7 +5073,7 @@
     "start": "2026-12-01",
     "end": "2026-12-31",
     "high": {
-     "price": 671.0,
+     "price": 671.01,
      "date": "2026-12-01"
     },
     "low": {
@@ -5099,8 +5099,8 @@
     "start": "2026-11-30",
     "end": "2026-12-04",
     "high": {
-     "price": 327.0,
-     "date": "2026-11-30"
+     "price": 329.89,
+     "date": "2026-12-02"
     },
     "low": {
      "price": 322.17,
@@ -5111,8 +5111,8 @@
     "start": "2026-12-01",
     "end": "2026-12-31",
     "high": {
-     "price": 326.1,
-     "date": "2026-12-01"
+     "price": 329.89,
+     "date": "2026-12-02"
     },
     "low": {
      "price": 322.95,
@@ -5153,8 +5153,8 @@
      "date": "2026-12-01"
     },
     "low": {
-     "price": 294.55,
-     "date": "2026-12-01"
+     "price": 290.8,
+     "date": "2026-12-02"
     }
    },
    "Y": {
@@ -5191,8 +5191,8 @@
      "date": "2026-12-01"
     },
     "low": {
-     "price": 155.57,
-     "date": "2026-12-01"
+     "price": 149.22,
+     "date": "2026-12-02"
     }
    },
    "Y": {
@@ -5213,11 +5213,11 @@
     "start": "2026-11-30",
     "end": "2026-12-04",
     "high": {
-     "price": 262.96,
-     "date": "2026-12-01"
+     "price": 267.0,
+     "date": "2026-12-02"
     },
     "low": {
-     "price": 251.15,
+     "price": 251.11,
      "date": "2026-12-01"
     }
    },
@@ -5225,11 +5225,11 @@
     "start": "2026-12-01",
     "end": "2026-12-31",
     "high": {
-     "price": 262.96,
-     "date": "2026-12-01"
+     "price": 267.0,
+     "date": "2026-12-02"
     },
     "low": {
-     "price": 251.15,
+     "price": 251.11,
      "date": "2026-12-01"
     }
    },
@@ -5251,8 +5251,8 @@
     "start": "2026-11-30",
     "end": "2026-12-04",
     "high": {
-     "price": 740.24,
-     "date": "2026-12-01"
+     "price": 741.32,
+     "date": "2026-12-02"
     },
     "low": {
      "price": 728.83,
@@ -5263,8 +5263,8 @@
     "start": "2026-12-01",
     "end": "2026-12-31",
     "high": {
-     "price": 740.24,
-     "date": "2026-12-01"
+     "price": 741.32,
+     "date": "2026-12-02"
     },
     "low": {
      "price": 733.44,
@@ -5289,8 +5289,8 @@
     "start": "2026-11-30",
     "end": "2026-12-04",
     "high": {
-     "price": 680.45,
-     "date": "2026-12-01"
+     "price": 681.44,
+     "date": "2026-12-02"
     },
     "low": {
      "price": 669.93,
@@ -5301,11 +5301,11 @@
     "start": "2026-12-01",
     "end": "2026-12-31",
     "high": {
-     "price": 680.45,
-     "date": "2026-12-01"
+     "price": 681.44,
+     "date": "2026-12-02"
     },
     "low": {
-     "price": 674.21,
+     "price": 674.2,
      "date": "2026-12-01"
     }
    },
@@ -5327,8 +5327,8 @@
     "start": "2026-11-30",
     "end": "2026-12-04",
     "high": {
-     "price": 652.55,
-     "date": "2026-12-01"
+     "price": 655.75,
+     "date": "2026-12-02"
     },
     "low": {
      "price": 621.8,
@@ -5339,8 +5339,8 @@
     "start": "2026-12-01",
     "end": "2026-12-31",
     "high": {
-     "price": 652.55,
-     "date": "2026-12-01"
+     "price": 655.75,
+     "date": "2026-12-02"
     },
     "low": {
      "price": 631.79,
@@ -5381,8 +5381,8 @@
      "date": "2026-12-01"
     },
     "low": {
-     "price": 137.2,
-     "date": "2026-12-01"
+     "price": 135.27,
+     "date": "2026-12-02"
     }
    },
    "Y": {
@@ -5402,40 +5402,40 @@
  "retrospective": {
   "premarket": {
    "high": {
-    "n": 820,
-    "sessions": 75,
+    "n": 831,
+    "sessions": 76,
     "from": "2026-08-17",
-    "to": "2026-12-01",
+    "to": "2026-12-02",
     "price": {
-     "model": 0.915,
-     "within05": 29.3,
-     "within1": 53.5,
-     "bandCoverage": 70.1,
+     "model": 0.909,
+     "within05": 29.2,
+     "within1": 53.7,
+     "bandCoverage": 70.4,
      "comparators": {
       "prior-day extreme": {
-       "n": 820,
-       "comparator": 0.976,
-       "modelSameRows": 0.915,
+       "n": 831,
+       "comparator": 0.969,
+       "modelSameRows": 0.909,
        "diffCI": [
-        -0.111,
-        0.009
+        -0.11,
+        0.013
        ]
       }
      },
      "strongest": "prior-day extreme"
     },
     "timeBar": {
-     "model": 34.4,
-     "within30": 48.4,
+     "model": 34.2,
+     "within30": 48.5,
      "within60": 55.2,
      "comparators": {
       "opening bar": {
-       "n": 820,
-       "comparator": 34.4,
-       "modelSameRows": 34.4,
+       "n": 831,
+       "comparator": 34.3,
+       "modelSameRows": 34.2,
        "diffCI": [
-        -0.488,
-        0.488
+        -0.604,
+        0.48
        ]
       }
      },
@@ -5445,126 +5445,126 @@
      "model": 55.2,
      "comparators": {
       "prior-60 best fixed window": {
-       "n": 820,
-       "comparator": 66.5,
+       "n": 831,
+       "comparator": 66.4,
        "modelSameRows": 55.2,
        "diffCI": [
-        -15.3,
-        -7.335
+        -15.264,
+        -7.488
        ]
       },
       "the open +/-60": {
-       "n": 820,
-       "comparator": 55.5,
+       "n": 831,
+       "comparator": 55.6,
        "modelSameRows": 55.2
       }
      },
      "strongest": "prior-60 best fixed window"
     },
     "timeWindow": {
-     "model": 66.5,
+     "model": 66.4,
      "comparators": {
       "prior-60 best fixed window": {
-       "n": 820,
-       "comparator": 66.5,
-       "modelSameRows": 66.5
+       "n": 831,
+       "comparator": 66.4,
+       "modelSameRows": 66.4
       },
       "the open +/-60": {
-       "n": 820,
-       "comparator": 55.5,
-       "modelSameRows": 66.5,
+       "n": 831,
+       "comparator": 55.6,
+       "modelSameRows": 66.4,
        "diffCI": [
-        7.299,
-        15.006
+        7.229,
+        14.784
        ]
       }
      },
      "strongest": "the open +/-60"
     },
     "timeOrderFree": {
-     "n": 820,
-     "earlyBar": 63.5,
-     "early60": 90.9,
-     "lateBar": 15.0,
-     "late60": 34.4,
+     "n": 831,
+     "earlyBar": 63.7,
+     "early60": 91.0,
+     "lateBar": 14.8,
+     "late60": 34.2,
      "orderRight": 49.0
     }
    },
    "low": {
-    "n": 820,
-    "sessions": 75,
+    "n": 831,
+    "sessions": 76,
     "from": "2026-08-17",
-    "to": "2026-12-01",
+    "to": "2026-12-02",
     "price": {
-     "model": 1.031,
-     "within05": 28.8,
-     "within1": 49.0,
-     "bandCoverage": 68.9,
+     "model": 1.024,
+     "within05": 29.1,
+     "within1": 49.5,
+     "bandCoverage": 69.3,
      "comparators": {
       "prior-day extreme": {
-       "n": 820,
-       "comparator": 1.056,
-       "modelSameRows": 1.031,
+       "n": 831,
+       "comparator": 1.055,
+       "modelSameRows": 1.024,
        "diffCI": [
-        -0.119,
-        -0.004
+        -0.12,
+        -0.006
        ]
       }
      },
      "strongest": "prior-day extreme"
     },
     "timeBar": {
-     "model": 30.4,
+     "model": 30.6,
      "within30": 44.3,
-     "within60": 51.2,
+     "within60": 51.4,
      "comparators": {
       "opening bar": {
-       "n": 820,
-       "comparator": 32.8,
-       "modelSameRows": 30.4,
+       "n": 831,
+       "comparator": 33.1,
+       "modelSameRows": 30.6,
        "diffCI": [
-        -3.907,
-        -0.979
+        -3.976,
+        -1.202
        ]
       }
      },
      "strongest": "opening bar"
     },
     "timeNear": {
-     "model": 51.2,
+     "model": 51.4,
      "comparators": {
       "prior-60 best fixed window": {
-       "n": 820,
-       "comparator": 64.1,
-       "modelSameRows": 51.2,
+       "n": 831,
+       "comparator": 64.5,
+       "modelSameRows": 51.4,
        "diffCI": [
-        -17.132,
-        -8.957
+        -17.449,
+        -9.168
        ]
       },
       "the open +/-60": {
-       "n": 820,
-       "comparator": 53.5,
-       "modelSameRows": 51.2
+       "n": 831,
+       "comparator": 53.9,
+       "modelSameRows": 51.4
       }
      },
      "strongest": "prior-60 best fixed window"
     },
     "timeWindow": {
-     "model": 64.1,
+     "model": 64.5,
      "comparators": {
       "prior-60 best fixed window": {
-       "n": 820,
-       "comparator": 64.1,
-       "modelSameRows": 64.1
+       "n": 831,
+       "comparator": 64.5,
+       "modelSameRows": 64.5
       },
       "the open +/-60": {
-       "n": 820,
-       "comparator": 53.5,
-       "modelSameRows": 64.1,
+       "n": 831,
+       "comparator": 53.9,
+       "modelSameRows": 64.5,
        "diffCI": [
-        6.691,
-        14.982
+        6.739,
+        14.94
        ]
       }
      },
@@ -5574,18 +5574,18 @@
   },
   "intraday": {
    "high": {
-    "n": 4964,
-    "sessions": 76,
+    "n": 5030,
+    "sessions": 77,
     "from": "2026-08-14",
-    "to": "2026-12-01",
+    "to": "2026-12-02",
     "price": {
      "model": 0.0,
-     "within05": 88.5,
+     "within05": 88.6,
      "within1": 95.4,
-     "bandCoverage": 81.4,
+     "bandCoverage": 81.5,
      "comparators": {
       "extreme so far stands": {
-       "n": 4964,
+       "n": 5030,
        "comparator": 0.0,
        "modelSameRows": 0.0,
        "diffCI": [
@@ -5598,16 +5598,16 @@
     },
     "timeBar": {
      "model": 66.1,
-     "within30": 69.2,
+     "within30": 69.1,
      "within60": 71.8,
      "comparators": {
       "extreme so far stands": {
-       "n": 4964,
+       "n": 5030,
        "comparator": 66.5,
        "modelSameRows": 66.1,
        "diffCI": [
-        -1.223,
-        0.403
+        -1.277,
+        0.342
        ]
       }
      },
@@ -5617,54 +5617,54 @@
      "model": 71.8,
      "comparators": {
       "extreme so far stands": {
-       "n": 4964,
+       "n": 5030,
        "comparator": 72.6,
        "modelSameRows": 71.8,
        "diffCI": [
-        -2.49,
-        0.683
+        -2.288,
+        0.828
        ]
       }
      },
      "strongest": "extreme so far stands"
     },
     "timeWindow": {
-     "model": 78.2,
+     "model": 78.1,
      "comparators": {
       "extreme so far stands": {
-       "n": 4964,
+       "n": 5030,
        "comparator": 72.6,
-       "modelSameRows": 78.2,
+       "modelSameRows": 78.1,
        "diffCI": [
-        4.076,
-        7.085
+        4.013,
+        6.917
        ]
       }
      },
      "strongest": "extreme so far stands"
     },
     "timeOrderFree": {
-     "n": 4964,
+     "n": 5030,
      "earlyBar": 83.9,
      "early60": 94.4,
      "lateBar": 40.3,
-     "late60": 52.8,
+     "late60": 52.9,
      "orderRight": 83.5
     }
    },
    "low": {
-    "n": 4964,
-    "sessions": 76,
+    "n": 5030,
+    "sessions": 77,
     "from": "2026-08-14",
-    "to": "2026-12-01",
+    "to": "2026-12-02",
     "price": {
      "model": 0.001,
-     "within05": 84.9,
-     "within1": 92.5,
-     "bandCoverage": 78.0,
+     "within05": 85.0,
+     "within1": 92.6,
+     "bandCoverage": 77.8,
      "comparators": {
       "extreme so far stands": {
-       "n": 4964,
+       "n": 5030,
        "comparator": 0.0,
        "modelSameRows": 0.001,
        "diffCI": [
@@ -5676,47 +5676,47 @@
      "strongest": "extreme so far stands"
     },
     "timeBar": {
-     "model": 63.0,
-     "within30": 65.6,
-     "within60": 69.6,
+     "model": 63.2,
+     "within30": 65.8,
+     "within60": 69.7,
      "comparators": {
       "extreme so far stands": {
-       "n": 4964,
-       "comparator": 62.9,
-       "modelSameRows": 63.0,
+       "n": 5030,
+       "comparator": 63.2,
+       "modelSameRows": 63.2,
        "diffCI": [
-        -1.562,
-        1.856
+        -1.749,
+        1.629
        ]
       }
      },
      "strongest": "extreme so far stands"
     },
     "timeNear": {
-     "model": 69.6,
+     "model": 69.7,
      "comparators": {
       "extreme so far stands": {
-       "n": 4964,
-       "comparator": 69.2,
-       "modelSameRows": 69.6,
+       "n": 5030,
+       "comparator": 69.5,
+       "modelSameRows": 69.7,
        "diffCI": [
-        -1.852,
-        2.711
+        -2.074,
+        2.689
        ]
       }
      },
      "strongest": "extreme so far stands"
     },
     "timeWindow": {
-     "model": 75.4,
+     "model": 75.5,
      "comparators": {
       "extreme so far stands": {
-       "n": 4964,
-       "comparator": 69.2,
-       "modelSameRows": 75.4,
+       "n": 5030,
+       "comparator": 69.5,
+       "modelSameRows": 75.5,
        "diffCI": [
-        4.09,
-        8.524
+        3.857,
+        8.383
        ]
       }
      },
@@ -5727,20 +5727,20 @@
   "intradayByCheckpoint": {
    "2": {
     "high": {
-     "n": 820,
-     "sessions": 75,
+     "n": 831,
+     "sessions": 76,
      "from": "2026-08-14",
-     "to": "2026-12-01",
+     "to": "2026-12-02",
      "price": {
-      "model": 0.198,
-      "within05": 74.0,
-      "within1": 89.0,
+      "model": 0.195,
+      "within05": 74.2,
+      "within1": 89.2,
       "bandCoverage": 80.1,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 0.126,
-        "modelSameRows": 0.198,
+        "n": 831,
+        "comparator": 0.121,
+        "modelSameRows": 0.195,
         "diffCI": [
          0.0,
          0.0
@@ -5750,76 +5750,76 @@
       "strongest": "extreme so far stands"
      },
      "timeBar": {
-      "model": 41.7,
-      "within30": 48.5,
-      "within60": 53.3,
+      "model": 42.0,
+      "within30": 48.7,
+      "within60": 53.7,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 41.8,
-        "modelSameRows": 41.7,
+        "n": 831,
+        "comparator": 42.0,
+        "modelSameRows": 42.0,
         "diffCI": [
-         -2.071,
-         1.829
+         -1.921,
+         2.041
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeNear": {
-      "model": 53.3,
+      "model": 53.7,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 57.7,
-        "modelSameRows": 53.3,
+        "n": 831,
+        "comparator": 57.8,
+        "modelSameRows": 53.7,
         "diffCI": [
-         -7.186,
-         -1.589
+         -7.126,
+         -1.212
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeWindow": {
-      "model": 67.7,
+      "model": 67.6,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 57.7,
-        "modelSameRows": 67.7,
+        "n": 831,
+        "comparator": 57.8,
+        "modelSameRows": 67.6,
         "diffCI": [
-         6.365,
-         13.902
+         6.393,
+         13.494
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeOrderFree": {
-      "n": 820,
-      "earlyBar": 66.3,
-      "early60": 91.0,
-      "lateBar": 16.1,
-      "late60": 35.5,
-      "orderRight": 65.3
+      "n": 831,
+      "earlyBar": 66.5,
+      "early60": 91.1,
+      "lateBar": 16.2,
+      "late60": 36.0,
+      "orderRight": 65.5
      }
     },
     "low": {
-     "n": 820,
-     "sessions": 75,
+     "n": 831,
+     "sessions": 76,
      "from": "2026-08-14",
-     "to": "2026-12-01",
+     "to": "2026-12-02",
      "price": {
-      "model": 0.189,
-      "within05": 70.7,
-      "within1": 84.3,
+      "model": 0.188,
+      "within05": 71.1,
+      "within1": 84.5,
       "bandCoverage": 76.8,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 0.131,
-        "modelSameRows": 0.189,
+        "n": 831,
+        "comparator": 0.128,
+        "modelSameRows": 0.188,
         "diffCI": [
          0.0,
          0.0
@@ -5829,47 +5829,47 @@
       "strongest": "extreme so far stands"
      },
      "timeBar": {
-      "model": 38.4,
-      "within30": 42.0,
-      "within60": 48.0,
+      "model": 38.6,
+      "within30": 42.2,
+      "within60": 48.5,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 41.5,
-        "modelSameRows": 38.4,
+        "n": 831,
+        "comparator": 41.6,
+        "modelSameRows": 38.6,
         "diffCI": [
-         -5.954,
-         -0.123
+         -5.875,
+         -0.121
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeNear": {
-      "model": 48.0,
+      "model": 48.5,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 54.5,
-        "modelSameRows": 48.0,
+        "n": 831,
+        "comparator": 55.0,
+        "modelSameRows": 48.5,
         "diffCI": [
-         -10.693,
-         -2.545
+         -10.507,
+         -2.413
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeWindow": {
-      "model": 63.2,
+      "model": 63.4,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 54.5,
-        "modelSameRows": 63.2,
+        "n": 831,
+        "comparator": 55.0,
+        "modelSameRows": 63.4,
         "diffCI": [
-         5.501,
-         12.332
+         5.295,
+         12.005
         ]
        }
       },
@@ -5879,20 +5879,20 @@
    },
    "4": {
     "high": {
-     "n": 820,
-     "sessions": 75,
+     "n": 831,
+     "sessions": 76,
      "from": "2026-08-14",
-     "to": "2026-12-01",
+     "to": "2026-12-02",
      "price": {
-      "model": 0.078,
-      "within05": 80.7,
-      "within1": 93.2,
+      "model": 0.072,
+      "within05": 80.9,
+      "within1": 93.1,
       "bandCoverage": 80.7,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
+        "n": 831,
         "comparator": 0.0,
-        "modelSameRows": 0.078,
+        "modelSameRows": 0.072,
         "diffCI": [
          0.0,
          0.0
@@ -5902,76 +5902,76 @@
       "strongest": "extreme so far stands"
      },
      "timeBar": {
-      "model": 51.8,
-      "within30": 56.0,
-      "within60": 58.7,
+      "model": 52.0,
+      "within30": 56.1,
+      "within60": 58.8,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 52.9,
-        "modelSameRows": 51.8,
+        "n": 831,
+        "comparator": 53.1,
+        "modelSameRows": 52.0,
         "diffCI": [
-         -3.419,
-         0.729
+         -3.361,
+         0.721
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeNear": {
-      "model": 58.7,
+      "model": 58.8,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
+        "n": 831,
         "comparator": 60.4,
-        "modelSameRows": 58.7,
+        "modelSameRows": 58.8,
         "diffCI": [
-         -4.878,
-         1.221
+         -5.054,
+         1.324
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeWindow": {
-      "model": 68.7,
+      "model": 68.6,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
+        "n": 831,
         "comparator": 60.4,
-        "modelSameRows": 68.7,
+        "modelSameRows": 68.6,
         "diffCI": [
-         5.238,
-         11.548
+         5.402,
+         11.405
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeOrderFree": {
-      "n": 820,
-      "earlyBar": 74.4,
-      "early60": 92.0,
-      "lateBar": 21.1,
-      "late60": 35.9,
-      "orderRight": 74.3
+      "n": 831,
+      "earlyBar": 74.2,
+      "early60": 92.1,
+      "lateBar": 20.9,
+      "late60": 35.7,
+      "orderRight": 74.1
      }
     },
     "low": {
-     "n": 820,
-     "sessions": 75,
+     "n": 831,
+     "sessions": 76,
      "from": "2026-08-14",
-     "to": "2026-12-01",
+     "to": "2026-12-02",
      "price": {
-      "model": 0.109,
+      "model": 0.113,
       "within05": 78.0,
-      "within1": 88.2,
-      "bandCoverage": 77.4,
+      "within1": 88.3,
+      "bandCoverage": 77.3,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
+        "n": 831,
         "comparator": 0.0,
-        "modelSameRows": 0.109,
+        "modelSameRows": 0.113,
         "diffCI": [
          0.0,
          0.0
@@ -5981,47 +5981,47 @@
       "strongest": "extreme so far stands"
      },
      "timeBar": {
-      "model": 48.4,
-      "within30": 51.2,
-      "within60": 55.5,
+      "model": 48.3,
+      "within30": 51.0,
+      "within60": 55.2,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 50.7,
-        "modelSameRows": 48.4,
+        "n": 831,
+        "comparator": 51.1,
+        "modelSameRows": 48.3,
         "diffCI": [
-         -5.739,
-         0.974
+         -6.242,
+         0.361
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeNear": {
-      "model": 55.5,
+      "model": 55.2,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 58.0,
-        "modelSameRows": 55.5,
+        "n": 831,
+        "comparator": 58.5,
+        "modelSameRows": 55.2,
         "diffCI": [
-         -6.96,
-         1.832
+         -7.674,
+         1.203
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeWindow": {
-      "model": 64.4,
+      "model": 64.5,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 58.0,
-        "modelSameRows": 64.4,
+        "n": 831,
+        "comparator": 58.5,
+        "modelSameRows": 64.5,
         "diffCI": [
-         3.293,
-         9.599
+         2.902,
+         9.179
         ]
        }
       },
@@ -6031,18 +6031,18 @@
    },
    "8": {
     "high": {
-     "n": 820,
-     "sessions": 75,
+     "n": 831,
+     "sessions": 76,
      "from": "2026-08-14",
-     "to": "2026-12-01",
+     "to": "2026-12-02",
      "price": {
       "model": 0.001,
-      "within05": 88.8,
-      "within1": 95.1,
-      "bandCoverage": 82.9,
+      "within05": 88.7,
+      "within1": 95.2,
+      "bandCoverage": 83.0,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
+        "n": 831,
         "comparator": 0.0,
         "modelSameRows": 0.001,
         "diffCI": [
@@ -6055,31 +6055,31 @@
      },
      "timeBar": {
       "model": 64.1,
-      "within30": 66.0,
-      "within60": 68.2,
+      "within30": 65.9,
+      "within60": 68.1,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
+        "n": 831,
         "comparator": 65.5,
         "modelSameRows": 64.1,
         "diffCI": [
-         -3.305,
-         0.488
+         -3.486,
+         0.601
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeNear": {
-      "model": 68.2,
+      "model": 68.1,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 69.9,
-        "modelSameRows": 68.2,
+        "n": 831,
+        "comparator": 69.8,
+        "modelSameRows": 68.1,
         "diffCI": [
-         -4.645,
-         0.978
+         -4.584,
+         1.084
         ]
        }
       },
@@ -6089,39 +6089,39 @@
       "model": 71.5,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 69.9,
+        "n": 831,
+        "comparator": 69.8,
         "modelSameRows": 71.5,
         "diffCI": [
-         -0.61,
-         3.65
+         -0.361,
+         3.614
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeOrderFree": {
-      "n": 820,
-      "earlyBar": 82.9,
-      "early60": 93.3,
-      "lateBar": 32.1,
-      "late60": 42.6,
-      "orderRight": 82.2
+      "n": 831,
+      "earlyBar": 83.0,
+      "early60": 93.4,
+      "lateBar": 32.4,
+      "late60": 42.7,
+      "orderRight": 82.3
      }
     },
     "low": {
-     "n": 820,
-     "sessions": 75,
+     "n": 831,
+     "sessions": 76,
      "from": "2026-08-14",
-     "to": "2026-12-01",
+     "to": "2026-12-02",
      "price": {
       "model": 0.002,
-      "within05": 83.5,
-      "within1": 92.0,
-      "bandCoverage": 77.0,
+      "within05": 83.8,
+      "within1": 92.1,
+      "bandCoverage": 76.9,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
+        "n": 831,
         "comparator": 0.0,
         "modelSameRows": 0.002,
         "diffCI": [
@@ -6133,47 +6133,47 @@
       "strongest": "extreme so far stands"
      },
      "timeBar": {
-      "model": 61.3,
-      "within30": 64.0,
-      "within60": 66.5,
+      "model": 61.7,
+      "within30": 64.4,
+      "within60": 66.8,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 61.8,
-        "modelSameRows": 61.3,
+        "n": 831,
+        "comparator": 62.2,
+        "modelSameRows": 61.7,
         "diffCI": [
-         -2.822,
-         1.716
+         -2.885,
+         1.803
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeNear": {
-      "model": 66.5,
+      "model": 66.8,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 65.4,
-        "modelSameRows": 66.5,
+        "n": 831,
+        "comparator": 65.7,
+        "modelSameRows": 66.8,
         "diffCI": [
-         -2.311,
-         4.617
+         -2.41,
+         4.556
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeWindow": {
-      "model": 69.3,
+      "model": 69.4,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 65.4,
-        "modelSameRows": 69.3,
+        "n": 831,
+        "comparator": 65.7,
+        "modelSameRows": 69.4,
         "diffCI": [
-         0.0,
-         7.552
+         -0.24,
+         7.572
         ]
        }
       },
@@ -6183,18 +6183,18 @@
    },
    "13": {
     "high": {
-     "n": 820,
-     "sessions": 75,
+     "n": 831,
+     "sessions": 76,
      "from": "2026-08-14",
-     "to": "2026-12-01",
+     "to": "2026-12-02",
      "price": {
       "model": 0.0,
-      "within05": 93.3,
+      "within05": 93.1,
       "within1": 97.0,
-      "bandCoverage": 82.8,
+      "bandCoverage": 82.9,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
+        "n": 831,
         "comparator": 0.0,
         "modelSameRows": 0.0,
         "diffCI": [
@@ -6206,74 +6206,74 @@
       "strongest": "extreme so far stands"
      },
      "timeBar": {
-      "model": 73.8,
-      "within30": 76.0,
-      "within60": 78.2,
+      "model": 73.4,
+      "within30": 75.6,
+      "within60": 78.0,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 74.4,
-        "modelSameRows": 73.8,
+        "n": 831,
+        "comparator": 74.2,
+        "modelSameRows": 73.4,
         "diffCI": [
-         -1.707,
-         0.49
+         -2.056,
+         0.36
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeNear": {
-      "model": 78.2,
+      "model": 78.0,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 77.1,
-        "modelSameRows": 78.2,
+        "n": 831,
+        "comparator": 76.9,
+        "modelSameRows": 78.0,
         "diffCI": [
-         -0.857,
-         3.182
+         -0.844,
+         3.125
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeWindow": {
-      "model": 79.4,
+      "model": 79.2,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 77.1,
-        "modelSameRows": 79.4,
+        "n": 831,
+        "comparator": 76.9,
+        "modelSameRows": 79.2,
         "diffCI": [
-         -0.856,
-         5.61
+         -0.724,
+         5.535
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeOrderFree": {
-      "n": 820,
+      "n": 831,
       "earlyBar": 90.0,
-      "early60": 95.1,
-      "lateBar": 46.7,
+      "early60": 95.2,
+      "lateBar": 46.6,
       "late60": 56.3,
-      "orderRight": 89.8
+      "orderRight": 89.7
      }
     },
     "low": {
-     "n": 820,
-     "sessions": 75,
+     "n": 831,
+     "sessions": 76,
      "from": "2026-08-14",
-     "to": "2026-12-01",
+     "to": "2026-12-02",
      "price": {
       "model": 0.0,
-      "within05": 87.1,
-      "within1": 94.5,
+      "within05": 87.2,
+      "within1": 94.6,
       "bandCoverage": 77.4,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
+        "n": 831,
         "comparator": 0.0,
         "modelSameRows": 0.0,
         "diffCI": [
@@ -6285,47 +6285,47 @@
       "strongest": "extreme so far stands"
      },
      "timeBar": {
-      "model": 70.1,
-      "within30": 72.0,
-      "within60": 74.4,
+      "model": 70.4,
+      "within30": 72.2,
+      "within60": 74.6,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 68.0,
-        "modelSameRows": 70.1,
+        "n": 831,
+        "comparator": 68.4,
+        "modelSameRows": 70.4,
         "diffCI": [
-         -0.729,
-         4.75
+         -0.483,
+         4.716
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeNear": {
-      "model": 74.4,
+      "model": 74.6,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 70.0,
-        "modelSameRows": 74.4,
+        "n": 831,
+        "comparator": 70.3,
+        "modelSameRows": 74.6,
         "diffCI": [
-         0.973,
-         8.019
+         0.963,
+         7.784
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeWindow": {
-      "model": 76.1,
+      "model": 76.4,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 70.0,
-        "modelSameRows": 76.1,
+        "n": 831,
+        "comparator": 70.3,
+        "modelSameRows": 76.4,
         "diffCI": [
-         1.094,
-         11.422
+         1.205,
+         11.138
         ]
        }
       },
@@ -6335,18 +6335,18 @@
    },
    "18": {
     "high": {
-     "n": 820,
-     "sessions": 75,
+     "n": 831,
+     "sessions": 76,
      "from": "2026-08-14",
-     "to": "2026-12-01",
+     "to": "2026-12-02",
      "price": {
       "model": 0.0,
-      "within05": 96.7,
+      "within05": 96.8,
       "within1": 99.3,
-      "bandCoverage": 81.5,
+      "bandCoverage": 81.6,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
+        "n": 831,
         "comparator": 0.0,
         "modelSameRows": 0.0,
         "diffCI": [
@@ -6358,32 +6358,32 @@
       "strongest": "extreme so far stands"
      },
      "timeBar": {
-      "model": 80.2,
-      "within30": 81.8,
-      "within60": 83.0,
+      "model": 80.1,
+      "within30": 81.7,
+      "within60": 83.2,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 80.9,
-        "modelSameRows": 80.2,
+        "n": 831,
+        "comparator": 80.7,
+        "modelSameRows": 80.1,
         "diffCI": [
-         -1.832,
-         0.611
+         -1.805,
+         0.724
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeNear": {
-      "model": 83.0,
+      "model": 83.2,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 83.0,
-        "modelSameRows": 83.0,
+        "n": 831,
+        "comparator": 82.9,
+        "modelSameRows": 83.2,
         "diffCI": [
-         -2.676,
-         2.686
+         -2.404,
+         3.001
         ]
        }
       },
@@ -6393,39 +6393,39 @@
       "model": 88.7,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 83.0,
+        "n": 831,
+        "comparator": 82.9,
         "modelSameRows": 88.7,
         "diffCI": [
-         2.683,
-         8.68
+         2.881,
+         8.827
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeOrderFree": {
-      "n": 820,
+      "n": 831,
       "earlyBar": 93.5,
-      "early60": 96.3,
-      "lateBar": 56.7,
-      "late60": 64.6,
+      "early60": 96.4,
+      "lateBar": 56.8,
+      "late60": 64.9,
       "orderRight": 93.4
      }
     },
     "low": {
-     "n": 820,
-     "sessions": 75,
+     "n": 831,
+     "sessions": 76,
      "from": "2026-08-14",
-     "to": "2026-12-01",
+     "to": "2026-12-02",
      "price": {
       "model": 0.0,
-      "within05": 93.0,
-      "within1": 96.8,
-      "bandCoverage": 79.3,
+      "within05": 93.1,
+      "within1": 96.9,
+      "bandCoverage": 78.9,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
+        "n": 831,
         "comparator": 0.0,
         "modelSameRows": 0.0,
         "diffCI": [
@@ -6437,32 +6437,32 @@
       "strongest": "extreme so far stands"
      },
      "timeBar": {
-      "model": 75.7,
-      "within30": 77.7,
-      "within60": 80.9,
+      "model": 75.9,
+      "within30": 77.9,
+      "within60": 81.0,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 74.0,
-        "modelSameRows": 75.7,
+        "n": 831,
+        "comparator": 74.4,
+        "modelSameRows": 75.9,
         "diffCI": [
-         -0.607,
-         3.898
+         -0.602,
+         3.73
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeNear": {
-      "model": 80.9,
+      "model": 81.0,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 76.5,
-        "modelSameRows": 80.9,
+        "n": 831,
+        "comparator": 76.8,
+        "modelSameRows": 81.0,
         "diffCI": [
-         1.345,
-         7.439
+         1.324,
+         7.117
         ]
        }
       },
@@ -6472,12 +6472,12 @@
       "model": 85.4,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 76.5,
+        "n": 831,
+        "comparator": 76.8,
         "modelSameRows": 85.4,
         "diffCI": [
-         4.634,
-         13.447
+         4.551,
+         13.085
         ]
        }
       },
@@ -6487,18 +6487,18 @@
    },
    "22": {
     "high": {
-     "n": 820,
-     "sessions": 75,
+     "n": 831,
+     "sessions": 76,
      "from": "2026-08-14",
-     "to": "2026-12-01",
+     "to": "2026-12-02",
      "price": {
       "model": 0.0,
       "within05": 98.4,
       "within1": 99.5,
-      "bandCoverage": 82.1,
+      "bandCoverage": 82.2,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
+        "n": 831,
         "comparator": 0.0,
         "modelSameRows": 0.0,
         "diffCI": [
@@ -6510,17 +6510,17 @@
       "strongest": "extreme so far stands"
      },
      "timeBar": {
-      "model": 86.1,
-      "within30": 87.9,
+      "model": 85.9,
+      "within30": 87.7,
       "within60": 90.0,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 84.9,
-        "modelSameRows": 86.1,
+        "n": 831,
+        "comparator": 84.8,
+        "modelSameRows": 85.9,
         "diffCI": [
-         -0.851,
-         3.045
+         -0.962,
+         2.881
         ]
        }
       },
@@ -6530,54 +6530,54 @@
       "model": 90.0,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 88.7,
+        "n": 831,
+        "comparator": 88.8,
         "modelSameRows": 90.0,
         "diffCI": [
-         -0.732,
-         3.163
+         -0.842,
+         3.008
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeWindow": {
-      "model": 93.8,
+      "model": 93.5,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 88.7,
-        "modelSameRows": 93.8,
+        "n": 831,
+        "comparator": 88.8,
+        "modelSameRows": 93.5,
         "diffCI": [
-         2.93,
-         7.552
+         2.398,
+         7.323
         ]
        }
       },
       "strongest": "extreme so far stands"
      },
      "timeOrderFree": {
-      "n": 820,
+      "n": 831,
       "earlyBar": 96.3,
       "early60": 98.2,
-      "lateBar": 68.7,
+      "lateBar": 68.6,
       "late60": 81.1,
-      "orderRight": 96.5
+      "orderRight": 96.4
      }
     },
     "low": {
-     "n": 820,
-     "sessions": 75,
+     "n": 831,
+     "sessions": 76,
      "from": "2026-08-14",
-     "to": "2026-12-01",
+     "to": "2026-12-02",
      "price": {
       "model": 0.0,
       "within05": 96.6,
       "within1": 99.0,
-      "bandCoverage": 79.9,
+      "bandCoverage": 79.4,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
+        "n": 831,
         "comparator": 0.0,
         "modelSameRows": 0.0,
         "diffCI": [
@@ -6589,17 +6589,17 @@
       "strongest": "extreme so far stands"
      },
      "timeBar": {
-      "model": 82.4,
-      "within30": 85.5,
+      "model": 82.6,
+      "within30": 85.6,
       "within60": 90.9,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 80.1,
-        "modelSameRows": 82.4,
+        "n": 831,
+        "comparator": 80.4,
+        "modelSameRows": 82.6,
         "diffCI": [
-         -0.243,
-         4.64
+         -0.24,
+         4.584
         ]
        }
       },
@@ -6609,12 +6609,12 @@
       "model": 90.9,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 88.9,
+        "n": 831,
+        "comparator": 89.0,
         "modelSameRows": 90.9,
         "diffCI": [
-         -0.122,
-         4.141
+         -0.121,
+         3.981
         ]
        }
       },
@@ -6624,12 +6624,12 @@
       "model": 92.8,
       "comparators": {
        "extreme so far stands": {
-        "n": 820,
-        "comparator": 88.9,
+        "n": 831,
+        "comparator": 89.0,
         "modelSameRows": 92.8,
         "diffCI": [
-         1.099,
-         6.707
+         1.078,
+         6.643
         ]
        }
       },
@@ -6640,7 +6640,7 @@
   }
  },
  "build": {
-  "commit": "81829cee10977302dcc1e3ec24d6c96216a04e3c",
-  "run": "46767180054"
+  "commit": "2d589094670928cd15dc55cc8b17bd3bc3d993e6",
+  "run": "46971073526"
  }
 }
