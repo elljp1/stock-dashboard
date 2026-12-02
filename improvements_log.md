@@ -5262,3 +5262,50 @@ discipline this is a log-only day.
 actually resolve over the next few sessions, and whether this sandbox's Yahoo block is a permanent
 network policy (it looks that way - instant 403 from the proxy, not a timeout) or something that
 clears on its own.
+
+## 2026-12-02 (Tue, evening) — grade + log only, no code change
+
+**Today's sandbox situation, unchanged from every prior review.** `fetch_data.py` got an instant
+403 from the network proxy on all 12 tickers and the pre/post-market quotes (same "agent proxy: no
+rule or network setting allows this host" message as every day so far), so no raw CSVs exist locally
+and `analyze.py` correctly refused to rebuild ("Incomplete analysis; retaining last published
+dashboard"). This confirms the 12/1 watch item: the block is a permanent policy of this sandbox's
+network, not something that clears on its own. The live dashboard is already current from today's
+separate cloud refresh (`data.js` generated 2026-12-02 5:39pm ET, after today's close), so this
+review graded and tested against that build. `coherence_check.py` passed clean for all 12 tickers,
+`anomaly_audit.py` found zero anomalies, all 147 Python tests (14 subtests) passed, and the full
+Node/JS suite (`smoke_test.js`, `reliability_test.js`, `hilo_refresh_test.js`, `ui_layout_test.js`,
+`card_page_test.js`) all passed.
+
+**Grades reviewed.** Weighting each ticker's `trackRecord` by its own `n` gives a combined 13.4%
+hit rate within 2 days and 17.2% within 3 days across 740 resolved predictions - up from 11/30's
+721-sample 11.8%/15.5%, so both the sample and the hit rate grew together, not a case of more data
+diluting the rate. Calibration factors (`priceCalibHigh`/`priceCalibLow`) stayed close to 1.0 and
+stable for every ticker; HOOD's known ceiling (1.15) is unchanged - still the deliberate guard
+flagged on 11/13, not a bug. In the daily high/low grades (`horizonGrades.daily`), NVDA's low-side
+error has run negative two sessions running (11/30 -4.6%, 12/1 -9.9%, predicted low came in too
+high both times) and HOOD had one sharp negative day (12/1 -9.4%); neither is yet a 3+ day run
+(both tickers had a positive low-side day on 11/27 right before), so per the usual discipline this
+is a watch item, not a trigger. The new dip/pop + exit-ladder alerts from 12/1 (#128-133) are
+behaving as designed rather than showing a problem: three of the six (TSLA #130, QQQ #131, META
+#132) expired unfilled on 12/2 because the pop that triggered them reversed before the 3-session
+alert window closed - exactly the discipline the rule is meant to enforce, not a miss. GOOGL (#128,
+replaced by #133) and HOOD (#129) remain pending with no resolution yet. Today also produced a new
+chain of TSLA pop alerts (#134 -> #135 -> #136) as the stock kept climbing through the day, each
+replacing the last at a better price - same pattern already noted and explained on 12/1. Separately,
+a user-run paper test of the exit ladder in `spread_journal.json` (tracked from another session, not
+this review) logged its first ladder hits today (QQQ and GOOGL calls reaching the day-1 20% profit
+target) - too early to read into, and outside this review's self-grading ledgers in any case.
+No open real-money trades (`real_trades.json` unchanged, last closed TSLA 9/11).
+
+**What changed and why.** No code change. Nothing crossed the 3+ day bar: NVDA/HOOD's low-side
+misses are two days old, and the new pop-rule alerts are resolving in the way the rule intends
+(voiding reversed pops, chaining better fills on persistent ones). Honesty features (hit-rate
+displays, random-control comparisons, the grading, the coherence gate) are untouched. `tickers.txt`
+is untouched.
+
+**Watch next:** whether NVDA's and HOOD's low-side misses extend to a third day (a real pattern) or
+revert like most single/double-day misses have; how GOOGL #133 and HOOD #129 resolve; and whether
+this sandbox's confirmed-permanent Yahoo block affects anything beyond this review's ability to
+fetch fresh data itself (it does not affect the separate cloud refresh, which runs outside this
+sandbox and has kept the live dashboard current every day).
