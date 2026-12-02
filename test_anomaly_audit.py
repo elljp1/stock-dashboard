@@ -66,9 +66,10 @@ class ForecastVelocityAuditTests(unittest.TestCase):
         self.assertIn("implausible", result.stdout)
 
     def test_expiration_year_is_checked_without_month_day_rollover_false_alarm(self):
-        entry_year = _today.year if _today < date(_today.year, 12, 1) else _today.year + 1
+        # Fixed dates plus an explicit build date keep this independent of the run date
+        # (deriving the year from today broke every run from Dec 1 on).
+        entry_year = 2026
         entry = date(entry_year, 12, 1)
-        exit_date = date(entry_year, 12, 8)
         good_expiry = date(entry_year + 1, 1, 15)
         trade = {
             "kind": "INCOME", "label": "year rollover", "hz": "",
@@ -76,11 +77,11 @@ class ForecastVelocityAuditTests(unittest.TestCase):
             "exitWin": "Tue 12/08", "exp": "Jan 15",
             "expIso": good_expiry.isoformat(), "strikes": [], "premium": 1,
         }
-        good = self.run_audit([], {"TEST": {"trades": [trade]}})
+        good = self.run_audit([], {"TEST": {"asof": "2026-11-09", "trades": [trade]}})
         self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
 
         trade["expIso"] = date(entry_year, 12, 1).isoformat()
-        bad = self.run_audit([], {"TEST": {"trades": [trade]}})
+        bad = self.run_audit([], {"TEST": {"asof": "2026-11-09", "trades": [trade]}})
         self.assertNotEqual(bad.returncode, 0)
         self.assertIn("expires Jan 15 before its exit", bad.stdout)
 
