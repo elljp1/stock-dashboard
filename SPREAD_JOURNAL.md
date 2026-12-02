@@ -260,6 +260,7 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 131 | 12/01 11:51am | SELL CALL QQQ 12/31 695C (pop rule: up 5.4% in 3 sessions; premium 1.02% of strike; uncovered) | $7.05 (limit $7.05, 1x) | Pushed, open until 12/04 | expired 12/2 (pop gone) |
 | 132 | 12/01 11:51am | SELL CALL META 12/31 680C (pop rule: up 6.6% in 3 sessions; premium 2.52% of strike; uncovered) | $17.15 (limit $17.15, 1x) | Pushed, open until 12/04 | expired 12/2 (pop gone) |
 | 133 | 12/01 2:37pm | SELL CALL GOOGL 12/31 315C (pop rule: up 9.7% in 3 sessions; premium 1.88% of strike; uncovered; replaces #128, mid +$0.45) | $5.93 (limit $5.90, 1x) | Pushed, open until 12/04 | pending |
+| 134 | 12/02 10:37am | SELL CALL TSLA 12/31 445C (pop rule: up 6.0% in 3 sessions; premium 2.87% of strike; uncovered) | $12.78 (limit $12.75, 1x) | Pushed, open until 12/07 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
