@@ -1864,7 +1864,7 @@
       "order": "sell to open QQQ $675 call 12/31 x1",
       "limit": 13.0,
       "tif": "gtc (extended hours)",
-      "status": "filled 11/30 10:54am ET at $13.00 (QQQ ~656); buy-to-close $6.50 GTC resting (placed 10:59am, 50%)",
+      "status": "filled 11/30 10:54am ET at $13.00 (QQQ ~656); buy-to-close $6.50 GTC re-placed 12/03 10:02am (original cancelled 9:59am while the user turned off margin)",
       "placedAgent": "user",
       "quantity": 1,
       "premium": 1300,
@@ -1886,13 +1886,14 @@
           "placed": "2026-11-30T10:59 ET",
           "state": "confirmed (resting)"
         }
-      ]
+      ],
+      "closeOrderId": "6b118486-2e1d-42c6-b707-79b43323bbca"
     },
     {
       "order": "sell to open QQQ $675 call 12/31 x1",
       "limit": 13.0,
       "tif": "gtc (extended hours)",
-      "status": "filled 11/30 10:54am ET at $13.00 (QQQ ~656); buy-to-close $6.50 GTC resting (placed 10:59am, 50%)",
+      "status": "filled 11/30 10:54am ET at $13.00 (QQQ ~656); buy-to-close $6.50 GTC re-placed 12/03 10:02am (original cancelled 9:59am while the user turned off margin)",
       "placedAgent": "user",
       "quantity": 1,
       "premium": 1300,
@@ -1914,7 +1915,8 @@
           "placed": "2026-11-30T10:59 ET",
           "state": "confirmed (resting)"
         }
-      ]
+      ],
+      "closeOrderId": "6b11849e-7736-4b9f-b25c-7b480c80d805"
     },
     {
       "order": "sell to open META $650 call 12/31 x1",
@@ -1959,6 +1961,38 @@
       "closed": "2026-12-03T07:30 ET",
       "closePrice": 21.0,
       "pnl": 700
+    },
+    {
+      "order": "sell to open META $650 call 12/31 x1",
+      "limit": 28.0,
+      "tif": "gtc (extended hours)",
+      "status": "cancelled by the user 12/03 9:59am ET (unfilled)",
+      "placedAgent": "user",
+      "quantity": 1,
+      "premium": 2800,
+      "coverage": "100 META shares",
+      "breakeven": null,
+      "openQty": 0,
+      "note": "Covered call re-offered by the user after the 12/3 7:30am $21 buy-back (META ~630).",
+      "account": "Individual ••••8549",
+      "orderId": "6b1180c2-fcbf-4fad-8f3c-3592403798a1",
+      "placed": "2026-12-03T09:46 ET"
+    },
+    {
+      "order": "sell to open META $650 call 12/31 x1",
+      "limit": 28.0,
+      "tif": "gtc (extended hours)",
+      "status": "resting (unfilled)",
+      "placedAgent": "user",
+      "quantity": 1,
+      "premium": 2800,
+      "coverage": "100 META shares",
+      "breakeven": null,
+      "openQty": 0,
+      "note": "Covered call re-offered by the user after the 12/3 7:30am $21 buy-back (META ~630).",
+      "account": "Joint ••••6540",
+      "orderId": "6b1180dc-cd37-40fa-a790-ac539e195912",
+      "placed": "2026-12-03T09:46 ET"
     }
   ],
   "alerts": {
@@ -5448,8 +5482,35 @@
         "reason": "Dip: $71.31 is 6.0% below the 10-day high of $75.87; premium 5.77% of strike; no HOOD earnings before expiry.",
         "contracts": 1,
         "taken": false,
-        "outcome": "pending",
+        "outcome": "expired: condition gone (12/3 10:37am; HOOD $72.99, above 96% of the 10-day high $72.84)",
         "paperTest": "opened HOOD 12/31 68P @3.925 in WAIT and RESELL"
+      },
+      {
+        "id": 138,
+        "kind": "sell put",
+        "rule": "dip",
+        "date": "2026-12-03",
+        "time": "10:37 ET",
+        "symbol": "META",
+        "contract": "META 12/31 600P",
+        "instrumentId": "96101cc1-fca7-4aa9-9cad-9ab729405d79",
+        "midAtAlert": 14.8,
+        "suggestedLimit": 14.8,
+        "delta": -0.306,
+        "spot": 629.43,
+        "tenDayHigh": 655.75,
+        "pctOfStrike": 2.47,
+        "collateral": 60000,
+        "collateralNote": "Individual or Joint (too large for Agentic's ~$8,600)",
+        "breakeven": 585.2,
+        "plannedExit": "Ladder: GTC buy-back $7.40 (50%) on day 0, then 20% ($11.84) days 1-2, 30% ($10.36) days 3-4, 50% days 5-7, 75% from day 8; warning only at $29.60 (2x) or a close below 600",
+        "validUntil": "2026-12-08",
+        "appLine": "App's next turn: high 12/08 ~$684.62 (information only)",
+        "reason": "Dip: $629.43 is 4.0% below the 10-day high of $655.75; premium 2.47% of strike; no META earnings before expiry.",
+        "contracts": 1,
+        "taken": false,
+        "outcome": "pending",
+        "paperTest": "opened META 12/31 600P @14.80 in WAIT and RESELL"
       }
     ],
     "paperTest": {
@@ -5500,6 +5561,17 @@
             "entry": 3.925,
             "entryDate": "2026-12-03",
             "lastMark": 3.925,
+            "lastMarkDate": "2026-12-03"
+          },
+          {
+            "alert": 138,
+            "symbol": "META",
+            "side": "put",
+            "contract": "META 12/31 600P",
+            "instrumentId": "96101cc1-fca7-4aa9-9cad-9ab729405d79",
+            "entry": 14.8,
+            "entryDate": "2026-12-03",
+            "lastMark": 14.8,
             "lastMarkDate": "2026-12-03"
           }
         ],
@@ -5607,6 +5679,17 @@
             "entry": 3.925,
             "entryDate": "2026-12-03",
             "lastMark": 3.925,
+            "lastMarkDate": "2026-12-03"
+          },
+          {
+            "alert": 138,
+            "symbol": "META",
+            "side": "put",
+            "contract": "META 12/31 600P",
+            "instrumentId": "96101cc1-fca7-4aa9-9cad-9ab729405d79",
+            "entry": 14.8,
+            "entryDate": "2026-12-03",
+            "lastMark": 14.8,
             "lastMarkDate": "2026-12-03"
           }
         ],
