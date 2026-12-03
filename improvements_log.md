@@ -5309,3 +5309,37 @@ revert like most single/double-day misses have; how GOOGL #133 and HOOD #129 res
 this sandbox's confirmed-permanent Yahoo block affects anything beyond this review's ability to
 fetch fresh data itself (it does not affect the separate cloud refresh, which runs outside this
 sandbox and has kept the live dashboard current every day).
+
+## 2026-12-03 (Wed, evening) — grade + log only, no code change
+
+**Same sandbox situation as every day this week:** `fetch_data.py` got an instant 403 from the
+network proxy on all 12 tickers and the pre/post-market quotes, so `analyze.py` correctly refused
+to rebuild ("Incomplete analysis; retaining last published dashboard"). The live dashboard is
+already current from today's separate cloud refresh (`data.js` generated 2026-12-03 5:40pm ET,
+after today's close), so this review graded and tested against that build. `coherence_check.py`
+passed clean for all 12 tickers, `anomaly_audit.py` found zero anomalies, all 147 Python tests
+passed, and the full JS suite (`smoke_test.js`, `reliability_test.js`, `hilo_refresh_test.js`,
+`ui_layout_test.js`, `card_page_test.js`, `pin_test.js`, `scheduler_test.mjs`) passed after
+reinstalling `node_modules`, which was missing in this sandbox.
+
+**Grades reviewed.** The combined track record (weighting each ticker by its own sample size) is
+now 804 resolved predictions at 13.5% hit within 2 days / 17.0% within 3 days - essentially flat
+from 12/2's 740-sample 13.4%/17.2%, so the system's overall accuracy is holding steady, not
+drifting either way. Calibration factors stayed close to 1.0 and stable for every ticker, HOOD's
+known 1.15 ceiling unchanged. The two watch items from 12/2 resolved themselves without becoming a
+pattern: NVDA's low-side error, which had run negative two days running (11/30 -4.6%, 12/1 -9.9%),
+came back in line on 12/2 (-1.3%) and stayed in line - never reached a third bad day. HOOD's single
+sharp miss on 12/1 (-9.4% low-side) was also a one-off; 12/2 was back to 0%. `trades_log.json`,
+`predictions_log.json`, `horizons_log.json`, and `daily_extremes.json` all show fresh entries dated
+today from the cloud refresh, with nothing that looks damaged or inconsistent.
+
+**What changed and why.** No code change. No pattern crossed the 3+ day bar and no bug surfaced in
+any of the ledgers or test suites, so per the usual discipline this is a log-only day. Honesty
+features (hit-rate displays, random-control comparisons, the grading, the coherence gate) are
+untouched. `tickers.txt` is untouched.
+
+**Watch next:** whether the combined hit rate keeps holding steady as more predictions resolve, and
+whether this sandbox's Yahoo block ever lifts (it hasn't in over two weeks of daily checks, so it
+looks like a fixed property of this environment rather than something to keep testing for). The
+separate, more active dip/pop options-alert journal (`SPREAD_JOURNAL.md`) is a different, manually
+run system outside this review's own ledgers and wasn't touched here.
