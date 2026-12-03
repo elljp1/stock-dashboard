@@ -5565,6 +5565,33 @@
         "appLine": "App's next turn: high 12/08 ~$684.62 (information only)",
         "reason": "Dip again: $629.30 is 4.0% below the 10-day high of $655.75 (#138 expired at 11:45am when META bounced); premium 2.39% of strike; no META earnings before expiry.",
         "paperTest": "no new paper position: META put (600P from #138) already open in both tracks"
+      },
+      {
+        "id": 141,
+        "kind": "sell put",
+        "rule": "dip",
+        "date": "2026-12-03",
+        "time": "16:03 ET",
+        "symbol": "META",
+        "contract": "META 12/31 600P",
+        "instrumentId": "96101cc1-fca7-4aa9-9cad-9ab729405d79",
+        "midAtAlert": 14.625,
+        "suggestedLimit": 14.6,
+        "delta": -0.313,
+        "spot": 627.51,
+        "tenDayHigh": 655.75,
+        "pctOfStrike": 2.44,
+        "collateral": 60000,
+        "collateralNote": "Individual or Joint (too large for Agentic)",
+        "breakeven": 585.38,
+        "plannedExit": "Ladder: GTC buy-back $7.30 (50%) on day 0, then 20% ($11.70) days 1-2, 30% ($10.25) days 3-4, 50% days 5-7, 75% from day 8; warning only at $29.25 (2x) or a close below 600",
+        "validUntil": "2026-12-08",
+        "appLine": "App's next turn: high 12/08 ~$684.62 (information only)",
+        "reason": "Dip at the close: $627.51 is 4.3% below the 10-day high of $655.75 (#140 expired at 3:37pm on a bounce); premium 2.44% of strike; no META earnings before expiry; place at Friday's open.",
+        "contracts": 1,
+        "taken": false,
+        "outcome": "pending",
+        "paperTest": "no new paper position: META put (600P from #138) already open in both tracks"
       }
     ],
     "paperTest": {
@@ -5581,8 +5608,8 @@
             "instrumentId": "daa078a9-0cf8-4e70-b3d5-f5664feb480c",
             "entry": 3.9,
             "entryDate": "2026-12-01",
-            "lastMark": 3.75,
-            "lastMarkDate": "2026-12-02"
+            "lastMark": 3.165,
+            "lastMarkDate": "2026-12-03"
           },
           {
             "alert": 130,
@@ -5592,19 +5619,8 @@
             "instrumentId": "ab2839a7-e9be-49d5-a9be-d3a70e2d3bfa",
             "entry": 12.675,
             "entryDate": "2026-12-01",
-            "lastMark": 12.325,
-            "lastMarkDate": "2026-12-02"
-          },
-          {
-            "alert": 132,
-            "symbol": "META",
-            "side": "call",
-            "contract": "META 12/31 680C",
-            "instrumentId": "8873daad-1a45-457c-96b2-e63836ba8f7c",
-            "entry": 17.15,
-            "entryDate": "2026-12-01",
-            "lastMark": 14.825,
-            "lastMarkDate": "2026-12-02"
+            "lastMark": 12.8,
+            "lastMarkDate": "2026-12-03"
           },
           {
             "alert": 137,
@@ -5614,7 +5630,7 @@
             "instrumentId": "83c80837-7d5c-4847-ac83-e513655f0ead",
             "entry": 3.925,
             "entryDate": "2026-12-03",
-            "lastMark": 3.925,
+            "lastMark": 3.21,
             "lastMarkDate": "2026-12-03"
           },
           {
@@ -5625,7 +5641,7 @@
             "instrumentId": "96101cc1-fca7-4aa9-9cad-9ab729405d79",
             "entry": 14.8,
             "entryDate": "2026-12-03",
-            "lastMark": 14.8,
+            "lastMark": 14.625,
             "lastMarkDate": "2026-12-03"
           }
         ],
@@ -5657,11 +5673,25 @@
             "days": 1,
             "target": "20% (day 1)",
             "pnl": 245.0
+          },
+          {
+            "alert": 132,
+            "symbol": "META",
+            "side": "call",
+            "contract": "META 12/31 680C",
+            "instrumentId": "8873daad-1a45-457c-96b2-e63836ba8f7c",
+            "entry": 17.15,
+            "entryDate": "2026-12-01",
+            "exitDate": "2026-12-03",
+            "exitPrice": 8.825,
+            "days": 2,
+            "target": "20% (day 2)",
+            "pnl": 832.5
           }
         ],
-        "closedPnl": 415.0,
-        "openMtm": 282.5,
-        "total": 697.5
+        "closedPnl": 1247.5,
+        "openMtm": 150.0,
+        "total": 1397.5
       },
       "RESELL": {
         "open": [
@@ -5673,8 +5703,8 @@
             "instrumentId": "daa078a9-0cf8-4e70-b3d5-f5664feb480c",
             "entry": 3.9,
             "entryDate": "2026-12-01",
-            "lastMark": 3.75,
-            "lastMarkDate": "2026-12-02"
+            "lastMark": 3.165,
+            "lastMarkDate": "2026-12-03"
           },
           {
             "alert": 130,
@@ -5684,8 +5714,8 @@
             "instrumentId": "ab2839a7-e9be-49d5-a9be-d3a70e2d3bfa",
             "entry": 12.675,
             "entryDate": "2026-12-01",
-            "lastMark": 12.325,
-            "lastMarkDate": "2026-12-02"
+            "lastMark": 12.8,
+            "lastMarkDate": "2026-12-03"
           },
           {
             "alert": null,
@@ -5697,19 +5727,21 @@
             "entryDate": "2026-12-02",
             "spotAtEntry": 666.24,
             "note": "re-sold at the 4:00pm mid after the 12/2 ladder exit (104% of 666.24 = 692.89)",
-            "lastMark": 5.875,
-            "lastMarkDate": "2026-12-02"
+            "lastMark": 7.84,
+            "lastMarkDate": "2026-12-03"
           },
           {
-            "alert": 132,
+            "alert": null,
             "symbol": "META",
             "side": "call",
-            "contract": "META 12/31 680C",
-            "instrumentId": "8873daad-1a45-457c-96b2-e63836ba8f7c",
-            "entry": 17.15,
-            "entryDate": "2026-12-01",
-            "lastMark": 14.825,
-            "lastMarkDate": "2026-12-02"
+            "contract": "META 12/31 655C",
+            "instrumentId": "843d993a-0942-4c6f-a90a-c67634b86bea",
+            "entry": 15.75,
+            "entryDate": "2026-12-03",
+            "spotAtEntry": 627.51,
+            "note": "re-sold at the 4:00pm mid after the 12/3 ladder exit (104% of 627.51 = 652.61)",
+            "lastMark": 15.75,
+            "lastMarkDate": "2026-12-03"
           },
           {
             "alert": null,
@@ -5721,8 +5753,8 @@
             "entryDate": "2026-12-02",
             "spotAtEntry": 291.76,
             "note": "re-sold at the 4:00pm mid after the 12/2 ladder exit (104% of 291.76 = 303.43)",
-            "lastMark": 6.125,
-            "lastMarkDate": "2026-12-02"
+            "lastMark": 5.775,
+            "lastMarkDate": "2026-12-03"
           },
           {
             "alert": 137,
@@ -5732,7 +5764,7 @@
             "instrumentId": "83c80837-7d5c-4847-ac83-e513655f0ead",
             "entry": 3.925,
             "entryDate": "2026-12-03",
-            "lastMark": 3.925,
+            "lastMark": 3.21,
             "lastMarkDate": "2026-12-03"
           },
           {
@@ -5743,7 +5775,7 @@
             "instrumentId": "96101cc1-fca7-4aa9-9cad-9ab729405d79",
             "entry": 14.8,
             "entryDate": "2026-12-03",
-            "lastMark": 14.8,
+            "lastMark": 14.625,
             "lastMarkDate": "2026-12-03"
           }
         ],
@@ -5775,14 +5807,28 @@
             "days": 1,
             "target": "20% (day 1)",
             "pnl": 245.0
+          },
+          {
+            "alert": 132,
+            "symbol": "META",
+            "side": "call",
+            "contract": "META 12/31 680C",
+            "instrumentId": "8873daad-1a45-457c-96b2-e63836ba8f7c",
+            "entry": 17.15,
+            "entryDate": "2026-12-01",
+            "exitDate": "2026-12-03",
+            "exitPrice": 8.825,
+            "days": 2,
+            "target": "20% (day 2)",
+            "pnl": 832.5
           }
         ],
-        "closedPnl": 415.0,
-        "openMtm": 282.5,
-        "total": 697.5
+        "closedPnl": 1247.5,
+        "openMtm": -11.5,
+        "total": 1236.0
       },
       "note": "WAIT re-enters only on a new alert; RESELL re-sells the same symbol/side at once after each exit.",
-      "lastUpdate": "2026-12-02 4:00pm ET: day 1 (20%): QQQ 695C closed 5.355 (+$170), GOOGL 315C closed 3.475 (+$245) in both tracks; RESELL re-sold QQQ 693C @5.875 and GOOGL 305C @6.125"
+      "lastUpdate": "2026-12-03 4:00pm ET: META 680C closed 8.825 (+$832.50, day 2, 20%) in both tracks; RESELL re-sold META 655C @15.75"
     }
   },
   "executedTrades": {
