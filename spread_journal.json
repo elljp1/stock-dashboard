@@ -1920,35 +1920,45 @@
       "order": "sell to open META $650 call 12/31 x1",
       "limit": 28.0,
       "tif": "gtc (extended hours)",
-      "status": "filled 12/01 9:53am ET at $28.00 (META ~643); buy-to-close $21.00 GTC resting (placed 9:56am, 25%)",
+      "status": "filled 12/01 9:53am ET at $28.00 (META ~643); bought to close 12/03 7:30am ET (pre-market) at $21.00, +$700 (+25% of premium)",
       "placedAgent": "user",
       "quantity": 1,
       "premium": 2800,
       "coverage": "100 META shares",
       "breakeven": null,
-      "openQty": 1,
+      "openQty": 0,
       "note": "Covered call re-offered by the user at the open (META ~638.7).",
       "account": "Individual ••••8549",
       "orderId": "6b0edc8c-3d72-457a-b967-4938d9890fa1",
       "placed": "2026-12-01T09:41 ET",
-      "closeOrderId": "6b0ee021-fe6d-4b5a-8824-7732cdae56c8"
+      "closeOrderId": "6b0ee021-fe6d-4b5a-8824-7732cdae56c8",
+      "filled": "2026-12-01T09:53 ET",
+      "fillPrice": 28.0,
+      "closed": "2026-12-03T07:30 ET",
+      "closePrice": 21.0,
+      "pnl": 700
     },
     {
       "order": "sell to open META $650 call 12/31 x1",
       "limit": 28.0,
       "tif": "gtc (extended hours)",
-      "status": "filled 12/01 9:53am ET at $28.00 (META ~643); buy-to-close $21.00 GTC resting (placed 9:57am, 25%)",
+      "status": "filled 12/01 9:53am ET at $28.00 (META ~643); bought to close 12/03 7:30am ET (pre-market) at $21.00, +$700 (+25% of premium)",
       "placedAgent": "user",
       "quantity": 1,
       "premium": 2800,
       "coverage": "100 META shares",
       "breakeven": null,
-      "openQty": 1,
+      "openQty": 0,
       "note": "Covered call re-offered by the user at the open (META ~638.7).",
       "account": "Joint ••••6540",
       "orderId": "6b0edce0-c191-4a68-8c1a-4e277fee0703",
       "placed": "2026-12-01T09:42 ET",
-      "closeOrderId": "6b0ee042-51f5-4735-beb4-4f71b885fe05"
+      "closeOrderId": "6b0ee042-51f5-4735-beb4-4f71b885fe05",
+      "filled": "2026-12-01T09:53 ET",
+      "fillPrice": 28.0,
+      "closed": "2026-12-03T07:30 ET",
+      "closePrice": 21.0,
+      "pnl": 700
     }
   ],
   "alerts": {
@@ -5241,7 +5251,7 @@
         "reason": "Pop: up 14.8% in 3 sessions (from $65.78 close 11/25); premium 4.94% of strike; no earnings before expiry.",
         "contracts": 1,
         "taken": false,
-        "outcome": "pending"
+        "outcome": "expired: condition gone (12/3 9:37am; pop no longer 5%+ over 3 sessions)"
       },
       {
         "id": 130,
@@ -5337,7 +5347,7 @@
         "reason": "Pop: up 9.7% in 3 sessions (from $273.10 close 11/25); premium 1.88% of strike; mid up $0.45 since #128; no earnings before expiry.",
         "contracts": 1,
         "taken": false,
-        "outcome": "pending"
+        "outcome": "expired: condition gone (12/3 9:37am; pop no longer 5%+ over 3 sessions)"
       },
       {
         "id": 134,
@@ -5411,8 +5421,35 @@
         "reason": "Pop: up 6.8% in 3 sessions (from $400.00 close 11/27); premium 3.11% of strike; mid up $0.50 since #135; no TSLA earnings before expiry.",
         "contracts": 1,
         "taken": false,
-        "outcome": "pending",
+        "outcome": "expired: condition gone (12/3 9:37am; pop no longer 5%+ over 3 sessions)",
         "paperTest": "no new paper position: TSLA call already open in both tracks"
+      },
+      {
+        "id": 137,
+        "kind": "sell put",
+        "rule": "dip",
+        "date": "2026-12-03",
+        "time": "09:37 ET",
+        "symbol": "HOOD",
+        "contract": "HOOD 12/31 68P",
+        "instrumentId": "83c80837-7d5c-4847-ac83-e513655f0ead",
+        "midAtAlert": 3.925,
+        "suggestedLimit": 3.9,
+        "delta": -0.36,
+        "spot": 71.31,
+        "tenDayHigh": 75.87,
+        "pctOfStrike": 5.77,
+        "collateral": 6800,
+        "collateralNote": "Agentic (~$8,600 buying power), Individual or Joint can carry it",
+        "breakeven": 64.08,
+        "plannedExit": "Ladder: GTC buy-back $1.96 (50%) on day 0, then 20% ($3.14) days 1-2, 30% ($2.75) days 3-4, 50% days 5-7, 75% from day 8; warning only at $7.85 (2x) or a close below 68",
+        "validUntil": "2026-12-08",
+        "appLine": "App's next turn: low 12/11 ~$62.17 (information only)",
+        "reason": "Dip: $71.31 is 6.0% below the 10-day high of $75.87; premium 5.77% of strike; no HOOD earnings before expiry.",
+        "contracts": 1,
+        "taken": false,
+        "outcome": "pending",
+        "paperTest": "opened HOOD 12/31 68P @3.925 in WAIT and RESELL"
       }
     ],
     "paperTest": {
@@ -5453,6 +5490,17 @@
             "entryDate": "2026-12-01",
             "lastMark": 14.825,
             "lastMarkDate": "2026-12-02"
+          },
+          {
+            "alert": 137,
+            "symbol": "HOOD",
+            "side": "put",
+            "contract": "HOOD 12/31 68P",
+            "instrumentId": "83c80837-7d5c-4847-ac83-e513655f0ead",
+            "entry": 3.925,
+            "entryDate": "2026-12-03",
+            "lastMark": 3.925,
+            "lastMarkDate": "2026-12-03"
           }
         ],
         "closed": [
@@ -5549,6 +5597,17 @@
             "note": "re-sold at the 4:00pm mid after the 12/2 ladder exit (104% of 291.76 = 303.43)",
             "lastMark": 6.125,
             "lastMarkDate": "2026-12-02"
+          },
+          {
+            "alert": 137,
+            "symbol": "HOOD",
+            "side": "put",
+            "contract": "HOOD 12/31 68P",
+            "instrumentId": "83c80837-7d5c-4847-ac83-e513655f0ead",
+            "entry": 3.925,
+            "entryDate": "2026-12-03",
+            "lastMark": 3.925,
+            "lastMarkDate": "2026-12-03"
           }
         ],
         "closed": [
