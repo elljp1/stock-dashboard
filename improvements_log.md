@@ -5345,3 +5345,43 @@ separate, more active dip/pop options-alert journal (`SPREAD_JOURNAL.md`) is a d
 run system outside this review's own ledgers and wasn't touched here.
 
 - 12/4: User preference: light mode only. No dark mode in any page, chart or visual made for the user (portfolio pages force light even when the device is in dark mode).
+
+## 2026-12-04 (Fri, evening) — grade + log only, no code change
+
+**Today's data situation.** Same sandbox restriction as every review this run: `fetch_data.py`
+failed on all 12 tickers and the pre/post-market quotes with a 403 Forbidden from this sandbox's
+network proxy (today it came back as a slow tunnel timeout rather than an instant reset, but the
+outcome was identical). With no local CSVs to work from, `analyze.py` correctly refused to rebuild
+("Incomplete analysis; retaining last published dashboard") and nothing was overwritten. The live
+dashboard is already current from today's separate cloud refresh (`data.js` generated 2026-12-04
+5:40pm ET, after today's close, from a commit at 22:41 UTC) — that refresh runs outside this
+sandbox with real network access and isn't affected by this block. `coherence_check.py` passed
+clean for all 12 tickers, `anomaly_audit.py` found zero anomalies, all 139 Python tests passed, and
+the full Node/JS suite (`smoke_test.js`, `reliability_test.js`, `hilo_refresh_test.js`,
+`ui_layout_test.js`, `card_page_test.js`) passed after a fresh `npm ci`.
+
+**Grades reviewed.** Checked the per-ticker `trackRecord`, `horizonGrades`, and `forecastAudit`
+blocks in `data.js` plus `trades_log.json` and `real_trades.json`. Nothing stands out as a new
+problem: the long-standing watch items are all still just sitting where they've sat for weeks -
+GOOGL's high-side error and AMZN's low-side error both still run roughly double their naive
+(no-skill) baseline, HOOD is still pinned at its ~1.15 calibration ceiling, and NVDA still carries
+the widest recent error band of the twelve names (last 10 sessions averaging ~7-8% off on both the
+high and low side, vs 1-3% for most other tickers) without forming a fresh 3+ day break from its
+usual noisy self. JPM continues to show the weakest hit rate among the liquid names but that is
+also unchanged from prior reviews. No open real-money trades (`real_trades.json` unchanged, last
+closed TSLA 9/11); today's trade-card snapshot in `trades_log.json` (logged 22:40 UTC) looks
+ordinary, no stuck or clearly broken cards. The manual options-alert journal (`SPREAD_JOURNAL.md`)
+had its own day today - #154 TSLA 390P replacing #150, a 4pm scan with paper marks and re-sells -
+but that's a separate, manually run system outside this review's own ledgers and wasn't touched
+here.
+
+**What changed and why.** No code change. Nothing crossed the 3+ day persistence bar the project
+requires before touching the engine, and no bug surfaced in the coherence gate, the anomaly audit,
+or either test suite. Honesty features (hit-rate displays, random-control comparisons, the grading
+itself, the coherence gate) are untouched. `tickers.txt` is untouched.
+
+**Watch next:** whether NVDA's elevated error band ever tightens or instead turns into a real,
+multi-day-fresh pattern worth a fix; whether the GOOGL-highs/AMZN-lows naive-baseline gaps ever
+close or widen meaningfully; and whether this sandbox's Yahoo block ever lifts (it hasn't once in
+well over two weeks of daily checks, so it continues to look like a fixed property of this
+environment rather than something worth re-testing for).
