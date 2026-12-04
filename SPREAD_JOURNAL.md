@@ -125,8 +125,10 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | Individual | Sell to open META $650 call 12/31 x1 (covered, re-sell) | $29.00 GFD (extended hours) | filled 12/04 9:36am at $29.00 (META ~648); bought to close 2:20pm at $18.50, +$1,050 (+36%) | 100 META shares | 12/04 9:36am |
 | Individual | Sell to open META $650 call 12/31 x1 (covered, re-offer 4) | $28.00 GTC (extended hours) | resting | 100 META shares | 12/04 2:24pm |
 | Joint | Sell to open META $650 call 12/31 x1 (covered, re-offer 4) | $28.00 GTC (extended hours) | resting | 100 META shares | 12/04 2:24pm |
-| Individual | Sell to open QQQ $675 call 12/31 x1 (covered by 100 shares) | $13.00 GTC (extended hours) | filled 11/30 10:54am at $13.00; buy to close $6.50 GTC resting (10:59am; cancelled 12/03 9:59am, re-placed at $6.50 10:02am; moved to $9.50 12/04 2:20pm) | 100 QQQ shares | 11/30 10:04am |
-| Joint | Sell to open QQQ $675 call 12/31 x1 (covered by 100 shares) | $13.00 GTC (extended hours) | filled 11/30 10:54am at $13.00; buy to close $6.50 GTC resting (10:59am; cancelled 12/03 9:59am, re-placed at $6.50 10:02am; moved to $9.50 12/04 2:20pm) | 100 QQQ shares | 11/30 10:04am |
+| Individual | Sell to open QQQ $675 call 12/31 x1 (covered, re-offer) | $17.00 GTC (extended hours) | resting | 100 QQQ shares | 12/04 2:57pm |
+| Joint | Sell to open QQQ $675 call 12/31 x1 (covered, re-offer) | $17.00 GTC (extended hours) | resting | 100 QQQ shares | 12/04 2:56pm |
+| Individual | Sell to open QQQ $675 call 12/31 x1 (covered by 100 shares) | $13.00 GTC (extended hours) | filled 11/30 10:54am at $13.00; buy to close $6.50 GTC resting (10:59am; cancelled 12/03 9:59am, re-placed at $6.50 10:02am; moved to $9.50 12/04 2:20pm; filled 2:49pm, +$350 (+27%)) | 100 QQQ shares | 11/30 10:04am |
+| Joint | Sell to open QQQ $675 call 12/31 x1 (covered by 100 shares) | $13.00 GTC (extended hours) | filled 11/30 10:54am at $13.00; buy to close $6.50 GTC resting (10:59am; cancelled 12/03 9:59am, re-placed at $6.50 10:02am; moved to $9.50 12/04 2:20pm; filled 2:49pm, +$350 (+27%)) | 100 QQQ shares | 11/30 10:04am |
 
 ## Alert log (graded at expiry, taken or not)
 
@@ -274,12 +276,15 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 140 | 12/03 2:37pm | SELL PUT META 12/31 600P (dip rule again: 4.0% below the 10-day high $655.75; premium 2.39% of strike; collateral $60,000) | $14.33 (limit $14.30, 1x) | Pushed, open until 12/08 | expired 12/3 3:37pm (dip gone) |
 | 141 | 12/03 4:03pm | SELL PUT META 12/31 600P (dip rule at the close: 4.3% below the 10-day high $655.75; premium 2.44% of strike; collateral $60,000) | $14.63 (limit $14.60, 1x) | Pushed, open until 12/08 | expired 12/4 9:37am (dip gone) |
 | 142 | 12/04 9:37am | SELL PUT HOOD 12/31 69P (dip rule: 5.2% below the 10-day high $75.87; premium 5.47% of strike; collateral $6,900) | $3.78 (limit $3.80, 1x) | Pushed, open until 12/09 | replaced by #145 (better price) |
-| 143 | 12/04 10:37am | SELL PUT GOOGL 12/31 275P (dip rule: 4.8% below the 10-day high $301.68; premium 2.20% of strike; collateral $27,500) | $6.05 (limit $6.05, 1x) | Pushed, open until 12/09 | pending |
+| 143 | 12/04 10:37am | SELL PUT GOOGL 12/31 275P (dip rule: 4.8% below the 10-day high $301.68; premium 2.20% of strike; collateral $27,500) | $6.05 (limit $6.05, 1x) | Pushed, open until 12/09 | replaced by #149 (better price) |
 | 144 | 12/04 10:37am | SELL PUT TSLA 12/31 390P (dip rule: 4.6% below the 10-day high $430.50; premium 3.12% of strike; collateral $39,000) | $12.15 (limit $12.15, 1x) | Pushed, open until 12/09 | expired 12/4 11:45am (dip gone) |
 | 145 | 12/04 10:37am | SELL PUT HOOD 12/31 67P (dip rule: 7.9% below the 10-day high $75.87; premium 5.78% of strike; collateral $6,700; replaces #142, 69P mid +$0.98) | $3.88 (limit $3.90, 1x) | Pushed, open until 12/09 | pending |
 | 146 | 12/04 12:15pm | SELL PUT TSLA 12/31 395P (dip rule again: 4.1% below the 10-day high $430.50; premium 3.15% of strike; collateral $39,500) | $12.43 (limit $12.45, 1x) | Pushed, open until 12/09 | replaced by #148 (better price) |
-| 147 | 12/04 2:37pm | SELL PUT META 12/31 600P (dip rule again: 4.3% below the 10-day high $655.75; premium 2.58% of strike; collateral $60,000) | $15.45 (limit $15.45, 1x) | Pushed, open until 12/09 | pending |
-| 148 | 12/04 2:37pm | SELL PUT TSLA 12/31 395P (dip rule: 4.3% below the 10-day high $430.50; premium 3.33% of strike; collateral $39,500; replaces #146, mid +$0.73) | $13.15 (limit $13.15, 1x) | Pushed, open until 12/09 | pending |
+| 147 | 12/04 2:37pm | SELL PUT META 12/31 600P (dip rule again: 4.3% below the 10-day high $655.75; premium 2.58% of strike; collateral $60,000) | $15.45 (limit $15.45, 1x) | Pushed, open until 12/09 | replaced by #151 (better price) |
+| 148 | 12/04 2:37pm | SELL PUT TSLA 12/31 395P (dip rule: 4.3% below the 10-day high $430.50; premium 3.33% of strike; collateral $39,500; replaces #146, mid +$0.73) | $13.15 (limit $13.15, 1x) | Pushed, open until 12/09 | replaced by #150 (better price) |
+| 149 | 12/04 3:03pm | SELL PUT GOOGL 12/31 270P (dip rule: 6.0% below the 10-day high $301.68; premium 1.94% of strike; collateral $27,000; replaces #143, 275P mid +$0.58) | $5.23 (limit $5.25, 1x) | Pushed, open until 12/09 | pending |
+| 150 | 12/04 3:03pm | SELL PUT TSLA 12/31 390P (dip rule: 4.9% below the 10-day high $430.50; premium 3.13% of strike; collateral $39,000; replaces #148, 395P mid +$0.78) | $12.20 (limit $12.20, 1x) | Pushed, open until 12/09 | pending |
+| 151 | 12/04 3:03pm | SELL PUT META 12/31 595P (dip rule: 4.8% below the 10-day high $655.75; premium 2.54% of strike; collateral $59,500; replaces #147, 600P mid +$1.20) | $15.10 (limit $15.10, 1x) | Pushed, open until 12/09 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
