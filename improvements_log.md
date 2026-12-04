@@ -5343,3 +5343,5 @@ whether this sandbox's Yahoo block ever lifts (it hasn't in over two weeks of da
 looks like a fixed property of this environment rather than something to keep testing for). The
 separate, more active dip/pop options-alert journal (`SPREAD_JOURNAL.md`) is a different, manually
 run system outside this review's own ledgers and wasn't touched here.
+
+- 12/4: User preference: light mode only. No dark mode in any page, chart or visual made for the user (portfolio pages force light even when the device is in dark mode).
