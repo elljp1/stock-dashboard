@@ -5914,7 +5914,7 @@
         "time": "15:03 ET",
         "contracts": 1,
         "taken": false,
-        "outcome": "pending",
+        "outcome": "replaced: better price (#154, 4:03pm; 390P mid up $0.28 to $12.48)",
         "validUntil": "2026-12-09",
         "id": 150,
         "symbol": "TSLA",
@@ -6014,6 +6014,33 @@
         "appLine": "App's next turn: high 12/08 ~$671.93 (information only)",
         "reason": "Dip: $625.15 is 4.7% below the 10-day high of $655.75; replaces #151 (595P mid up $0.35 to $15.45); premium 2.85% of strike; no META earnings before expiry.",
         "paperTest": "no new paper position: META put already open in both tracks"
+      },
+      {
+        "kind": "sell put",
+        "rule": "dip",
+        "date": "2026-12-04",
+        "time": "16:03 ET",
+        "contracts": 1,
+        "taken": false,
+        "outcome": "pending",
+        "validUntil": "2026-12-09",
+        "id": 154,
+        "symbol": "TSLA",
+        "contract": "TSLA 12/31 390P",
+        "instrumentId": "75c5128b-9096-4fa6-99e5-35781277ecd7",
+        "midAtAlert": 12.475,
+        "suggestedLimit": 12.5,
+        "delta": -0.317,
+        "spot": 410.5,
+        "tenDayHigh": 430.5,
+        "pctOfStrike": 3.2,
+        "collateral": 39000,
+        "collateralNote": "Individual or Joint (too large for Agentic)",
+        "breakeven": 377.53,
+        "plannedExit": "Ladder: GTC buy-back $6.24 (50%) on day 0, then 20% ($9.98) days 1-2, 30% ($8.73) days 3-4, 50% days 5-7, 75% from day 8; warning only at $24.95 (2x) or a close below 390",
+        "appLine": "App's next turn: none projected this week (information only)",
+        "reason": "Dip: $410.50 close is 4.6% below the 10-day high of $430.50; replaces #150 (same 390P, mid up $0.28); premium 3.2% of strike; no TSLA earnings before expiry.",
+        "paperTest": "no new paper position: TSLA put (390P from #144) already open in both tracks"
       }
     ],
     "paperTest": {
@@ -6023,28 +6050,6 @@
       "WAIT": {
         "open": [
           {
-            "alert": 129,
-            "symbol": "HOOD",
-            "side": "call",
-            "contract": "HOOD 12/31 79C",
-            "instrumentId": "daa078a9-0cf8-4e70-b3d5-f5664feb480c",
-            "entry": 3.9,
-            "entryDate": "2026-12-01",
-            "lastMark": 3.165,
-            "lastMarkDate": "2026-12-03"
-          },
-          {
-            "alert": 130,
-            "symbol": "TSLA",
-            "side": "call",
-            "contract": "TSLA 12/31 445C",
-            "instrumentId": "ab2839a7-e9be-49d5-a9be-d3a70e2d3bfa",
-            "entry": 12.675,
-            "entryDate": "2026-12-01",
-            "lastMark": 12.8,
-            "lastMarkDate": "2026-12-03"
-          },
-          {
             "alert": 137,
             "symbol": "HOOD",
             "side": "put",
@@ -6052,8 +6057,8 @@
             "instrumentId": "83c80837-7d5c-4847-ac83-e513655f0ead",
             "entry": 3.925,
             "entryDate": "2026-12-03",
-            "lastMark": 3.21,
-            "lastMarkDate": "2026-12-03"
+            "lastMark": 4.45,
+            "lastMarkDate": "2026-12-04"
           },
           {
             "alert": 138,
@@ -6063,8 +6068,8 @@
             "instrumentId": "96101cc1-fca7-4aa9-9cad-9ab729405d79",
             "entry": 14.8,
             "entryDate": "2026-12-03",
-            "lastMark": 14.625,
-            "lastMarkDate": "2026-12-03"
+            "lastMark": 16.45,
+            "lastMarkDate": "2026-12-04"
           },
           {
             "alert": 143,
@@ -6074,7 +6079,7 @@
             "instrumentId": "3a8ca654-4d3a-476d-ae46-188048025be5",
             "entry": 6.05,
             "entryDate": "2026-12-04",
-            "lastMark": 6.05,
+            "lastMark": 6.375,
             "lastMarkDate": "2026-12-04"
           },
           {
@@ -6085,7 +6090,7 @@
             "instrumentId": "75c5128b-9096-4fa6-99e5-35781277ecd7",
             "entry": 12.15,
             "entryDate": "2026-12-04",
-            "lastMark": 12.15,
+            "lastMark": 12.475,
             "lastMarkDate": "2026-12-04"
           }
         ],
@@ -6131,14 +6136,7 @@
             "days": 2,
             "target": "20% (day 2)",
             "pnl": 832.5
-          }
-        ],
-        "closedPnl": 1247.5,
-        "openMtm": 150.0,
-        "total": 1397.5
-      },
-      "RESELL": {
-        "open": [
+          },
           {
             "alert": 129,
             "symbol": "HOOD",
@@ -6147,8 +6145,11 @@
             "instrumentId": "daa078a9-0cf8-4e70-b3d5-f5664feb480c",
             "entry": 3.9,
             "entryDate": "2026-12-01",
-            "lastMark": 3.165,
-            "lastMarkDate": "2026-12-03"
+            "exitDate": "2026-12-04",
+            "exitPrice": 2.33,
+            "days": 3,
+            "target": "30% (day 3)",
+            "pnl": 157.0
           },
           {
             "alert": 130,
@@ -6158,8 +6159,199 @@
             "instrumentId": "ab2839a7-e9be-49d5-a9be-d3a70e2d3bfa",
             "entry": 12.675,
             "entryDate": "2026-12-01",
-            "lastMark": 12.8,
-            "lastMarkDate": "2026-12-03"
+            "exitDate": "2026-12-04",
+            "exitPrice": 8.25,
+            "days": 3,
+            "target": "30% (day 3)",
+            "pnl": 442.5
+          }
+        ],
+        "closedPnl": 1847.0,
+        "openMtm": -282.5,
+        "total": 1564.5
+      },
+      "RESELL": {
+        "open": [
+          {
+            "alert": null,
+            "symbol": "META",
+            "side": "call",
+            "contract": "META 12/31 655C",
+            "instrumentId": "843d993a-0942-4c6f-a90a-c67634b86bea",
+            "entry": 15.75,
+            "entryDate": "2026-12-03",
+            "spotAtEntry": 627.51,
+            "note": "re-sold at the 4:00pm mid after the 12/3 ladder exit (104% of 627.51 = 652.61)",
+            "lastMark": 16.125,
+            "lastMarkDate": "2026-12-04"
+          },
+          {
+            "alert": 137,
+            "symbol": "HOOD",
+            "side": "put",
+            "contract": "HOOD 12/31 68P",
+            "instrumentId": "83c80837-7d5c-4847-ac83-e513655f0ead",
+            "entry": 3.925,
+            "entryDate": "2026-12-03",
+            "lastMark": 4.45,
+            "lastMarkDate": "2026-12-04"
+          },
+          {
+            "alert": 138,
+            "symbol": "META",
+            "side": "put",
+            "contract": "META 12/31 600P",
+            "instrumentId": "96101cc1-fca7-4aa9-9cad-9ab729405d79",
+            "entry": 14.8,
+            "entryDate": "2026-12-03",
+            "lastMark": 16.45,
+            "lastMarkDate": "2026-12-04"
+          },
+          {
+            "alert": 143,
+            "symbol": "GOOGL",
+            "side": "put",
+            "contract": "GOOGL 12/31 275P",
+            "instrumentId": "3a8ca654-4d3a-476d-ae46-188048025be5",
+            "entry": 6.05,
+            "entryDate": "2026-12-04",
+            "lastMark": 6.375,
+            "lastMarkDate": "2026-12-04"
+          },
+          {
+            "alert": 144,
+            "symbol": "TSLA",
+            "side": "put",
+            "contract": "TSLA 12/31 390P",
+            "instrumentId": "75c5128b-9096-4fa6-99e5-35781277ecd7",
+            "entry": 12.15,
+            "entryDate": "2026-12-04",
+            "lastMark": 12.475,
+            "lastMarkDate": "2026-12-04"
+          },
+          {
+            "alert": null,
+            "symbol": "HOOD",
+            "side": "call",
+            "contract": "HOOD 12/31 72C",
+            "instrumentId": "7ef8846d-9afb-4b14-ba8a-682f6c9684b5",
+            "entry": 4.575,
+            "entryDate": "2026-12-04",
+            "spotAtEntry": 69.07,
+            "note": "re-sold at the 4:00pm mid after the 12/4 ladder exit (104% of 69.07 = 71.83)",
+            "lastMark": 4.575,
+            "lastMarkDate": "2026-12-04"
+          },
+          {
+            "alert": null,
+            "symbol": "TSLA",
+            "side": "call",
+            "contract": "TSLA 12/31 430C",
+            "instrumentId": "d93134e9-4e1e-40ae-a9f5-3e7b3ccff8f5",
+            "entry": 12.95,
+            "entryDate": "2026-12-04",
+            "spotAtEntry": 410.5,
+            "note": "re-sold at the 4:00pm mid after the 12/4 ladder exit (104% of 410.50 = 426.92; next listed strike 430)",
+            "lastMark": 12.95,
+            "lastMarkDate": "2026-12-04"
+          },
+          {
+            "alert": null,
+            "symbol": "QQQ",
+            "side": "call",
+            "contract": "QQQ 12/31 681C",
+            "instrumentId": "94c70caa-8a17-4971-8c0f-b276bd6766e1",
+            "entry": 7.04,
+            "entryDate": "2026-12-04",
+            "spotAtEntry": 654.56,
+            "note": "re-sold at the 4:00pm mid after the 12/4 ladder exit (104% of 654.56 = 680.74)",
+            "lastMark": 7.04,
+            "lastMarkDate": "2026-12-04"
+          },
+          {
+            "alert": null,
+            "symbol": "GOOGL",
+            "side": "call",
+            "contract": "GOOGL 12/31 300C",
+            "instrumentId": "65e08537-46c2-4f8b-85d0-bce14b969c54",
+            "entry": 5.55,
+            "entryDate": "2026-12-04",
+            "spotAtEntry": 285.29,
+            "note": "re-sold at the 4:00pm mid after the 12/4 ladder exit (104% of 285.29 = 296.70; next listed strike 300)",
+            "lastMark": 5.55,
+            "lastMarkDate": "2026-12-04"
+          }
+        ],
+        "closed": [
+          {
+            "alert": 131,
+            "symbol": "QQQ",
+            "side": "call",
+            "contract": "QQQ 12/31 695C",
+            "instrumentId": "b6889b83-34c1-4bbd-b293-84dcb1d7ce97",
+            "entry": 7.055,
+            "entryDate": "2026-12-01",
+            "exitDate": "2026-12-02",
+            "exitPrice": 5.355,
+            "days": 1,
+            "target": "20% (day 1)",
+            "pnl": 170.0
+          },
+          {
+            "alert": 133,
+            "symbol": "GOOGL",
+            "side": "call",
+            "contract": "GOOGL 12/31 315C",
+            "instrumentId": "884e6433-0df5-4c39-8dd5-7e708440f98d",
+            "entry": 5.925,
+            "entryDate": "2026-12-01",
+            "exitDate": "2026-12-02",
+            "exitPrice": 3.475,
+            "days": 1,
+            "target": "20% (day 1)",
+            "pnl": 245.0
+          },
+          {
+            "alert": 132,
+            "symbol": "META",
+            "side": "call",
+            "contract": "META 12/31 680C",
+            "instrumentId": "8873daad-1a45-457c-96b2-e63836ba8f7c",
+            "entry": 17.15,
+            "entryDate": "2026-12-01",
+            "exitDate": "2026-12-03",
+            "exitPrice": 8.825,
+            "days": 2,
+            "target": "20% (day 2)",
+            "pnl": 832.5
+          },
+          {
+            "alert": 129,
+            "symbol": "HOOD",
+            "side": "call",
+            "contract": "HOOD 12/31 79C",
+            "instrumentId": "daa078a9-0cf8-4e70-b3d5-f5664feb480c",
+            "entry": 3.9,
+            "entryDate": "2026-12-01",
+            "exitDate": "2026-12-04",
+            "exitPrice": 2.33,
+            "days": 3,
+            "target": "30% (day 3)",
+            "pnl": 157.0
+          },
+          {
+            "alert": 130,
+            "symbol": "TSLA",
+            "side": "call",
+            "contract": "TSLA 12/31 445C",
+            "instrumentId": "ab2839a7-e9be-49d5-a9be-d3a70e2d3bfa",
+            "entry": 12.675,
+            "entryDate": "2026-12-01",
+            "exitDate": "2026-12-04",
+            "exitPrice": 8.25,
+            "days": 3,
+            "target": "30% (day 3)",
+            "pnl": 442.5
           },
           {
             "alert": null,
@@ -6171,21 +6363,11 @@
             "entryDate": "2026-12-02",
             "spotAtEntry": 666.24,
             "note": "re-sold at the 4:00pm mid after the 12/2 ladder exit (104% of 666.24 = 692.89)",
-            "lastMark": 7.84,
-            "lastMarkDate": "2026-12-03"
-          },
-          {
-            "alert": null,
-            "symbol": "META",
-            "side": "call",
-            "contract": "META 12/31 655C",
-            "instrumentId": "843d993a-0942-4c6f-a90a-c67634b86bea",
-            "entry": 15.75,
-            "entryDate": "2026-12-03",
-            "spotAtEntry": 627.51,
-            "note": "re-sold at the 4:00pm mid after the 12/3 ladder exit (104% of 627.51 = 652.61)",
-            "lastMark": 15.75,
-            "lastMarkDate": "2026-12-03"
+            "exitDate": "2026-12-04",
+            "exitPrice": 3.89,
+            "days": 2,
+            "target": "20% (day 2)",
+            "pnl": 198.5
           },
           {
             "alert": null,
@@ -6197,104 +6379,19 @@
             "entryDate": "2026-12-02",
             "spotAtEntry": 291.76,
             "note": "re-sold at the 4:00pm mid after the 12/2 ladder exit (104% of 291.76 = 303.43)",
-            "lastMark": 5.775,
-            "lastMarkDate": "2026-12-03"
-          },
-          {
-            "alert": 137,
-            "symbol": "HOOD",
-            "side": "put",
-            "contract": "HOOD 12/31 68P",
-            "instrumentId": "83c80837-7d5c-4847-ac83-e513655f0ead",
-            "entry": 3.925,
-            "entryDate": "2026-12-03",
-            "lastMark": 3.21,
-            "lastMarkDate": "2026-12-03"
-          },
-          {
-            "alert": 138,
-            "symbol": "META",
-            "side": "put",
-            "contract": "META 12/31 600P",
-            "instrumentId": "96101cc1-fca7-4aa9-9cad-9ab729405d79",
-            "entry": 14.8,
-            "entryDate": "2026-12-03",
-            "lastMark": 14.625,
-            "lastMarkDate": "2026-12-03"
-          },
-          {
-            "alert": 143,
-            "symbol": "GOOGL",
-            "side": "put",
-            "contract": "GOOGL 12/31 275P",
-            "instrumentId": "3a8ca654-4d3a-476d-ae46-188048025be5",
-            "entry": 6.05,
-            "entryDate": "2026-12-04",
-            "lastMark": 6.05,
-            "lastMarkDate": "2026-12-04"
-          },
-          {
-            "alert": 144,
-            "symbol": "TSLA",
-            "side": "put",
-            "contract": "TSLA 12/31 390P",
-            "instrumentId": "75c5128b-9096-4fa6-99e5-35781277ecd7",
-            "entry": 12.15,
-            "entryDate": "2026-12-04",
-            "lastMark": 12.15,
-            "lastMarkDate": "2026-12-04"
-          }
-        ],
-        "closed": [
-          {
-            "alert": 131,
-            "symbol": "QQQ",
-            "side": "call",
-            "contract": "QQQ 12/31 695C",
-            "instrumentId": "b6889b83-34c1-4bbd-b293-84dcb1d7ce97",
-            "entry": 7.055,
-            "entryDate": "2026-12-01",
-            "exitDate": "2026-12-02",
-            "exitPrice": 5.355,
-            "days": 1,
-            "target": "20% (day 1)",
-            "pnl": 170.0
-          },
-          {
-            "alert": 133,
-            "symbol": "GOOGL",
-            "side": "call",
-            "contract": "GOOGL 12/31 315C",
-            "instrumentId": "884e6433-0df5-4c39-8dd5-7e708440f98d",
-            "entry": 5.925,
-            "entryDate": "2026-12-01",
-            "exitDate": "2026-12-02",
-            "exitPrice": 3.475,
-            "days": 1,
-            "target": "20% (day 1)",
-            "pnl": 245.0
-          },
-          {
-            "alert": 132,
-            "symbol": "META",
-            "side": "call",
-            "contract": "META 12/31 680C",
-            "instrumentId": "8873daad-1a45-457c-96b2-e63836ba8f7c",
-            "entry": 17.15,
-            "entryDate": "2026-12-01",
-            "exitDate": "2026-12-03",
-            "exitPrice": 8.825,
+            "exitDate": "2026-12-04",
+            "exitPrice": 4.175,
             "days": 2,
             "target": "20% (day 2)",
-            "pnl": 832.5
+            "pnl": 195.0
           }
         ],
-        "closedPnl": 1247.5,
-        "openMtm": -11.5,
-        "total": 1236.0
+        "closedPnl": 2240.5,
+        "openMtm": -320.0,
+        "total": 1920.5
       },
       "note": "WAIT re-enters only on a new alert; RESELL re-sells the same symbol/side at once after each exit.",
-      "lastUpdate": "2026-12-03 4:00pm ET: META 680C closed 8.825 (+$832.50, day 2, 20%) in both tracks; RESELL re-sold META 655C @15.75"
+      "lastUpdate": "2026-12-04 4:03pm ET"
     }
   },
   "executedTrades": {
