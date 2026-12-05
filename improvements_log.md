@@ -5386,3 +5386,47 @@ close or widen meaningfully; and whether this sandbox's Yahoo block ever lifts (
 well over two weeks of daily checks, so it continues to look like a fixed property of this
 environment rather than something worth re-testing for).
 - 12/5: User preference on reviews: the ladder is a guide, not a fixed rule. The user applies exits by judgment of what is optimal at the time, so do not score their exits as "off-ladder"; judge them by result (% of max kept, re-sell speed). Focusing on a few stocks at a time is deliberate, so do not flag concentration as a flaw. The user's own trades (covered calls re-sold on assigned shares) differ from the dip/pop alerts, so do not read the paper test as a verdict on them.
+
+## 2026-12-05 (Sat) — grade + log only, no code change
+
+**Today's data situation.** Same sandbox restriction as every review this run: `fetch_data.py`
+failed on all 12 tickers and the pre/post-market quotes with a 403 Forbidden tunnel block from
+this sandbox's network proxy. With no fresh CSVs, `analyze.py` correctly refused to rebuild
+("Incomplete analysis; retaining last published dashboard") and nothing was overwritten. Today is
+a Saturday with markets closed, so there is no new trading session to grade anyway - the live
+dashboard is current as of Friday 12/4's close. `coherence_check.py` passed clean for all 12
+tickers, `anomaly_audit.py` found zero anomalies, all 147 Python tests passed, and the full
+Node/JS suite (`smoke_test.js`, `reliability_test.js`, `hilo_refresh_test.js`, `ui_layout_test.js`,
+`card_page_test.js`, `pin_test.js`, `scheduler_test.mjs`) passed clean.
+
+**Grades reviewed.** Checked the per-ticker `trackRecord` blocks in `data.js`. One number moved
+since the last review: NVDA's cumulative median price error jumped from 12.0% (as of 12/3) to
+27.0% (as of 12/4, unchanged into today since no new session resolved). Looking at the resolved
+predictions behind it, this isn't a bug - NVDA had a real, sharp price drop in mid/late November
+(multiple "high" predictions in the low-$200s all graded against an actual high of $165.05, and
+"low" predictions in the $190s-$207 range graded against an actual low of $125.53), and the model
+simply didn't predict a move that large. That's a real, single market event showing up correctly
+in the grading, not damaged data or a coherence problem. It's only one fresh data point so far
+(the jump happened between the 12/3 and 12/4 snapshots and hasn't moved since), so per the
+project's own rule it does not yet meet the 3+ day bar for a code change - it goes on the watch
+list instead. The other long-standing watch items are all unchanged from the 12/4 review: GOOGL's
+high-side error and AMZN's low-side error still run roughly double their naive baseline, HOOD is
+still pinned at its ~1.15 calibration ceiling, and JPM still has the weakest hit rate (hit-within-2
+~9%) among the liquid names. No open real-money trades (`real_trades.json` unchanged, last closed
+TSLA 9/11); the trade-card snapshot in `trades_log.json` logged yesterday (12/4) looks ordinary.
+The manual options-alert journal (`SPREAD_JOURNAL.md`) is unchanged since its last entry (#154,
+12/4 4:03pm) - that's a separate, manually run system outside this review's own ledgers and wasn't
+touched here.
+
+**What changed and why.** No code change. The one new-looking number (NVDA's error jump) traces
+cleanly to a real market move rather than a bug, and on its own doesn't clear the 3+ day
+persistence bar the project requires before touching the engine. Honesty features (hit-rate
+displays, random-control comparisons, the grading itself, the coherence gate) are untouched.
+`tickers.txt` is untouched.
+
+**Watch next:** whether NVDA's error band stays elevated once fresh sessions resolve against it
+(a real pattern) or settles back down as the crash period ages out of the rolling window; whether
+the GOOGL-highs/AMZN-lows naive-baseline gaps ever close or widen meaningfully; and whether this
+sandbox's Yahoo block ever lifts (it hasn't once in well over two weeks of daily checks, so it
+continues to look like a fixed property of this environment rather than something worth
+re-testing for).
