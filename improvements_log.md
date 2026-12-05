@@ -5385,3 +5385,4 @@ multi-day-fresh pattern worth a fix; whether the GOOGL-highs/AMZN-lows naive-bas
 close or widen meaningfully; and whether this sandbox's Yahoo block ever lifts (it hasn't once in
 well over two weeks of daily checks, so it continues to look like a fixed property of this
 environment rather than something worth re-testing for).
+- 12/5: User preference on reviews: the ladder is a guide, not a fixed rule. The user applies exits by judgment of what is optimal at the time, so do not score their exits as "off-ladder"; judge them by result (% of max kept, re-sell speed). Focusing on a few stocks at a time is deliberate, so do not flag concentration as a flaw. The user's own trades (covered calls re-sold on assigned shares) differ from the dip/pop alerts, so do not read the paper test as a verdict on them.
