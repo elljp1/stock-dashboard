@@ -5430,3 +5430,47 @@ the GOOGL-highs/AMZN-lows naive-baseline gaps ever close or widen meaningfully; 
 sandbox's Yahoo block ever lifts (it hasn't once in well over two weeks of daily checks, so it
 continues to look like a fixed property of this environment rather than something worth
 re-testing for).
+
+## 2026-12-06 (Sun) — grade + log only, no code change
+
+**Housekeeping found and fixed.** Before today's review, the repo's checkout was sitting on commits
+from the Dec 4 evening and Dec 5 reviews that had never made it to the public GitHub repo - a
+previous run's push had silently failed, leaving six commits (two daily reviews plus four
+automatic cloud refreshes) stranded locally. Checked carefully that these commits built cleanly on
+top of the public history with nothing conflicting, then pushed them through. The public dashboard
+at the live site was briefly a day and a half behind what had actually been reviewed; it is now
+caught up. Nothing in the content of those commits needed changing - this was a delivery problem,
+not a data or logic problem.
+
+**Today's data situation.** Same sandbox restriction as every review this run: `fetch_data.py`
+failed on all 12 tickers and the pre/post-market quotes with a 403 Forbidden tunnel block from
+this sandbox's network proxy. With no fresh CSVs, `analyze.py` correctly refused to rebuild
+("Incomplete analysis; retaining last published dashboard") and nothing was overwritten. Today is
+a Sunday with markets closed, so there is no new trading session to grade anyway - the live
+dashboard is current as of Friday 12/4's close (confirmed: the last resolved date in
+`daily_extremes.json` is still 2026-12-04). `coherence_check.py` passed clean for all 12 tickers,
+`anomaly_audit.py` found zero anomalies, all 147 Python tests passed, and the full Node/JS suite
+(`smoke_test.js`, `reliability_test.js`, `hilo_refresh_test.js`, `ui_layout_test.js`,
+`card_page_test.js`, `pin_test.js`, `scheduler_test.mjs`) passed clean after a fresh `npm install`.
+
+**Grades reviewed.** Checked the per-ticker `trackRecord` blocks in `data.js`, `horizon_scoreboard.json`,
+`trades_log.json`, and `real_trades.json`. Nothing has moved since Saturday's review, which is
+expected since no new trading session has resolved: NVDA's cumulative median price error is still
+sitting at its elevated 27.0% (one fresh data point from the mid/late-November drop, still short of
+the 3+ day bar), GOOGL's high-side error and AMZN's low-side error still run roughly double their
+naive baseline, HOOD is still pinned at its ~1.15 calibration ceiling, and JPM still has the
+weakest hit rate (hit-within-2 ~9%) among the liquid names. No open real-money trades
+(`real_trades.json` unchanged, last closed TSLA 9/11); Friday's trade-card snapshot in
+`trades_log.json` (logged 12/5) looks ordinary. The manual options-alert journal
+(`SPREAD_JOURNAL.md`) is untouched since its last entry and wasn't touched here, as usual.
+
+**What changed and why.** No code change to the engine. The only action today was the git push
+fix described above, which carries no risk to the dashboard's content or its honesty features
+(hit-rate displays, random-control comparisons, the grading itself, the coherence gate are all
+untouched). `tickers.txt` is untouched.
+
+**Watch next:** same list as the last two reviews - whether NVDA's error band settles down once
+fresh sessions resolve against it; whether the GOOGL-highs/AMZN-lows naive-baseline gaps ever
+close or widen meaningfully; whether this sandbox's Yahoo block ever lifts; and, newly, whether
+daily pushes keep landing on the public repo without the kind of silent stall found and fixed
+today.
