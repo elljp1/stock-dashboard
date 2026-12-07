@@ -5474,3 +5474,48 @@ fresh sessions resolve against it; whether the GOOGL-highs/AMZN-lows naive-basel
 close or widen meaningfully; whether this sandbox's Yahoo block ever lifts; and, newly, whether
 daily pushes keep landing on the public repo without the kind of silent stall found and fixed
 today.
+
+## 2026-12-07 (Mon) — grade + log only, no code change
+
+**Today's data situation.** Same sandbox restriction as every weekday review: `fetch_data.py`
+failed on all 12 tickers and the pre/post-market quotes with a 403 Forbidden tunnel block from
+this sandbox's network proxy (well over three weeks running now - this looks like a fixed property
+of the sandbox, not something worth re-testing). Unlike on weekends, markets were open today, but
+the dashboard was already current: the separate GitHub Actions cloud refresh had already pulled
+and published today's session a few hours before this review ran (`data.js` generated 2026-12-07
+22:39 UTC, with today's 12/07 session resolved into `daily_extremes.json` for all 12 tickers), so
+`analyze.py`'s refusal to rebuild on missing CSVs ("Incomplete analysis; retaining last published
+dashboard") cost nothing. `coherence_check.py` passed clean for all 12 tickers, `anomaly_audit.py`
+found zero anomalies, all 147 Python tests passed, and the full Node/JS suite (`smoke_test.js`,
+`reliability_test.js`, `hilo_refresh_test.js`, `ui_layout_test.js`, `card_page_test.js`,
+`pin_test.js`, `scheduler_test.mjs`) passed clean after a fresh `npm install`.
+
+**Grades reviewed.** Checked the per-ticker `trackRecord`, `forecastAudit`, `horizonGrades`, and
+`biasLearning` blocks in `data.js`, the `horizon_scoreboard.json` random-control table, and
+`trades_log.json`/`real_trades.json`. Today was a rough single session for most names - TSLA,
+HOOD, GOOGL, NVDA, AMZN, SPY, VOO, META and SPCX all printed their session high right at the 9:30
+open and sold off from there, with TSLA down roughly 9% from Friday's level - but that is one
+day's price action, not a grading pattern, and is not something this review acts on. The standing
+watch items are unchanged: NVDA's cumulative median price error is still sitting at its elevated
+27.0% (still short of 3+ fresh sessions since the drop that caused it), HOOD is still pinned at its
+~1.15 calibration ceiling, JPM still shows the weakest confluence-chain hit rate among the liquid
+names (hit-within-2 ~7%), and AMZN/GOOGL still show some horizon-forecast periods running a
+multiple of their naive-baseline error (now showing up more on AMZN's weekly-high and GOOGL's
+weekly-low calls than described in earlier reviews, so the specific side keeps moving around - not
+yet a stable enough pattern to act on). No open real-money trades (`real_trades.json` unchanged,
+last closed TSLA 9/11); today's trade-card snapshot in `trades_log.json` (logged 12/07, TSLA spot
+$368.10) looks ordinary. The manual options-alert journal (`SPREAD_JOURNAL.md`) is untouched since
+its last entry and wasn't touched here, as usual. No stranded unpushed commits were found this
+time - last week's push-delivery incident has not recurred.
+
+**What changed and why.** No code change. No pattern cleared the 3+ graded day bar for action, and
+`coherence_check.py`/`anomaly_audit.py`/the full test suite all passed clean, so there was no clear
+bug to fix either. The honesty features (hit-rate displays, random-control comparisons, the
+grading itself, the coherence gate) are all untouched. `tickers.txt` is untouched.
+
+**Watch next:** whether NVDA's error band settles down as more post-drop sessions resolve; whether
+HOOD's calibration ratio ever comes off its 1.15 ceiling; whether JPM's hit rate stays the weakest
+among the liquid names as `n` grows; which specific side (high/low, which ticker) keeps showing the
+elevated naive-baseline gap, since it has shifted between reviews rather than settling on one name;
+and whether today's broad opening-high/afternoon-selloff pattern repeats tomorrow, which would be
+worth a second look if it does.
