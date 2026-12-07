@@ -291,6 +291,7 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 155 | 12/07 9:37am | SELL PUT HOOD 1/8 64P (dip rule: 11.0% below the 10-day high $75.87; premium 6.33% of strike; collateral $6,400; replaces #152) | $4.05 (limit $4.05, 1x) | Pushed, open until 12/10 | pending |
 | 156 | 12/07 9:37am | SELL PUT TSLA 1/8 345P (dip rule: 16.3% below the 10-day high $430.50; premium 4.26% of strike; collateral $34,500; replaces #154) | $14.70 (limit $14.70, 1x) | Pushed, open until 12/10 | pending |
 | 157 | 12/07 9:37am | SELL PUT QQQ 1/8 618P (dip rule: 4.6% below the 10-day high $675.47; premium 2.03% of strike; collateral $61,800) | $12.525 (limit $12.53, 1x) | Pushed, open until 12/10 | pending |
+| 158 | 12/07 9:46am | SELL PUT GOOGL 1/8 275P (dip rule: 4.0% below the 10-day high $301.68; premium 2.30% of strike; collateral $27,500) | $6.325 (limit $6.35, 1x) | Pushed, open until 12/10 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
