@@ -296,8 +296,9 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 160 | 12/07 11:45am | SELL PUT QQQ 1/8 617P (dip rule: 4.8% below the 10-day high $675.47; premium 2.06% of strike; collateral $61,700; replaces #157) | $12.705 (limit $12.71, 1x) | Pushed, open until 12/10 | replaced by #161 (better price) |
 | 161 | 12/07 2:37pm | SELL PUT QQQ 1/8 616P (dip rule: 4.9% below the 10-day high $675.47; premium 2.08% of strike; collateral $61,600; replaces #160) | $12.785 (limit $12.79, 1x) | Pushed, open until 12/10 | expired (condition gone 12/8) |
 | 162 | 12/07 3:37pm | SELL PUT GOOGL 1/8 275P (dip rule: 4.6% below the 10-day high $301.68; premium 2.62% of strike; collateral $27,500; replaces #159, same strike, mid +$0.30) | $7.20 (limit $7.20, 1x) | Pushed, open until 12/10 | pending |
-| 163 | 12/08 9:37am | SELL CALL META 1/8 690C (pop rule: up 5.7% from the 12/3 close $627.51; premium 3.21% of strike; uncovered: existing META shares already cover the open 650C calls) | $22.175 (limit $22.20, 1x) | Pushed, open until 12/11 | pending |
+| 163 | 12/08 9:37am | SELL CALL META 1/8 690C (pop rule: up 5.7% from the 12/3 close $627.51; premium 3.21% of strike; uncovered: existing META shares already cover the open 650C calls) | $22.175 (limit $22.20, 1x) | Pushed, open until 12/11 | replaced by #165 (better price) |
 | 164 | 12/08 9:37am | SELL PUT TSLA 1/8 340P (dip rule: 17.3% below the 10-day high $430.50; premium 3.94% of strike; collateral $34,000; replaces #156) | $13.40 (limit $13.40, 1x) | Pushed, open until 12/11 | pending |
+| 165 | 12/08 9:46am | SELL CALL META 1/8 695C (pop rule: up 6.4% from the 12/3 close $627.51; premium 3.19% of strike; uncovered; replaces #163) | $22.20 (limit $22.20, 1x) | Pushed, open until 12/11 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
