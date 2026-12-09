@@ -5567,3 +5567,14 @@ staying inside a normal band today holds up over the next few sessions or snaps 
 ceiling; whether AMZN's near-chance turn-timing edge persists or recovers; which name keeps drawing
 the "weakest edge" label next, since it has not settled on one across reviews; and whether this
 sandbox's Yahoo block ever lifts.
+
+## 2026-12-09 3:50pm ET - user preference: anticipate, not just report the current price
+
+The user placed GTC $20 sell orders on the TSLA 1/8 330P (mid ~$11.65) and said: "You need to
+anticipate this: we predict not just use current info." From now on, when a resting order or an
+alert sits away from the market, the scan says what it would take to fill: the stock price (and IV)
+at which the option reaches the limit, by today and by the app's next turn date, and whether the
+app's projected turn reaches it. For this order: with IV unchanged, the 330P is worth $20 at TSLA
+~$328 today, ~$323 by 12/17 and ~$318 by 12/24; if IV rises to 60%, ~$335 / ~$328 / ~$322. The
+app's 12/17 low (~$347.61) would put the 330P near $9.50-$12, so the order needs a drop about 6-7%
+below the app's projected low.
