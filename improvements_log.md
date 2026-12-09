@@ -5578,3 +5578,56 @@ app's projected turn reaches it. For this order: with IV unchanged, the 330P is 
 ~$328 today, ~$323 by 12/17 and ~$318 by 12/24; if IV rises to 60%, ~$335 / ~$328 / ~$322. The
 app's 12/17 low (~$347.61) would put the 330P near $9.50-$12, so the order needs a drop about 6-7%
 below the app's projected low.
+
+## 2026-12-09 (Wed, evening) — grade + log only, no code change
+
+**Today's data situation.** Same sandbox restriction as every review this run: `fetch_data.py`
+failed on all 12 tickers and the pre/post-market quotes with a 403 Forbidden tunnel block from
+this sandbox's network proxy. Markets were open today and the dashboard was already current: the
+separate GitHub Actions cloud refresh had pulled and published today's session a few hours before
+this review ran (`data.js` generated 2026-12-09 05:40 PM ET, with today's 12/09 session resolved
+into `daily_extremes.json` for all 12 tickers), so `analyze.py`'s refusal to rebuild on missing
+CSVs ("Incomplete analysis; retaining last published dashboard") cost nothing.
+`coherence_check.py` passed clean for all 12 tickers, `anomaly_audit.py` found zero anomalies, all
+147 Python tests passed, and the full Node/JS suite (`smoke_test.js`, `reliability_test.js`,
+`hilo_refresh_test.js`, `ui_layout_test.js`, `card_page_test.js`, `pin_test.js`,
+`scheduler_test.mjs`) passed clean after a fresh `npm install`.
+
+**Grades reviewed.** Checked the per-ticker `trackRecord`, `timingReview`, and `horizonGrades`
+blocks in `data.js`, the `horizon_scoreboard.json` random-control table, and
+`trades_log.json`/`real_trades.json`. Turn-timing: every one of the 12 names is still formally
+"notAboveChance" (not enough resolved calls yet to call the edge real), but all 12 are currently
+beating their own random-control baseline by a few points - AMZN's edge widened from the thin
++0.9pt flagged last review to +3.8pts (40.4% hit vs 36.6% chance), while META (+1.5pts) and SPCX
+(+1.3pts) are now the thinnest edges of the 12, continuing the pattern where the "weakest edge"
+label keeps moving rather than settling on one name. NVDA's daily-high projection is still running
+hot - the last 10 graded sessions came in 0% to +14% under the actual high (mostly mid-to-high
+single digits), the same pattern flagged in each of the last 7 reviews running back to 12/2 - but
+the full 83-session `calibHigh` ratio is still essentially neutral (0.985) and barely moved,
+because that number is a median over the *entire* graded history, which is deliberately slow to
+react to a short recent stretch; it won't reflect this run unless it persists long enough to shift
+the full-history median itself, so this stays a "watch," not a bug, same conclusion as every prior
+review. HOOD's horizon calibration remains inside a normal band (calibHigh 0.97 / calibLow 1.02),
+holding the improvement noted last time. SPY/VOO continue to show their usual low-volatility
+signature (tiny price error, low hit-within-2/3-day %), not new. No open real-money trades
+(`real_trades.json` unchanged, last closed TSLA 9/11); today's model trade-card snapshot
+(`trades_log.json`, logged 12/09, TSLA spot $353.81) reads ordinary and keeps the probability
+framing. Unlike several recent reviews, the manual options-alert journal (`SPREAD_JOURNAL.md`) was
+actively used today (alerts #169-176, GOOGL/QQQ/TSLA dip-rule entries, replaced repeatedly for
+better prices) - that's live user trading activity from earlier today, not something this review
+touched.
+
+**What changed and why.** No code change. `coherence_check.py`, `anomaly_audit.py`, and the full
+test suite all passed clean, so there was no clear bug to fix. NVDA's hot-high run has now
+persisted well past the 3-day bar, but the mechanism is understood and by design (a full-history
+median calibration that intentionally resists overreacting to a short run), not a defect, and
+hand-tuning it for one ticker's recent regime risks overfitting a system that is working correctly
+for the other 11 names - so it stays a watch item rather than a change. The honesty features
+(hit-rate displays, random-control comparisons, the grading, the coherence gate) are all untouched.
+`tickers.txt` is untouched.
+
+**Watch next:** whether NVDA's daily-high error keeps running hot long enough to actually move the
+full-history calibration ratio away from 0.985, which would be the first real signal that this has
+stopped being a short-term regime effect; whether META's and SPCX's near-chance turn-timing edges
+persist or recover; whether AMZN's recovered edge holds; which name draws the "weakest edge" label
+next; and whether this sandbox's Yahoo block ever lifts.
