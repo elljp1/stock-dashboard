@@ -310,10 +310,13 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 172 | 12/09 2:37pm | SELL PUT TSLA 1/8 335P (dip rule: 18.1% below the 10-day high $430.50; premium 3.60% of strike; collateral $33,500; replaces #164, 340P mid +$0.58) | $12.075 (limit $12.10, 1x) | Pushed, open until 12/14 | replaced by #176 (better price) |
 | 173 | 12/09 3:37pm | SELL PUT QQQ 1/8 618P (dip rule: 4.7% below the 10-day high $675.47; premium 1.89% of strike; collateral $61,800) | $11.655 (limit $11.66, 1x) | Pushed, open until 12/14 | expired (condition gone 12/9 3:45pm) |
 | 174 | 12/09 3:37pm | SELL PUT HOOD 1/8 69P (dip rule: 4.3% below the 10-day high $75.87; premium 5.69% of strike; collateral $6,900, fits Agentic) | $3.925 (limit $3.95, 1x) | Pushed, open until 12/14 | expired (condition gone 12/9 3:45pm) |
-| 175 | 12/09 3:37pm | SELL PUT GOOGL 1/8 265P (dip rule: 7.4% below the 10-day high $301.68; premium 2.37% of strike; collateral $26,500; replaces #171, same strike, mid +$0.38) | $6.275 (limit $6.30, 1x) | Pushed, open until 12/14 | pending |
+| 175 | 12/09 3:37pm | SELL PUT GOOGL 1/8 265P (dip rule: 7.4% below the 10-day high $301.68; premium 2.37% of strike; collateral $26,500; replaces #171, same strike, mid +$0.38) | $6.275 (limit $6.30, 1x) | Pushed, open until 12/14 | replaced by #181 (better price) |
 | 176 | 12/09 3:37pm | SELL PUT TSLA 1/8 330P (dip rule: 19.0% below the 10-day high $430.50; premium 3.53% of strike; collateral $33,000; replaces #172, 335P mid +$1.25; user has $20 GTC orders on this contract) | $11.65 (limit $11.65, 1x) | Pushed, open until 12/14 | pending |
 | 177 | 12/10 9:37am | SELL CALL HOOD 1/8 77C (pop rule: up 7.0% from the 12/7 close $69.09; premium 5.49% of strike; covered by the Individual 700 HOOD) | $4.225 (limit $4.25, 1x) | Pushed, open until 12/15 | replaced by #178 (better price) |
-| 178 | 12/10 9:45am | SELL CALL HOOD 1/8 78C (pop rule: up 8.1% from the 12/7 close $69.09; premium 5.19% of strike; covered by the Individual 700 HOOD; replaces #177, 77C mid +$0.40) | $4.05 (limit $4.05, 1x) | Pushed, open until 12/15 | pending |
+| 178 | 12/10 9:45am | SELL CALL HOOD 1/8 78C (pop rule: up 8.1% from the 12/7 close $69.09; premium 5.19% of strike; covered by the Individual 700 HOOD; replaces #177, 77C mid +$0.40) | $4.05 (limit $4.05, 1x) | Pushed, open until 12/15 | expired (condition gone 12/10 10:37am) |
+| 179 | 12/10 10:37am | SELL PUT HOOD 1/8 68P (dip rule: 6.3% below the 10-day high $75.87; premium 5.33% of strike; collateral $6,800, fits Agentic) | $3.625 (limit $3.65, 1x) | Pushed, open until 12/15 | pending |
+| 180 | 12/10 10:37am | SELL PUT QQQ 1/8 617P (dip rule: 4.7% below the 10-day high $675.47; premium 1.82% of strike; collateral $61,700) | $11.255 (limit $11.26, 1x) | Pushed, open until 12/15 | pending |
+| 181 | 12/10 10:37am | SELL PUT GOOGL 1/8 260P (dip rule: 8.6% below the 10-day high $301.68; premium 2.07% of strike; collateral $26,000; replaces #175, 265P mid +$0.60) | $5.375 (limit $5.40, 1x) | Pushed, open until 12/15 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
