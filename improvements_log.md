@@ -5631,3 +5631,56 @@ full-history calibration ratio away from 0.985, which would be the first real si
 stopped being a short-term regime effect; whether META's and SPCX's near-chance turn-timing edges
 persist or recover; whether AMZN's recovered edge holds; which name draws the "weakest edge" label
 next; and whether this sandbox's Yahoo block ever lifts.
+
+## 2026-12-10 (Thu) — grade + log only, no code change
+
+**Today's data situation.** Same sandbox restriction as every review this run: `fetch_data.py`
+failed on all 12 tickers and the pre/post-market quotes with a 403 Forbidden tunnel block from
+this sandbox's network proxy (now well over a month running - still a fixed property of this
+sandbox, not something worth re-testing). Markets were open today, but the dashboard was already
+current: the separate GitHub Actions cloud refresh had pulled and published today's session a few
+hours before this review ran (`data.js` generated 2026-12-10 05:35 PM ET, with today's 12/10
+session resolved for all 12 tickers), so `analyze.py`'s refusal to rebuild on missing CSVs
+("Incomplete analysis; retaining last published dashboard") cost nothing. `coherence_check.py`
+passed clean for all 12 tickers, `anomaly_audit.py` found zero anomalies, all 147 Python tests
+passed, and the full Node/JS suite (`smoke_test.js`, `reliability_test.js`, `hilo_refresh_test.js`,
+`ui_layout_test.js`, `card_page_test.js`, `pin_test.js`, `scheduler_test.mjs`) passed clean after a
+fresh `npm install`.
+
+**Grades reviewed.** Checked the per-ticker `trackRecord` and `horizonGrades` blocks in `data.js`,
+the `horizon_scoreboard.json` walk-forward random-control table, and `trades_log.json`/
+`real_trades.json`. NVDA's standing watch item (daily-high calls running hot since late November)
+is still present in the cumulative numbers - `trackRecord.priceMedErrPct` is still the highest of
+the 12 names at 26.6%, well above the next-highest (HOOD, 14.7%) - but the day-by-day
+`horizonGrades.daily` list shows the overshoot cooling off over the last two sessions: +14.1%
+(12/4) and +12.8% (12/7) down to +5.4% (12/8) and +4.3% (12/9), the smallest overshoots since
+before Thanksgiving. The separate walk-forward benchmark in `horizon_scoreboard.json` tells a
+consistent story for highs specifically: NVDA is the only one of the 12 names whose median
+high-price error (1.43%) is slightly *worse* than its own naive baseline (1.30%), while its low
+error (1.59% vs 1.66% naive) is fine - the problem really is concentrated on the high side, not
+across the board. The full-history `horizonGrades.calibHigh` ratio (0.985) is still essentially
+neutral, as expected from a slow-reacting median that's designed not to overreact to a few weeks.
+HOOD's elevated price error (14.7%, `priceCalibHigh` 1.15) is unchanged from recent reviews - same
+long-running ceiling, no new movement either way. No open real-money trades (`real_trades.json`
+unchanged, last closed TSLA 9/11); today's model trade-card snapshot (`trades_log.json`, logged
+12/10, TSLA spot $346.99) reads ordinary and keeps the probability-window framing throughout. The
+manual options-alert journal (`SPREAD_JOURNAL.md`) was heavily used today - alerts #177-191,
+HOOD/QQQ/GOOGL/TSLA dip- and pop-rule entries repeatedly replaced for better prices - that's the
+user's own live trading from earlier today, not something this review touches.
+
+**What changed and why.** No code change. `coherence_check.py`, `anomaly_audit.py`, and the full
+test suite all passed clean, so there was no clear bug to fix. NVDA's hot-high run has now
+persisted long enough (well past the 3-day bar) that it keeps getting flagged, but the two most
+recent sessions are the smallest overshoots in weeks, which is the first sign it may be
+self-correcting as the post-drop regime normalizes - hand-tuning the calibration for one ticker
+right as it appears to be settling on its own would risk overfitting a system that is working
+correctly for the other 11 names, so this stays a watch rather than a change, same reasoning as
+every review since the pattern first appeared. The honesty features (hit-rate displays,
+random-control comparisons, the grading, the coherence gate) are all untouched. `tickers.txt` is
+untouched.
+
+**Watch next:** whether NVDA's cooling trend (4-5% overshoots the last two sessions vs. 12-14% the
+week before) continues long enough to pull the full-history calibration ratio, which would be the
+first real evidence the regime has normalized rather than just a quiet couple of days; whether
+HOOD's elevated price-error ceiling (14.7%, calib 1.15) ever breaks; and whether this sandbox's
+Yahoo block ever lifts.
