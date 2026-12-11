@@ -328,7 +328,8 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 190 | 12/10 3:03pm | SELL PUT GOOGL 1/8 260P (dip rule: 10.0% below the 10-day high $301.68; premium 2.66% of strike; collateral $26,000; replaces #187) | $6.925 (limit $6.95, 1x) | Pushed, open until 12/15 | replaced: better price (#193) |
 | 191 | 12/10 4:03pm | SELL PUT QQQ 1/8 607P (dip rule: 6.4% below the 10-day high $675.47; premium 2.14% of strike; collateral $60,700; replaces #189) | $12.96 (limit $12.96, 1x) | Pushed, open until 12/15 | pending |
 | 192 | 12/11 9:32am | SELL PUT HOOD 1/8 65P (dip rule: 10.6% below the 10-day high $75.87; premium 6.27% of strike; collateral $6,500; replaces #185) | $4.075 (limit $4.10, 1x) | Pushed, open until 12/16 | pending |
-| 193 | 12/11 9:32am | SELL PUT GOOGL 1/8 255P (dip rule: 11.0% below the 10-day high $301.68; premium 2.45% of strike; collateral $25,500; replaces #190) | $6.25 (limit $6.25, 1x) | Pushed, open until 12/16 | pending |
+| 193 | 12/11 9:32am | SELL PUT GOOGL 1/8 255P (dip rule: 11.0% below the 10-day high $301.68; premium 2.45% of strike; collateral $25,500; replaces #190) | $6.25 (limit $6.25, 1x) | Pushed, open until 12/16 | replaced: better price (#194) |
+| 194 | 12/11 9:45am | SELL PUT GOOGL 1/8 250P (dip rule: 12.1% below the 10-day high $301.68; premium 2.22% of strike; collateral $25,000; replaces #193) | $5.55 (limit $5.55, 1x) | Pushed, open until 12/16 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
