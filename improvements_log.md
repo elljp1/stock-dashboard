@@ -5684,3 +5684,59 @@ week before) continues long enough to pull the full-history calibration ratio, w
 first real evidence the regime has normalized rather than just a quiet couple of days; whether
 HOOD's elevated price-error ceiling (14.7%, calib 1.15) ever breaks; and whether this sandbox's
 Yahoo block ever lifts.
+
+## 2026-12-11 (Fri, evening) — grade + log only, no code change
+
+**Today's data situation.** Same sandbox restriction as every review this run: `fetch_data.py`
+failed on all 12 tickers and the pre/post-market quotes with a 403 Forbidden tunnel block from
+this sandbox's network proxy (now well over a month running). Markets were open today, and the
+dashboard was already current: the separate GitHub Actions cloud refresh had pulled and published
+today's session a few hours before this review ran (`data.js` generated 2026-12-11 05:35 PM ET,
+with today's 12/11 session resolved into `daily_extremes.json` for all 12 tickers), so
+`analyze.py`'s refusal to rebuild on missing CSVs ("Incomplete analysis; retaining last published
+dashboard") cost nothing. `coherence_check.py` passed clean for all 12 tickers, `anomaly_audit.py`
+found zero anomalies, all 147 Python tests passed, and the full Node/JS suite (`smoke_test.js`,
+`reliability_test.js`, `hilo_refresh_test.js`, `ui_layout_test.js`, `card_page_test.js`,
+`pin_test.js`, `scheduler_test.mjs`) passed clean after a fresh `npm install`.
+
+**Grades reviewed.** Checked the per-ticker `trackRecord` and `horizonGrades` blocks in `data.js`,
+the `horizon_scoreboard.json` walk-forward random-control table, `timingReview` turn-timing stats,
+and `trades_log.json`/`real_trades.json`. NVDA's standing watch item (daily-high calls running hot
+since late November) continues to cool on the day-by-day numbers: the last two graded sessions
+came in at +4.3% (12/9) and +5.4% (12/10), still in the same small-overshoot band as the two
+sessions before that, well down from the +12-14% readings in late November/early December.
+`trackRecord.priceMedErrPct` for NVDA (26.6%, cumulative) and `horizonGrades.calibHigh` (0.984,
+essentially unchanged from 0.985) both continue to move slowly as expected from medians over full
+history. Separately, the `horizon_scoreboard.json` walk-forward table now shows NVDA's median
+daily-high error at 1.93% vs. a 1.29% naive baseline (a 0.64-point gap) and median daily-low error
+at 2.2% vs. 1.66% naive (0.54-point gap, now also worse than naive) - both gaps roughly 4-5x wider
+than the 0.13-point/favorable readings noted in yesterday's review. This is a new divergence
+between the slow-moving cumulative numbers (still saying "cooling") and this specific walk-forward
+benchmark (saying "worse"), but it's only shown up once so far against the 3+ day bar for a code
+change, and this benchmark is a train/test split that can move on its own from refresh to refresh
+- so today this is logged as a new watch item, not acted on. HOOD's elevated price error (14.7%
+cumulative, calib 1.15) is unchanged - same long-running ceiling. Turn-timing: all 12 names remain
+formally "notAboveChance," with META (+1.2pts hit rate over its random-control baseline) and SPCX
+(+1.8pts) the thinnest edges today, continuing the pattern where the weakest-edge label keeps
+moving among the same handful of names (TSLA and GOOGL have the widest edges today, +6.8 and +7.4
+points). No open real-money trades (`real_trades.json` unchanged, last closed TSLA 9/11); today's
+model trade-card snapshot (`trades_log.json`, logged 12/11, TSLA spot $349.62) reads ordinary and
+keeps the probability-window framing throughout. The manual options-alert journal
+(`SPREAD_JOURNAL.md`) was used again today (alerts #192-194, HOOD/GOOGL dip-rule entries) - that's
+the user's own live trading, not something this review touches.
+
+**What changed and why.** No code change. `coherence_check.py`, `anomaly_audit.py`, and the full
+test suite all passed clean, so there was no clear bug to fix. The new NVDA walk-forward
+divergence noted above is the most notable thing seen today, but it is a single day's reading
+against a benchmark this reviewer hasn't tracked closely before, not yet a confirmed 3+ day
+pattern - acting on one day's number from a metric with normal day-to-day noise would risk
+overfitting a system that otherwise passed every honesty and consistency check. The honesty
+features (hit-rate displays, random-control comparisons, the grading, the coherence gate) are all
+untouched. `tickers.txt` is untouched.
+
+**Watch next:** whether the new NVDA `horizon_scoreboard.json` divergence (median daily-high/low
+errors both now worse than naive, a reversal from a few days ago) persists for a couple more
+sessions, which would make it the real signal rather than noise; whether NVDA's day-by-day cooling
+trend in `horizonGrades.daily` keeps holding; whether HOOD's elevated price-error ceiling (14.7%,
+calib 1.15) ever breaks; whether META's and SPCX's thin turn-timing edges persist or recover; and
+whether this sandbox's Yahoo block ever lifts.
