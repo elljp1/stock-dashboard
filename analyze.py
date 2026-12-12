@@ -1798,6 +1798,13 @@ def analyze(tkr):
             _hcal_hi_ratios.append(act[0] / ph_)
         if pl_:
             _hcal_lo_ratios.append(act[1] / pl_)
+    # Window to the most recent 40 graded sessions rather than the whole
+    # history: a full-history median takes months to react when a ticker's
+    # volatility regime shifts (e.g. NVDA ran 7 of 8 sessions through
+    # 2026-12-10 with the predicted high 4-14% above the actual high while
+    # the all-time median calibration barely moved).
+    _hcal_hi_ratios = _hcal_hi_ratios[-40:]
+    _hcal_lo_ratios = _hcal_lo_ratios[-40:]
     if len(_hcal_hi_ratios) >= 8:
         cal_dhi = float(np.clip(np.median(_hcal_hi_ratios), 0.85, 1.15))
     if len(_hcal_lo_ratios) >= 8:

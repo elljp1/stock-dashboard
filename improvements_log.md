@@ -5740,3 +5740,48 @@ sessions, which would make it the real signal rather than noise; whether NVDA's 
 trend in `horizonGrades.daily` keeps holding; whether HOOD's elevated price-error ceiling (14.7%,
 calib 1.15) ever breaks; whether META's and SPCX's thin turn-timing edges persist or recover; and
 whether this sandbox's Yahoo block ever lifts.
+
+## 2026-12-12 (Sat) — one code change: NVDA's day-ahead calibration now uses a recent window, not all-time history
+
+**Today's data situation.** Markets closed (Saturday), so no new session to grade. Same sandbox
+restriction as every review this run: `fetch_data.py` failed on all 12 tickers and the pre/post
+quotes with a 403 Forbidden from this sandbox's network proxy to Yahoo - this has not once worked
+in this sandbox across more than three weeks of daily checks. With no fresh CSVs, `analyze.py`
+correctly refused to rebuild and nothing was overwritten; the live dashboard stays as published
+from Friday 12/11's close. `coherence_check.py` passed clean on the existing `data.js` for all 12
+tickers.
+
+**Grades reviewed, and the fix.** This is the NVDA daily-high overshoot that's been on the watch
+list since 12/4: the model's day-ahead high forecast has been too high on 7 of the last 8 graded
+sessions (11/27 through 12/10), including +14.1%, +12.8%, and still +4-5% on the most recent days -
+never once under-calling. Digging into why the engine's own self-correction (`horizonGrades.
+calibHigh`) hasn't fixed this: that calibration factor is a median taken over NVDA's *entire*
+graded history (currently 86 sessions back to July), so a volatility regime from months ago still
+weighs as heavily as last week. Computing the same median over just the most recent 40 sessions
+instead gives 0.972 vs. the full-history 0.984 for NVDA's high side - a real, meaningfully tighter
+correction - while leaving well-behaved tickers like SPY, QQQ, and GC=F almost unchanged (checked
+all 12 tickers' full-history vs. 40-session medians before deciding this was safe). So today's one
+change: `analyze.py`'s day-ahead calibration now takes its median over the most recent 40 graded
+sessions rather than the ticker's whole history, so a real regime shift (like NVDA's) corrects in
+weeks instead of months. The minimum-sample gate (8) and the clip bounds (0.85-1.15) are unchanged,
+and this only adjusts the predicted price going into tomorrow's forecast - the measured
+`horizonGrades` numbers shown on the page still report the true, unadjusted gap between what was
+predicted and what happened, so the honesty display is untouched. Other open watch items (GOOGL's
+high-side and AMZN's low-side naive-baseline gaps, HOOD's ~1.15 calibration ceiling, META/SPCX's
+thin turn-timing edges) are all unchanged today and not acted on.
+
+**Validation note.** Because Yahoo is blocked from this sandbox, there's no fresh CSV data here to
+run `analyze.py` end-to-end today. The change was checked by (1) a syntax compile, (2) recomputing
+the exact ratio-and-median logic directly against the real `horizons_log.json`/
+`daily_extremes.json` ledgers for all 12 tickers to confirm the new window tightens NVDA's (and
+HOOD's and AMZN's) calibration without destabilizing the stable tickers, and (3) the existing
+`test_horizon_ledger.py` suite, which still passes. It has not yet been exercised inside a full
+`analyze.py` run with live data. The next scheduled cloud refresh (real network access, 3x on
+weekdays) will run `analyze.py`, `coherence_check.py`, and the full test suite against this change
+before publishing anything - if anything is wrong, that gate holds last night's dashboard and
+nothing ships, which this review will see tomorrow. `tickers.txt` is untouched.
+
+**Watch next:** whether NVDA's `calibHigh` drops as expected on the next real refresh and whether
+the daily overshoot actually narrows over the following sessions; that the next cloud refresh's
+own test suite and coherence check pass clean with this change in place; the still-open
+GOOGL/AMZN/HOOD/META/SPCX watch items above; and whether this sandbox's Yahoo block ever lifts.
