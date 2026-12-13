@@ -5785,3 +5785,47 @@ nothing ships, which this review will see tomorrow. `tickers.txt` is untouched.
 the daily overshoot actually narrows over the following sessions; that the next cloud refresh's
 own test suite and coherence check pass clean with this change in place; the still-open
 GOOGL/AMZN/HOOD/META/SPCX watch items above; and whether this sandbox's Yahoo block ever lifts.
+
+## 2026-12-13 (Sun) — no change warranted, grades logged
+
+**Today's data situation.** Markets were closed both yesterday and today, so there is no new
+session to grade. `fetch_data.py` again failed on all 12 tickers and the pre/post quotes with the
+same 403 Forbidden from this sandbox's network proxy to Yahoo - unchanged after 3+ weeks, so this
+is confirmed as a standing sandbox limitation, not a one-off. Since there were no fresh CSVs,
+`analyze.py` correctly refused to rebuild rather than overwrite anything, so nothing was touched;
+the live dashboard stays exactly as published from the real cloud refresh Saturday evening
+(generated 2026-12-12 23:11 UTC, reflecting Friday 12/11's close). `coherence_check.py`,
+`anomaly_audit.py`, and the full test suite (147 passed) all ran clean against that published
+state.
+
+**Checking in on yesterday's fix.** Yesterday's change (NVDA's day-ahead high/low calibration now
+averaging the last 40 graded sessions instead of full history) went out through the real Saturday
+refresh and is confirmed live: NVDA's `horizonGrades.calibHigh` now reads 0.972, exactly the
+tightened value calculated by hand yesterday (down from 0.984 full-history). There's no fresh
+graded session yet to show whether the daily high-overshoot actually narrows, since no new trading
+day has happened since the fix landed - that's the first real test, and it has to wait for Monday.
+
+**Grades reviewed.** No new predictions matured since 12/11, so the headline numbers are unchanged
+from yesterday: turn-timing sits at 34.6% hit rate vs. 27.8% random-control chance across 52 graded
+calls, still formally "notAboveChance" (the measured lower bound, 23.2%, still dips under the
+chance line). Method-family breakdown: Gann continues to lead at 72.7% over 11 scored calls,
+Astro/vibration next at roughly mid-40s, Hurst/rhythm and Fibonacci both still the weakest around
+31-33%. This Gann-over-rhythm gap has now shown up on several consecutive reviews, but Gann's
+sample size (11) is still below the system's own 20-call significance bar, so it stays a watch
+item rather than a weighting change. NVDA's walk-forward divergence noted yesterday (median
+daily-high/low errors worse than the naive baseline) is also unchanged, still just the one reading
+pending a fresh session. HOOD's elevated price-error ceiling (14.7%, calib ~1.15 territory) is
+unchanged. No open real-money trades (`real_trades.json` unchanged, last closed TSLA 9/11); the
+manual options journal (`SPREAD_JOURNAL.md`) shows the user's own GOOGL/HOOD/QQQ dip-rule entries
+through #194 (12/11) - that's live trading on the user's side, not something this review touches.
+
+**What changed and why.** No code change. Today's own checks (coherence, anomaly audit, full test
+suite) all passed clean, there was no new data to grade against, and yesterday's fix is already
+confirmed live - there's nothing to add on top of it with zero new evidence. The honesty features
+(hit-rate displays, random-control comparisons, grading, coherence gate) are all untouched.
+`tickers.txt` is untouched.
+
+**Watch next:** whether Monday's first new graded session shows NVDA's daily high-overshoot
+narrowing now that `calibHigh` has moved to 0.972; whether the Gann-vs-rhythm hit-rate gap holds
+once Gann's sample size clears the 20-call significance bar; the still-open AMZN/HOOD/META/SPCX
+items; and whether this sandbox's Yahoo block ever lifts (it has not, across every review so far).
