@@ -335,7 +335,9 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 197 | 12/14 10:32am | SELL PUT QQQ 1/15 620P (dip rule: 4.1% below the 10-day high $675.47; premium 1.69% of strike; collateral $62,000) | $10.505 (limit $10.51, 1x) | Pushed, open until 12/17 | replaced: better price (#198) |
 | 198 | 12/14 11:45am | SELL PUT QQQ 1/15 615P (dip rule: 5.0% below the 10-day high $675.47; premium 1.82% of strike; collateral $61,500; replaces #197) | $11.185 (limit $11.19, 1x) | Pushed, open until 12/17 | replaced: better price (#199) |
 | 199 | 12/14 12:15pm | SELL PUT QQQ 1/15 610P (dip rule: 5.5% below the 10-day high $675.47; premium 1.81% of strike; collateral $61,000; replaces #198) | $11.035 (limit $11.04, 1x) | Pushed, open until 12/17 | replaced: better price (#200) |
-| 200 | 12/14 3:32pm | SELL PUT QQQ 1/15 610P (dip rule: 5.8% below the 10-day high $675.47; premium 1.89% of strike; collateral $61,000; replaces #199) | $11.525 (limit $11.53, 1x) | Pushed, open until 12/17 | pending |
+| 200 | 12/14 3:32pm | SELL PUT QQQ 1/15 610P (dip rule: 5.8% below the 10-day high $675.47; premium 1.89% of strike; collateral $61,000; replaces #199) | $11.525 (limit $11.53, 1x) | Pushed, open until 12/17 | replaced: better price (#202) |
+| 201 | 12/14 4:03pm | SELL PUT META 1/15 630P (dip rule: 4.2% below the 10-day high $688.00; premium 3.11% of strike; collateral $63,000) | $19.575 (limit $19.60, 1x) | Pushed, open until 12/17 | pending |
+| 202 | 12/14 4:03pm | SELL PUT QQQ 1/15 605P (dip rule: 6.5% below the 10-day high $675.47; premium 1.94% of strike; collateral $60,500; replaces #200) | $11.75 (limit $11.75, 1x) | Pushed, open until 12/17 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
