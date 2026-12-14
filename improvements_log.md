@@ -5829,3 +5829,60 @@ confirmed live - there's nothing to add on top of it with zero new evidence. The
 narrowing now that `calibHigh` has moved to 0.972; whether the Gann-vs-rhythm hit-rate gap holds
 once Gann's sample size clears the 20-call significance bar; the still-open AMZN/HOOD/META/SPCX
 items; and whether this sandbox's Yahoo block ever lifts (it has not, across every review so far).
+
+## 2026-12-14 (Mon) — no change warranted, grades logged; one correction to yesterday's timeline
+
+**Today's data situation.** Same sandbox restriction as every prior review: `fetch_data.py` failed
+on all 12 tickers and the pre/post quotes with a 403 Forbidden from this sandbox's network proxy to
+Yahoo, so `analyze.py` correctly refused to rebuild here. That's fine, because the separate cloud
+refresh (the one with real network access, documented in `.github/workflows/refresh.yml` and the
+intraday scheduler) ran many times through today's session and kept the live dashboard fully
+current - `data.js` is generated as of 2026-12-14 5:35 PM ET, with today's real printed high/low
+already in (TSLA $349.03-$370.55, etc.). `coherence_check.py` passed clean for all 12 tickers, the
+full test suite passed (147 passed, 14 subtests), and `anomaly_audit.py` found no anomalies in the
+chain, levels, horizons, or trade cards.
+
+**Grades reviewed.** Turn-timing (the dated-pivot forecasts) remains "notAboveChance" for every one
+of the 12 tickers - the measured hit rate's lower confidence bound still dips under the random-
+control chance rate for each name (e.g. TSLA 34.6% vs. 27.8% chance, n=52; HOOD 24.2% vs. 20.7%,
+n=62; this is unchanged from recent reviews since no new predictions matured over the weekend).
+Day-ahead price calibration: HOOD's calibration (`calibHigh` 0.965, `calibLow` 1.014) is no longer
+near the 1.15 ceiling flagged in earlier reviews - that watch item looks resolved on its own as more
+sessions have graded in. GOOGL, META, and SPCX's calibration factors are all within a tight
+0.98-1.02 band too, nothing flagged.
+
+**Correcting yesterday's "first real test" timeline for the NVDA fix.** Checked this carefully today
+because it's easy to get wrong: Saturday's change (NVDA day-ahead `calibHigh`/`calibLow` now a
+40-session rolling median instead of full history) only affects predictions *logged* on or after
+12/12. Today's newly-graded session (Monday 12/14, the first trading day since the fix landed) was
+*predicted* on Friday 12/11 - before the fix existed - so grading it tells us nothing about whether
+the fix works: as expected under the old, looser calibration, NVDA's high still overshot (predicted
+$137.05 vs. actual $129.67, +5.7%) and the low still undershot (predicted $118.42 vs. actual
+$123.54, -4.1%), right in line with the pre-fix pattern. The actual first test is Tuesday 12/15's
+prediction (the first one made under the new 0.972/1.011 calibration), which won't grade until
+Wednesday 12/16. Yesterday's log entry said "Monday" was the first test; that was off by one
+trading day, since the fix's effective date and the grading lag weren't both accounted for. Nothing
+else about the fix or its validation changes.
+
+**Trade cards and real money.** `real_trades.json` is unchanged (last fully-closed trade TSLA 9/11)
+- no new real positions. Today's model trade-card snapshot (`trades_log.json`, logged 12/14, TSLA
+spot $362.51) reads ordinary and keeps the probability-window framing throughout ("projected low",
+not a guarantee). The manual options-alert journal (`SPREAD_JOURNAL.md`) saw heavy activity today
+(alerts #195-202, QQQ/META dip-and-pop-rule entries, mostly replaced-for-better-price or still
+pending) - that's the user's own live trading on their own judgment, not something this review
+touches or grades.
+
+**What changed and why.** No code change. Every automated check (coherence, full test suite,
+anomaly audit) passed clean, no new resolved predictions matured since Friday to reveal a fresh
+pattern, and the one correction above is to this log's own narrative, not to the engine. The honesty
+features (hit-rate displays, random-control comparisons, grading, coherence gate) are all untouched.
+`tickers.txt` is untouched.
+
+**Watch next:** Tuesday 12/15's NVDA prediction (the first one made under the tightened
+calibration) and its Wednesday 12/16 grade - that's the real test, not today's. Also: whether the
+Gann-vs-rhythm method-family gap noted in recent logs holds up under a full re-check (a quick
+cross-ticker aggregate run today gave noticeably different numbers than the per-ticker figures
+quoted in past entries, which suggests those past figures may have been scoped to one ticker or a
+narrower recent window rather than compared like-for-like across tickers - worth reconciling before
+treating that gap as a real, actionable edge); the still-open AMZN/SPCX thin-edge items; and whether
+this sandbox's Yahoo block ever lifts (it has not, across every review so far).
