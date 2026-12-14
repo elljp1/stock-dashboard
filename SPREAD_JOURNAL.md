@@ -333,7 +333,8 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 195 | 12/14 9:32am | SELL CALL META 1/15 715C (pop rule: 5.4% above the 12/9 close $651.17; premium 3.19% of strike; uncovered: META shares already cover the 650C) | $22.825 (limit $22.85, 1x) | Pushed, open until 12/17 | replaced: better price (#196) |
 | 196 | 12/14 9:45am | SELL CALL META 1/15 720C (pop rule: 5.8% above the 12/9 close $651.17; premium 2.98% of strike; uncovered; replaces #195) | $21.475 (limit $21.50, 1x) | Pushed, open until 12/17 | expired: condition gone (12/14) |
 | 197 | 12/14 10:32am | SELL PUT QQQ 1/15 620P (dip rule: 4.1% below the 10-day high $675.47; premium 1.69% of strike; collateral $62,000) | $10.505 (limit $10.51, 1x) | Pushed, open until 12/17 | replaced: better price (#198) |
-| 198 | 12/14 11:45am | SELL PUT QQQ 1/15 615P (dip rule: 5.0% below the 10-day high $675.47; premium 1.82% of strike; collateral $61,500; replaces #197) | $11.185 (limit $11.19, 1x) | Pushed, open until 12/17 | pending |
+| 198 | 12/14 11:45am | SELL PUT QQQ 1/15 615P (dip rule: 5.0% below the 10-day high $675.47; premium 1.82% of strike; collateral $61,500; replaces #197) | $11.185 (limit $11.19, 1x) | Pushed, open until 12/17 | replaced: better price (#199) |
+| 199 | 12/14 12:15pm | SELL PUT QQQ 1/15 610P (dip rule: 5.5% below the 10-day high $675.47; premium 1.81% of strike; collateral $61,000; replaces #198) | $11.035 (limit $11.04, 1x) | Pushed, open until 12/17 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
