@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-15T19:34:27+00:00",
+ "generatedAt": "2026-12-15T20:08:31+00:00",
  "model": "hilo-2",
  "targetSession": "2026-12-15",
  "kind": "intraday",
@@ -101,102 +101,102 @@
     "v": 1
    },
    "intraday": {
-    "anchor": 366.09,
+    "target": "final full-session high and low of 2026-12-15, including bars already traded",
+    "anchor": 367.3,
     "anchorKind": "last completed bar close",
-    "checkpoint": 18,
-    "dataCutoff": "2026-12-15T14:00:00-05:00",
+    "observed": {
+     "high": 379.0199890136719,
+     "highTime": "09:30",
+     "low": 365.6499938964844,
+     "lowTime": "13:30",
+     "bars": 22
+    },
+    "history": {
+     "n": 59,
+     "from": "2026-09-21",
+     "to": "2026-12-14"
+    },
     "high": {
-     "hi": 379.02,
-     "lo": 379.02,
-     "pAlreadySet": 1.0,
-     "pBar": 1.0,
      "price": 379.02,
+     "lo": 379.02,
+     "hi": 379.02,
      "time": "09:30",
-     "timeBasis": "order-assigned",
+     "pBar": 1.0,
      "topBins": [
       {
-       "p": 1.0,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 1.0
       }
      ],
      "window": {
       "centre": "09:30",
-      "p30": 1.0,
-      "p60": 1.0
-     }
+      "p60": 1.0,
+      "p30": 1.0
+     },
+     "pAlreadySet": 1.0,
+     "timeBasis": "order-assigned"
     },
-    "history": {
-     "from": "2026-09-21",
-     "n": 59,
-     "to": "2026-12-14"
-    },
-    "id": "82013e7d901d8a02",
-    "issuedAt": "2026-12-15T19:08:15+00:00",
-    "kind": "intraday",
-    "lagMin": 8.2,
-    "lastBar": "2026-12-15 13:45",
-    "late": false,
     "low": {
+     "price": 365.65,
+     "lo": 364.01,
      "hi": 365.65,
-     "lo": 361.64,
-     "pAlreadySet": 0.119,
-     "pBar": 0.322,
-     "price": 364.45,
-     "time": "15:45",
-     "timeBasis": "order-assigned",
+     "time": "13:30",
+     "pBar": 0.542,
      "topBins": [
       {
-       "p": 0.322,
-       "time": "15:45"
+       "time": "13:30",
+       "p": 0.542
       },
       {
-       "p": 0.119,
-       "time": "13:30"
+       "time": "15:45",
+       "p": 0.356
       },
       {
-       "p": 0.102,
-       "time": "14:00"
+       "time": "15:30",
+       "p": 0.085
       }
      ],
      "window": {
-      "centre": "15:00",
-      "p30": 0.407,
-      "p60": 0.881
-     }
+      "centre": "14:30",
+      "p60": 0.644,
+      "p30": 0.0
+     },
+     "pAlreadySet": 0.542,
+     "timeBasis": "order-assigned"
     },
-    "model": "hilo-2",
-    "observed": {
-     "bars": 18,
-     "high": 379.0199890136719,
-     "highTime": "09:30",
-     "low": 365.6499938964844,
-     "lowTime": "13:30"
-    },
-    "prevHash": "3f13715b5cd0d7c640371656296dfa8726c00474cdc0641d41419516026b0d31",
-    "session": "2026-12-15",
-    "target": "final full-session high and low of 2026-12-15, including bars already traded",
-    "ticker": "TSLA",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 1.0,
+      "time": "09:30",
       "pBar": 1.0,
-      "time": "09:30"
+      "p60": 1.0
      },
      "late": {
-      "p60": 0.627,
-      "pBar": 0.322,
-      "time": "15:45"
+      "time": "13:30",
+      "pBar": 0.542,
+      "p60": 0.542
      },
-     "n": 59,
+     "pPair": 0.542,
      "pHighFirst": 1.0,
-     "pPair": 0.322,
      "pPairHighFirst": 1.0,
      "pSameBar": 0.0,
-     "resolved": true
+     "consistent": true,
+     "resolved": true,
+     "n": 59,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "dataCutoff": "2026-12-15T15:00:00-05:00",
+    "lastBar": "2026-12-15 14:45",
+    "checkpoint": 22,
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "TSLA",
+    "session": "2026-12-15",
+    "kind": "intraday",
+    "issuedAt": "2026-12-15T20:08:31+00:00",
+    "lagMin": 8.5,
+    "late": false,
+    "prevHash": "cff47f40f10545214c614e3b68f3da496f242426c7175dd4fbd7d702499f14ad",
+    "id": "96125171298e1648"
    }
   },
   "HOOD": {
@@ -295,102 +295,102 @@
     "v": 1
    },
    "intraday": {
-    "anchor": 64.52,
+    "target": "final full-session high and low of 2026-12-15, including bars already traded",
+    "anchor": 64.34,
     "anchorKind": "last completed bar close",
-    "checkpoint": 18,
-    "dataCutoff": "2026-12-15T14:00:00-05:00",
+    "observed": {
+     "high": 67.86000061035156,
+     "highTime": "09:30",
+     "low": 64.0999984741211,
+     "lowTime": "12:30",
+     "bars": 22
+    },
+    "history": {
+     "n": 59,
+     "from": "2026-09-21",
+     "to": "2026-12-14"
+    },
     "high": {
-     "hi": 67.86,
-     "lo": 67.86,
-     "pAlreadySet": 1.0,
-     "pBar": 1.0,
      "price": 67.86,
+     "lo": 67.86,
+     "hi": 67.86,
      "time": "09:30",
-     "timeBasis": "order-assigned",
+     "pBar": 1.0,
      "topBins": [
       {
-       "p": 1.0,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 1.0
       }
      ],
      "window": {
       "centre": "09:30",
-      "p30": 1.0,
-      "p60": 1.0
-     }
+      "p60": 1.0,
+      "p30": 1.0
+     },
+     "pAlreadySet": 1.0,
+     "timeBasis": "order-assigned"
     },
-    "history": {
-     "from": "2026-09-21",
-     "n": 59,
-     "to": "2026-12-14"
-    },
-    "id": "51480c3baf79cbc0",
-    "issuedAt": "2026-12-15T19:08:15+00:00",
-    "kind": "intraday",
-    "lagMin": 8.2,
-    "lastBar": "2026-12-15 13:45",
-    "late": false,
     "low": {
+     "price": 63.93,
+     "lo": 63.41,
      "hi": 64.1,
-     "lo": 63.26,
-     "pAlreadySet": 0.356,
-     "pBar": 0.356,
-     "price": 63.99,
      "time": "12:30",
-     "timeBasis": "order-assigned",
+     "pBar": 0.39,
      "topBins": [
       {
-       "p": 0.356,
-       "time": "12:30"
+       "time": "12:30",
+       "p": 0.39
       },
       {
-       "p": 0.356,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.339
       },
       {
-       "p": 0.085,
-       "time": "15:30"
+       "time": "15:30",
+       "p": 0.186
       }
      ],
      "window": {
-      "centre": "14:45",
-      "p30": 0.153,
-      "p60": 0.644
-     }
+      "centre": "15:30",
+      "p60": 0.61,
+      "p30": 0.61
+     },
+     "pAlreadySet": 0.39,
+     "timeBasis": "order-assigned"
     },
-    "model": "hilo-2",
-    "observed": {
-     "bars": 18,
-     "high": 67.86000061035156,
-     "highTime": "09:30",
-     "low": 64.0999984741211,
-     "lowTime": "12:30"
-    },
-    "prevHash": "cba854e09b1bfa2093c1e266832e2abbdbb191ae1f55cf140c25b5aa01efb283",
-    "session": "2026-12-15",
-    "target": "final full-session high and low of 2026-12-15, including bars already traded",
-    "ticker": "HOOD",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 1.0,
+      "time": "09:30",
       "pBar": 1.0,
-      "time": "09:30"
+      "p60": 1.0
      },
      "late": {
-      "p60": 0.356,
-      "pBar": 0.356,
-      "time": "12:30"
+      "time": "12:30",
+      "pBar": 0.39,
+      "p60": 0.39
      },
-     "n": 59,
+     "pPair": 0.39,
      "pHighFirst": 1.0,
-     "pPair": 0.356,
      "pPairHighFirst": 1.0,
      "pSameBar": 0.0,
-     "resolved": true
+     "consistent": true,
+     "resolved": true,
+     "n": 59,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "dataCutoff": "2026-12-15T15:00:00-05:00",
+    "lastBar": "2026-12-15 14:45",
+    "checkpoint": 22,
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "HOOD",
+    "session": "2026-12-15",
+    "kind": "intraday",
+    "issuedAt": "2026-12-15T20:08:31+00:00",
+    "lagMin": 8.5,
+    "late": false,
+    "prevHash": "ad1ef0167303295ebb6fe28e444fdee95f8ee8be8cc0d0ba724c31126e2b6855",
+    "id": "f3d4cdd0db019c73"
    }
   },
   "QQQ": {
@@ -489,102 +489,102 @@
     "v": 1
    },
    "intraday": {
-    "anchor": 630.28,
+    "target": "final full-session high and low of 2026-12-15, including bars already traded",
+    "anchor": 631.83,
     "anchorKind": "last completed bar close",
-    "checkpoint": 18,
-    "dataCutoff": "2026-12-15T14:00:00-05:00",
+    "observed": {
+     "high": 639.22998046875,
+     "highTime": "09:30",
+     "low": 629.6799926757812,
+     "lowTime": "13:45",
+     "bars": 22
+    },
+    "history": {
+     "n": 59,
+     "from": "2026-09-21",
+     "to": "2026-12-14"
+    },
     "high": {
-     "hi": 639.23,
-     "lo": 639.23,
-     "pAlreadySet": 1.0,
-     "pBar": 1.0,
      "price": 639.23,
+     "lo": 639.23,
+     "hi": 639.23,
      "time": "09:30",
-     "timeBasis": "order-assigned",
+     "pBar": 1.0,
      "topBins": [
       {
-       "p": 1.0,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 1.0
       }
      ],
      "window": {
       "centre": "09:30",
-      "p30": 1.0,
-      "p60": 1.0
-     }
+      "p60": 1.0,
+      "p30": 1.0
+     },
+     "pAlreadySet": 1.0,
+     "timeBasis": "order-assigned"
     },
-    "history": {
-     "from": "2026-09-21",
-     "n": 59,
-     "to": "2026-12-14"
-    },
-    "id": "820b36110ccd1cbb",
-    "issuedAt": "2026-12-15T19:08:15+00:00",
-    "kind": "intraday",
-    "lagMin": 8.2,
-    "lastBar": "2026-12-15 13:45",
-    "late": false,
     "low": {
+     "price": 629.68,
+     "lo": 628.48,
      "hi": 629.68,
-     "lo": 625.41,
-     "pAlreadySet": 0.169,
-     "pBar": 0.288,
-     "price": 628.58,
-     "time": "15:45",
-     "timeBasis": "order-assigned",
+     "time": "13:45",
+     "pBar": 0.746,
      "topBins": [
       {
-       "p": 0.288,
-       "time": "15:45"
+       "time": "13:45",
+       "p": 0.746
       },
       {
-       "p": 0.169,
-       "time": "13:45"
+       "time": "15:45",
+       "p": 0.169
       },
       {
-       "p": 0.119,
-       "time": "14:45"
+       "time": "15:15",
+       "p": 0.034
       }
      ],
      "window": {
       "centre": "14:45",
-      "p30": 0.39,
-      "p60": 1.0
-     }
-    },
-    "model": "hilo-2",
-    "observed": {
-     "bars": 18,
-     "high": 639.22998046875,
-     "highTime": "09:30",
-     "low": 629.6799926757812,
-     "lowTime": "13:45"
-    },
-    "prevHash": "e4e02948ac44bf07fd02449944df9f75e0bcd04a82112330469ebfb36fe80042",
-    "session": "2026-12-15",
-    "target": "final full-session high and low of 2026-12-15, including bars already traded",
-    "ticker": "QQQ",
-    "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
-     "early": {
       "p60": 1.0,
+      "p30": 0.051
+     },
+     "pAlreadySet": 0.746,
+     "timeBasis": "order-assigned"
+    },
+    "timing": {
+     "early": {
+      "time": "09:30",
       "pBar": 1.0,
-      "time": "09:30"
+      "p60": 1.0
      },
      "late": {
-      "p60": 0.661,
-      "pBar": 0.288,
-      "time": "15:45"
+      "time": "13:45",
+      "pBar": 0.746,
+      "p60": 0.746
      },
-     "n": 59,
+     "pPair": 0.746,
      "pHighFirst": 1.0,
-     "pPair": 0.288,
      "pPairHighFirst": 1.0,
      "pSameBar": 0.0,
-     "resolved": true
+     "consistent": true,
+     "resolved": true,
+     "n": 59,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "dataCutoff": "2026-12-15T15:00:00-05:00",
+    "lastBar": "2026-12-15 14:45",
+    "checkpoint": 22,
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "QQQ",
+    "session": "2026-12-15",
+    "kind": "intraday",
+    "issuedAt": "2026-12-15T20:08:31+00:00",
+    "lagMin": 8.5,
+    "late": false,
+    "prevHash": "25cb6de960e8284d5a5584e8d646aa116c640dacefe6bd7d2a01e34a7ee87f57",
+    "id": "72756c0db99192f4"
    }
   },
   "JPM": {
@@ -683,102 +683,106 @@
     "v": 1
    },
    "intraday": {
-    "anchor": 291.5351,
+    "target": "final full-session high and low of 2026-12-15, including bars already traded",
+    "anchor": 292.39,
     "anchorKind": "last completed bar close",
-    "checkpoint": 18,
-    "dataCutoff": "2026-12-15T14:00:00-05:00",
+    "observed": {
+     "high": 293.9800109863281,
+     "highTime": "09:30",
+     "low": 289.2799987792969,
+     "lowTime": "12:30",
+     "bars": 22
+    },
+    "history": {
+     "n": 59,
+     "from": "2026-09-21",
+     "to": "2026-12-14"
+    },
     "high": {
-     "hi": 293.98,
-     "lo": 293.98,
-     "pAlreadySet": 1.0,
-     "pBar": 1.0,
      "price": 293.98,
+     "lo": 293.98,
+     "hi": 293.98,
      "time": "09:30",
-     "timeBasis": "order-assigned",
+     "pBar": 0.949,
      "topBins": [
       {
-       "p": 1.0,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.949
+      },
+      {
+       "time": "15:45",
+       "p": 0.034
+      },
+      {
+       "time": "15:15",
+       "p": 0.017
       }
      ],
      "window": {
       "centre": "09:30",
-      "p30": 1.0,
-      "p60": 1.0
-     }
+      "p60": 0.949,
+      "p30": 0.949
+     },
+     "pAlreadySet": 0.949,
+     "timeBasis": "order-assigned"
     },
-    "history": {
-     "from": "2026-09-21",
-     "n": 59,
-     "to": "2026-12-14"
-    },
-    "id": "b005bc1e4d202130",
-    "issuedAt": "2026-12-15T19:08:15+00:00",
-    "kind": "intraday",
-    "lagMin": 8.2,
-    "lastBar": "2026-12-15 13:45",
-    "late": false,
     "low": {
-     "hi": 289.28,
-     "lo": 289.28,
-     "pAlreadySet": 0.932,
-     "pBar": 0.932,
      "price": 289.28,
+     "lo": 289.28,
+     "hi": 289.28,
      "time": "12:30",
-     "timeBasis": "order-assigned",
+     "pBar": 0.983,
      "topBins": [
       {
-       "p": 0.932,
-       "time": "12:30"
+       "time": "12:30",
+       "p": 0.983
       },
       {
-       "p": 0.051,
-       "time": "15:45"
-      },
-      {
-       "p": 0.017,
-       "time": "14:15"
+       "time": "15:15",
+       "p": 0.017
       }
      ],
      "window": {
-      "centre": "13:15",
-      "p30": 0.0,
-      "p60": 0.949
-     }
+      "centre": "12:30",
+      "p60": 0.983,
+      "p30": 0.983
+     },
+     "pAlreadySet": 0.983,
+     "timeBasis": "order-assigned"
     },
-    "model": "hilo-2",
-    "observed": {
-     "bars": 18,
-     "high": 293.9800109863281,
-     "highTime": "09:30",
-     "low": 289.2799987792969,
-     "lowTime": "12:30"
-    },
-    "prevHash": "196c260447a9274a9fd81b35da0b678444f4072041f49d420e1129f601544d95",
-    "session": "2026-12-15",
-    "target": "final full-session high and low of 2026-12-15, including bars already traded",
-    "ticker": "JPM",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 1.0,
-      "pBar": 1.0,
-      "time": "09:30"
+      "time": "09:30",
+      "pBar": 0.949,
+      "p60": 0.949
      },
      "late": {
-      "p60": 0.932,
-      "pBar": 0.932,
-      "time": "12:30"
+      "time": "12:30",
+      "pBar": 0.949,
+      "p60": 0.949
      },
-     "n": 59,
-     "pHighFirst": 1.0,
-     "pPair": 0.932,
+     "pPair": 0.949,
+     "pHighFirst": 0.949,
      "pPairHighFirst": 1.0,
      "pSameBar": 0.0,
-     "resolved": true
+     "consistent": true,
+     "resolved": true,
+     "n": 59,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "dataCutoff": "2026-12-15T15:00:00-05:00",
+    "lastBar": "2026-12-15 14:45",
+    "checkpoint": 22,
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "JPM",
+    "session": "2026-12-15",
+    "kind": "intraday",
+    "issuedAt": "2026-12-15T20:08:31+00:00",
+    "lagMin": 8.5,
+    "late": false,
+    "prevHash": "4b297be76b2d7a1171d35717d98b0691ba7d2902c4fa130e652d8fec54d0cd6e",
+    "id": "a01b8042976c7870"
    }
   },
   "GOOGL": {
@@ -877,102 +881,102 @@
     "v": 1
    },
    "intraday": {
-    "anchor": 263.69,
+    "target": "final full-session high and low of 2026-12-15, including bars already traded",
+    "anchor": 264.035,
     "anchorKind": "last completed bar close",
-    "checkpoint": 18,
-    "dataCutoff": "2026-12-15T14:00:00-05:00",
+    "observed": {
+     "high": 270.32000732421875,
+     "highTime": "09:30",
+     "low": 263.4200134277344,
+     "lowTime": "13:45",
+     "bars": 22
+    },
+    "history": {
+     "n": 59,
+     "from": "2026-09-21",
+     "to": "2026-12-14"
+    },
     "high": {
-     "hi": 270.32,
-     "lo": 270.32,
-     "pAlreadySet": 1.0,
-     "pBar": 1.0,
      "price": 270.32,
+     "lo": 270.32,
+     "hi": 270.32,
      "time": "09:30",
-     "timeBasis": "order-assigned",
+     "pBar": 1.0,
      "topBins": [
       {
-       "p": 1.0,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 1.0
       }
      ],
      "window": {
       "centre": "09:30",
-      "p30": 1.0,
-      "p60": 1.0
-     }
+      "p60": 1.0,
+      "p30": 1.0
+     },
+     "pAlreadySet": 1.0,
+     "timeBasis": "order-assigned"
     },
-    "history": {
-     "from": "2026-09-21",
-     "n": 59,
-     "to": "2026-12-14"
-    },
-    "id": "edb7e4e119c704be",
-    "issuedAt": "2026-12-15T19:08:15+00:00",
-    "kind": "intraday",
-    "lagMin": 8.2,
-    "lastBar": "2026-12-15 13:45",
-    "late": false,
     "low": {
-     "hi": 263.27,
-     "lo": 261.25,
-     "pAlreadySet": 0.085,
-     "pBar": 0.458,
-     "price": 262.29,
+     "price": 263.27,
+     "lo": 261.74,
+     "hi": 263.42,
      "time": "15:45",
-     "timeBasis": "order-assigned",
+     "pBar": 0.492,
      "topBins": [
       {
-       "p": 0.458,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.492
       },
       {
-       "p": 0.136,
-       "time": "15:00"
+       "time": "13:45",
+       "p": 0.356
       },
       {
-       "p": 0.085,
-       "time": "13:45"
+       "time": "15:15",
+       "p": 0.068
       }
      ],
      "window": {
       "centre": "14:45",
-      "p30": 0.373,
-      "p60": 1.0
-     }
-    },
-    "model": "hilo-2",
-    "observed": {
-     "bars": 18,
-     "high": 270.32000732421875,
-     "highTime": "09:30",
-     "low": 263.4200134277344,
-     "lowTime": "13:45"
-    },
-    "prevHash": "f3b298f0b4aecf24fe42a2e4a1b195282debe908ef115028395f576fbfe84958",
-    "session": "2026-12-15",
-    "target": "final full-session high and low of 2026-12-15, including bars already traded",
-    "ticker": "GOOGL",
-    "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
-     "early": {
       "p60": 1.0,
+      "p30": 0.102
+     },
+     "pAlreadySet": 0.356,
+     "timeBasis": "order-assigned"
+    },
+    "timing": {
+     "early": {
+      "time": "09:30",
       "pBar": 1.0,
-      "time": "09:30"
+      "p60": 1.0
      },
      "late": {
-      "p60": 0.746,
-      "pBar": 0.458,
-      "time": "15:45"
+      "time": "15:45",
+      "pBar": 0.492,
+      "p60": 0.644
      },
-     "n": 59,
+     "pPair": 0.492,
      "pHighFirst": 1.0,
-     "pPair": 0.458,
      "pPairHighFirst": 1.0,
      "pSameBar": 0.0,
-     "resolved": true
+     "consistent": true,
+     "resolved": true,
+     "n": 59,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "dataCutoff": "2026-12-15T15:00:00-05:00",
+    "lastBar": "2026-12-15 14:45",
+    "checkpoint": 22,
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "GOOGL",
+    "session": "2026-12-15",
+    "kind": "intraday",
+    "issuedAt": "2026-12-15T20:08:31+00:00",
+    "lagMin": 8.5,
+    "late": false,
+    "prevHash": "08ae45223a9c84ef66096687a5019c608d48d230e0ee38b406ee55a153a2bd19",
+    "id": "01c61a5dc81e0323"
    }
   },
   "NVDA": {
@@ -1071,102 +1075,102 @@
     "v": 1
    },
    "intraday": {
-    "anchor": 120.26,
+    "target": "final full-session high and low of 2026-12-15, including bars already traded",
+    "anchor": 120.125,
     "anchorKind": "last completed bar close",
-    "checkpoint": 18,
-    "dataCutoff": "2026-12-15T14:00:00-05:00",
+    "observed": {
+     "high": 123.56500244140625,
+     "highTime": "09:30",
+     "low": 119.68000030517578,
+     "lowTime": "14:45",
+     "bars": 22
+    },
+    "history": {
+     "n": 59,
+     "from": "2026-09-21",
+     "to": "2026-12-14"
+    },
     "high": {
-     "hi": 123.57,
-     "lo": 123.57,
-     "pAlreadySet": 1.0,
-     "pBar": 1.0,
      "price": 123.57,
+     "lo": 123.57,
+     "hi": 123.57,
      "time": "09:30",
-     "timeBasis": "order-assigned",
+     "pBar": 1.0,
      "topBins": [
       {
-       "p": 1.0,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 1.0
       }
      ],
      "window": {
       "centre": "09:30",
-      "p30": 1.0,
-      "p60": 1.0
-     }
+      "p60": 1.0,
+      "p30": 1.0
+     },
+     "pAlreadySet": 1.0,
+     "timeBasis": "order-assigned"
     },
-    "history": {
-     "from": "2026-09-21",
-     "n": 59,
-     "to": "2026-12-14"
-    },
-    "id": "ca43ba491a27911b",
-    "issuedAt": "2026-12-15T19:08:15+00:00",
-    "kind": "intraday",
-    "lagMin": 8.2,
-    "lastBar": "2026-12-15 13:45",
-    "late": false,
     "low": {
-     "hi": 119.76,
-     "lo": 118.28,
-     "pAlreadySet": 0.322,
-     "pBar": 0.322,
-     "price": 119.55,
-     "time": "10:15",
-     "timeBasis": "order-assigned",
+     "price": 119.58,
+     "lo": 118.62,
+     "hi": 119.68,
+     "time": "14:45",
+     "pBar": 0.441,
      "topBins": [
       {
-       "p": 0.322,
-       "time": "10:15"
+       "time": "14:45",
+       "p": 0.441
       },
       {
-       "p": 0.254,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.322
       },
       {
-       "p": 0.119,
-       "time": "15:00"
+       "time": "15:30",
+       "p": 0.119
       }
      ],
      "window": {
       "centre": "15:00",
-      "p30": 0.39,
-      "p60": 0.678
-     }
-    },
-    "model": "hilo-2",
-    "observed": {
-     "bars": 18,
-     "high": 123.56500244140625,
-     "highTime": "09:30",
-     "low": 119.76000213623047,
-     "lowTime": "10:15"
-    },
-    "prevHash": "03df21b88c1cec483254cc9123514a2800d6e3e9ebb6687a9884ec463c5ed9f3",
-    "session": "2026-12-15",
-    "target": "final full-session high and low of 2026-12-15, including bars already traded",
-    "ticker": "NVDA",
-    "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
-     "early": {
       "p60": 1.0,
+      "p30": 0.678
+     },
+     "pAlreadySet": 0.441,
+     "timeBasis": "order-assigned"
+    },
+    "timing": {
+     "early": {
+      "time": "09:30",
       "pBar": 1.0,
-      "time": "09:30"
+      "p60": 1.0
      },
      "late": {
-      "p60": 0.322,
-      "pBar": 0.322,
-      "time": "10:15"
+      "time": "14:45",
+      "pBar": 0.441,
+      "p60": 1.0
      },
-     "n": 59,
+     "pPair": 0.441,
      "pHighFirst": 1.0,
-     "pPair": 0.322,
      "pPairHighFirst": 1.0,
      "pSameBar": 0.0,
-     "resolved": true
+     "consistent": true,
+     "resolved": true,
+     "n": 59,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "dataCutoff": "2026-12-15T15:00:00-05:00",
+    "lastBar": "2026-12-15 14:45",
+    "checkpoint": 22,
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "NVDA",
+    "session": "2026-12-15",
+    "kind": "intraday",
+    "issuedAt": "2026-12-15T20:08:31+00:00",
+    "lagMin": 8.5,
+    "late": false,
+    "prevHash": "2e85ea089b240d099e105e0e5c853b05fb5398dd92200dfad21bba06f5cf587a",
+    "id": "354f7b7035aa60aa"
    }
   },
   "AMZN": {
@@ -1265,102 +1269,102 @@
     "v": 1
    },
    "intraday": {
-    "anchor": 253.33,
+    "target": "final full-session high and low of 2026-12-15, including bars already traded",
+    "anchor": 253.775,
     "anchorKind": "last completed bar close",
-    "checkpoint": 18,
-    "dataCutoff": "2026-12-15T14:00:00-05:00",
+    "observed": {
+     "high": 259.5199890136719,
+     "highTime": "09:30",
+     "low": 252.60000610351562,
+     "lowTime": "14:00",
+     "bars": 22
+    },
+    "history": {
+     "n": 59,
+     "from": "2026-09-21",
+     "to": "2026-12-14"
+    },
     "high": {
-     "hi": 259.52,
-     "lo": 259.52,
-     "pAlreadySet": 1.0,
-     "pBar": 1.0,
      "price": 259.52,
+     "lo": 259.52,
+     "hi": 259.52,
      "time": "09:30",
-     "timeBasis": "order-assigned",
+     "pBar": 1.0,
      "topBins": [
       {
-       "p": 1.0,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 1.0
       }
      ],
      "window": {
       "centre": "09:30",
-      "p30": 1.0,
-      "p60": 1.0
-     }
+      "p60": 1.0,
+      "p30": 1.0
+     },
+     "pAlreadySet": 1.0,
+     "timeBasis": "order-assigned"
     },
-    "history": {
-     "from": "2026-09-21",
-     "n": 59,
-     "to": "2026-12-14"
-    },
-    "id": "4a0af711eef1fc55",
-    "issuedAt": "2026-12-15T19:08:15+00:00",
-    "kind": "intraday",
-    "lagMin": 8.2,
-    "lastBar": "2026-12-15 13:45",
-    "late": false,
     "low": {
-     "hi": 253.02,
-     "lo": 250.9,
-     "pAlreadySet": 0.017,
-     "pBar": 0.39,
-     "price": 252.39,
-     "time": "15:45",
-     "timeBasis": "order-assigned",
+     "price": 252.6,
+     "lo": 251.5,
+     "hi": 252.6,
+     "time": "14:00",
+     "pBar": 0.712,
      "topBins": [
       {
-       "p": 0.39,
-       "time": "15:45"
+       "time": "14:00",
+       "p": 0.712
       },
       {
-       "p": 0.119,
-       "time": "14:00"
+       "time": "15:45",
+       "p": 0.22
       },
       {
-       "p": 0.119,
-       "time": "14:45"
+       "time": "15:15",
+       "p": 0.034
       }
      ],
      "window": {
       "centre": "14:45",
-      "p30": 0.407,
-      "p60": 1.0
-     }
-    },
-    "model": "hilo-2",
-    "observed": {
-     "bars": 18,
-     "high": 259.5199890136719,
-     "highTime": "09:30",
-     "low": 253.25999450683594,
-     "lowTime": "13:45"
-    },
-    "prevHash": "ab4825709332f2b0c1d163e97be20ca2e116b64925f02ba32dc4d0d81098cbbf",
-    "session": "2026-12-15",
-    "target": "final full-session high and low of 2026-12-15, including bars already traded",
-    "ticker": "AMZN",
-    "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
-     "early": {
       "p60": 1.0,
+      "p30": 0.034
+     },
+     "pAlreadySet": 0.712,
+     "timeBasis": "order-assigned"
+    },
+    "timing": {
+     "early": {
+      "time": "09:30",
       "pBar": 1.0,
-      "time": "09:30"
+      "p60": 1.0
      },
      "late": {
-      "p60": 0.746,
-      "pBar": 0.39,
-      "time": "15:45"
+      "time": "14:00",
+      "pBar": 0.712,
+      "p60": 0.712
      },
-     "n": 59,
+     "pPair": 0.712,
      "pHighFirst": 1.0,
-     "pPair": 0.39,
      "pPairHighFirst": 1.0,
      "pSameBar": 0.0,
-     "resolved": true
+     "consistent": true,
+     "resolved": true,
+     "n": 59,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "dataCutoff": "2026-12-15T15:00:00-05:00",
+    "lastBar": "2026-12-15 14:45",
+    "checkpoint": 22,
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "AMZN",
+    "session": "2026-12-15",
+    "kind": "intraday",
+    "issuedAt": "2026-12-15T20:08:31+00:00",
+    "lagMin": 8.5,
+    "late": false,
+    "prevHash": "30a7257cc9c69776f25d6984e68dd12d51d3069fa62f5113fe5938af3e036df5",
+    "id": "11145238675ed2c6"
    }
   },
   "SPY": {
@@ -1459,106 +1463,106 @@
     "v": 1
    },
    "intraday": {
-    "anchor": 691.64,
+    "target": "final full-session high and low of 2026-12-15, including bars already traded",
+    "anchor": 693.215,
     "anchorKind": "last completed bar close",
-    "checkpoint": 18,
-    "dataCutoff": "2026-12-15T14:00:00-05:00",
+    "observed": {
+     "high": 701.8900146484375,
+     "highTime": "09:30",
+     "low": 691.1699829101562,
+     "lowTime": "13:45",
+     "bars": 22
+    },
+    "history": {
+     "n": 59,
+     "from": "2026-09-21",
+     "to": "2026-12-14"
+    },
     "high": {
-     "hi": 701.89,
-     "lo": 701.89,
-     "pAlreadySet": 0.983,
-     "pBar": 0.983,
      "price": 701.89,
+     "lo": 701.89,
+     "hi": 701.89,
      "time": "09:30",
-     "timeBasis": "order-assigned",
+     "pBar": 0.983,
      "topBins": [
       {
-       "p": 0.983,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.983
       },
       {
-       "p": 0.017,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.017
       }
      ],
      "window": {
       "centre": "09:30",
-      "p30": 0.983,
-      "p60": 0.983
-     }
+      "p60": 0.983,
+      "p30": 0.983
+     },
+     "pAlreadySet": 0.983,
+     "timeBasis": "order-assigned"
     },
-    "history": {
-     "from": "2026-09-21",
-     "n": 59,
-     "to": "2026-12-14"
-    },
-    "id": "eb28cc8aadb6c0ee",
-    "issuedAt": "2026-12-15T19:08:15+00:00",
-    "kind": "intraday",
-    "lagMin": 8.2,
-    "lastBar": "2026-12-15 13:45",
-    "late": false,
     "low": {
+     "price": 691.17,
+     "lo": 690.3,
      "hi": 691.17,
-     "lo": 687.42,
-     "pAlreadySet": 0.136,
-     "pBar": 0.339,
-     "price": 690.24,
-     "time": "15:45",
-     "timeBasis": "order-assigned",
+     "time": "13:45",
+     "pBar": 0.797,
      "topBins": [
       {
-       "p": 0.339,
-       "time": "15:45"
+       "time": "13:45",
+       "p": 0.797
       },
       {
-       "p": 0.136,
-       "time": "13:45"
+       "time": "15:45",
+       "p": 0.136
       },
       {
-       "p": 0.119,
-       "time": "14:45"
+       "time": "15:15",
+       "p": 0.034
       }
      ],
      "window": {
       "centre": "14:45",
-      "p30": 0.407,
-      "p60": 1.0
-     }
+      "p60": 1.0,
+      "p30": 0.051
+     },
+     "pAlreadySet": 0.797,
+     "timeBasis": "order-assigned"
     },
-    "model": "hilo-2",
-    "observed": {
-     "bars": 18,
-     "high": 701.8900146484375,
-     "highTime": "09:30",
-     "low": 691.1699829101562,
-     "lowTime": "13:45"
-    },
-    "prevHash": "024dc4e5eae60b218f0799f8b18878c28980786716a74d22ece84e4b56247d0f",
-    "session": "2026-12-15",
-    "target": "final full-session high and low of 2026-12-15, including bars already traded",
-    "ticker": "SPY",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 0.983,
+      "time": "09:30",
       "pBar": 0.983,
-      "time": "09:30"
+      "p60": 0.983
      },
      "late": {
-      "p60": 0.695,
-      "pBar": 0.356,
-      "time": "15:45"
+      "time": "13:45",
+      "pBar": 0.797,
+      "p60": 0.797
      },
-     "n": 59,
+     "pPair": 0.797,
      "pHighFirst": 0.983,
-     "pPair": 0.339,
      "pPairHighFirst": 1.0,
      "pSameBar": 0.0,
-     "resolved": true
+     "consistent": true,
+     "resolved": true,
+     "n": 59,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "dataCutoff": "2026-12-15T15:00:00-05:00",
+    "lastBar": "2026-12-15 14:45",
+    "checkpoint": 22,
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "SPY",
+    "session": "2026-12-15",
+    "kind": "intraday",
+    "issuedAt": "2026-12-15T20:08:31+00:00",
+    "lagMin": 8.5,
+    "late": false,
+    "prevHash": "9e944401dec43f176858dcc8964233f1c0f740f6ce064d010c1ab4212b87098e",
+    "id": "4e3de9e5344f8169"
    }
   },
   "VOO": {
@@ -1657,102 +1661,102 @@
     "v": 1
    },
    "intraday": {
-    "anchor": 635.71,
+    "target": "final full-session high and low of 2026-12-15, including bars already traded",
+    "anchor": 637.14,
     "anchorKind": "last completed bar close",
-    "checkpoint": 18,
-    "dataCutoff": "2026-12-15T14:00:00-05:00",
+    "observed": {
+     "high": 645.1500244140625,
+     "highTime": "09:30",
+     "low": 635.2899780273438,
+     "lowTime": "13:45",
+     "bars": 22
+    },
+    "history": {
+     "n": 59,
+     "from": "2026-09-21",
+     "to": "2026-12-14"
+    },
     "high": {
-     "hi": 645.15,
-     "lo": 645.15,
-     "pAlreadySet": 1.0,
-     "pBar": 1.0,
      "price": 645.15,
+     "lo": 645.15,
+     "hi": 645.15,
      "time": "09:30",
-     "timeBasis": "order-assigned",
+     "pBar": 1.0,
      "topBins": [
       {
-       "p": 1.0,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 1.0
       }
      ],
      "window": {
       "centre": "09:30",
-      "p30": 1.0,
-      "p60": 1.0
-     }
+      "p60": 1.0,
+      "p30": 1.0
+     },
+     "pAlreadySet": 1.0,
+     "timeBasis": "order-assigned"
     },
-    "history": {
-     "from": "2026-09-21",
-     "n": 59,
-     "to": "2026-12-14"
-    },
-    "id": "ddd1c1f8293b595f",
-    "issuedAt": "2026-12-15T19:08:15+00:00",
-    "kind": "intraday",
-    "lagMin": 8.2,
-    "lastBar": "2026-12-15 13:45",
-    "late": false,
     "low": {
-     "hi": 635.33,
-     "lo": 631.8,
-     "pAlreadySet": 0.085,
-     "pBar": 0.373,
-     "price": 634.43,
-     "time": "15:45",
-     "timeBasis": "order-assigned",
+     "price": 635.29,
+     "lo": 634.42,
+     "hi": 635.29,
+     "time": "13:45",
+     "pBar": 0.797,
      "topBins": [
       {
-       "p": 0.373,
-       "time": "15:45"
+       "time": "13:45",
+       "p": 0.797
       },
       {
-       "p": 0.119,
-       "time": "14:45"
+       "time": "15:45",
+       "p": 0.153
       },
       {
-       "p": 0.102,
-       "time": "15:00"
+       "time": "15:15",
+       "p": 0.034
       }
      ],
      "window": {
       "centre": "14:45",
-      "p30": 0.39,
-      "p60": 1.0
-     }
-    },
-    "model": "hilo-2",
-    "observed": {
-     "bars": 18,
-     "high": 645.1500244140625,
-     "highTime": "09:30",
-     "low": 635.3400268554688,
-     "lowTime": "13:45"
-    },
-    "prevHash": "7b045d6dd11e17063394658d4f6bf03f7c2dacbb21939de430973dd7d8db55e3",
-    "session": "2026-12-15",
-    "target": "final full-session high and low of 2026-12-15, including bars already traded",
-    "ticker": "VOO",
-    "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
-     "early": {
       "p60": 1.0,
+      "p30": 0.034
+     },
+     "pAlreadySet": 0.797,
+     "timeBasis": "order-assigned"
+    },
+    "timing": {
+     "early": {
+      "time": "09:30",
       "pBar": 1.0,
-      "time": "09:30"
+      "p60": 1.0
      },
      "late": {
-      "p60": 0.729,
-      "pBar": 0.373,
-      "time": "15:45"
+      "time": "13:45",
+      "pBar": 0.797,
+      "p60": 0.797
      },
-     "n": 59,
+     "pPair": 0.797,
      "pHighFirst": 1.0,
-     "pPair": 0.373,
      "pPairHighFirst": 1.0,
      "pSameBar": 0.0,
-     "resolved": true
+     "consistent": true,
+     "resolved": true,
+     "n": 59,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "dataCutoff": "2026-12-15T15:00:00-05:00",
+    "lastBar": "2026-12-15 14:45",
+    "checkpoint": 22,
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "VOO",
+    "session": "2026-12-15",
+    "kind": "intraday",
+    "issuedAt": "2026-12-15T20:08:31+00:00",
+    "lagMin": 8.5,
+    "late": false,
+    "prevHash": "e91d7c78ebc9d698ecdbf1d2bfae42f3680d88bed0c9fe8f374ea47902242d7a",
+    "id": "fdbe9e21145d40c9"
    }
   },
   "META": {
@@ -1851,102 +1855,102 @@
     "v": 1
    },
    "intraday": {
-    "anchor": 665.4475,
+    "target": "final full-session high and low of 2026-12-15, including bars already traded",
+    "anchor": 666.96,
     "anchorKind": "last completed bar close",
-    "checkpoint": 18,
-    "dataCutoff": "2026-12-15T14:00:00-05:00",
+    "observed": {
+     "high": 678.4124755859375,
+     "highTime": "09:30",
+     "low": 664.6436157226562,
+     "lowTime": "10:15",
+     "bars": 22
+    },
+    "history": {
+     "n": 59,
+     "from": "2026-09-21",
+     "to": "2026-12-14"
+    },
     "high": {
-     "hi": 678.41,
-     "lo": 678.41,
-     "pAlreadySet": 1.0,
-     "pBar": 1.0,
      "price": 678.41,
+     "lo": 678.41,
+     "hi": 678.41,
      "time": "09:30",
-     "timeBasis": "order-assigned",
+     "pBar": 1.0,
      "topBins": [
       {
-       "p": 1.0,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 1.0
       }
      ],
      "window": {
       "centre": "09:30",
-      "p30": 1.0,
-      "p60": 1.0
-     }
+      "p60": 1.0,
+      "p30": 1.0
+     },
+     "pAlreadySet": 1.0,
+     "timeBasis": "order-assigned"
     },
-    "history": {
-     "from": "2026-09-21",
-     "n": 59,
-     "to": "2026-12-14"
-    },
-    "id": "c71c7908cfa75fc2",
-    "issuedAt": "2026-12-15T19:08:15+00:00",
-    "kind": "intraday",
-    "lagMin": 8.2,
-    "lastBar": "2026-12-15 13:45",
-    "late": false,
     "low": {
+     "price": 664.24,
+     "lo": 660.86,
      "hi": 664.64,
-     "lo": 656.88,
-     "pAlreadySet": 0.119,
-     "pBar": 0.339,
-     "price": 661.49,
-     "time": "15:45",
-     "timeBasis": "order-assigned",
+     "time": "10:15",
+     "pBar": 0.424,
      "topBins": [
       {
-       "p": 0.339,
-       "time": "15:45"
+       "time": "10:15",
+       "p": 0.424
       },
       {
-       "p": 0.169,
-       "time": "15:30"
+       "time": "15:45",
+       "p": 0.356
       },
       {
-       "p": 0.119,
-       "time": "10:15"
+       "time": "15:30",
+       "p": 0.102
       }
      ],
      "window": {
-      "centre": "15:00",
-      "p30": 0.441,
-      "p60": 0.881
-     }
+      "centre": "15:15",
+      "p60": 0.576,
+      "p30": 0.576
+     },
+     "pAlreadySet": 0.424,
+     "timeBasis": "order-assigned"
     },
-    "model": "hilo-2",
-    "observed": {
-     "bars": 18,
-     "high": 678.4124755859375,
-     "highTime": "09:30",
-     "low": 664.6436157226562,
-     "lowTime": "10:15"
-    },
-    "prevHash": "1fb711d65a28c38671249485d1c4e0e0d51581f0a82940f75bf704a1a75527f2",
-    "session": "2026-12-15",
-    "target": "final full-session high and low of 2026-12-15, including bars already traded",
-    "ticker": "META",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 1.0,
+      "time": "09:30",
       "pBar": 1.0,
-      "time": "09:30"
+      "p60": 1.0
      },
      "late": {
-      "p60": 0.678,
-      "pBar": 0.339,
-      "time": "15:45"
+      "time": "10:15",
+      "pBar": 0.424,
+      "p60": 0.424
      },
-     "n": 59,
+     "pPair": 0.424,
      "pHighFirst": 1.0,
-     "pPair": 0.339,
      "pPairHighFirst": 1.0,
      "pSameBar": 0.0,
-     "resolved": true
+     "consistent": true,
+     "resolved": true,
+     "n": 59,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "dataCutoff": "2026-12-15T15:00:00-05:00",
+    "lastBar": "2026-12-15 14:45",
+    "checkpoint": 22,
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "META",
+    "session": "2026-12-15",
+    "kind": "intraday",
+    "issuedAt": "2026-12-15T20:08:31+00:00",
+    "lagMin": 8.5,
+    "late": false,
+    "prevHash": "aa74c0f603c1dd707d816082743565835173e88ec918b86e0483a7a7c70082ad",
+    "id": "e0ebbd8a73db2947"
    }
   },
   "SPCX": {
@@ -2045,132 +2049,116 @@
     "v": 1
    },
    "intraday": {
-    "anchor": 148.19,
+    "target": "final full-session high and low of 2026-12-15, including bars already traded",
+    "anchor": 148.415,
     "anchorKind": "last completed bar close",
-    "checkpoint": 18,
-    "dataCutoff": "2026-12-15T14:00:00-05:00",
+    "observed": {
+     "high": 149.8000030517578,
+     "highTime": "09:45",
+     "low": 145.80999755859375,
+     "lowTime": "09:30",
+     "bars": 22
+    },
+    "history": {
+     "n": 59,
+     "from": "2026-09-21",
+     "to": "2026-12-14"
+    },
     "high": {
-     "hi": 150.6,
-     "lo": 149.8,
-     "pAlreadySet": 0.695,
-     "pBar": 0.695,
      "price": 149.8,
+     "lo": 149.8,
+     "hi": 150.47,
      "time": "09:45",
-     "timeBasis": "order-assigned",
+     "pBar": 0.78,
      "topBins": [
       {
-       "p": 0.695,
-       "time": "09:45"
+       "time": "09:45",
+       "p": 0.78
       },
       {
-       "p": 0.203,
-       "time": "15:45"
+       "time": "15:45",
+       "p": 0.203
       },
       {
-       "p": 0.034,
-       "time": "14:45"
+       "time": "15:15",
+       "p": 0.017
       }
      ],
      "window": {
       "centre": "09:45",
-      "p30": 0.695,
-      "p60": 0.695
-     }
+      "p60": 0.78,
+      "p30": 0.78
+     },
+     "pAlreadySet": 0.78,
+     "timeBasis": "order-assigned"
     },
-    "history": {
-     "from": "2026-09-21",
-     "n": 59,
-     "to": "2026-12-14"
-    },
-    "id": "50ff39acdc6aebd4",
-    "issuedAt": "2026-12-15T19:08:15+00:00",
-    "kind": "intraday",
-    "lagMin": 8.2,
-    "lastBar": "2026-12-15 13:45",
-    "late": false,
     "low": {
-     "hi": 145.81,
-     "lo": 145.73,
-     "pAlreadySet": 0.881,
-     "pBar": 0.881,
      "price": 145.81,
+     "lo": 145.81,
+     "hi": 145.81,
      "time": "09:30",
-     "timeBasis": "order-assigned",
+     "pBar": 0.949,
      "topBins": [
       {
-       "p": 0.881,
-       "time": "09:30"
+       "time": "09:30",
+       "p": 0.949
       },
       {
-       "p": 0.102,
-       "time": "15:45"
-      },
-      {
-       "p": 0.017,
-       "time": "15:00"
+       "time": "15:45",
+       "p": 0.051
       }
      ],
      "window": {
       "centre": "09:30",
-      "p30": 0.881,
-      "p60": 0.881
-     }
+      "p60": 0.949,
+      "p30": 0.949
+     },
+     "pAlreadySet": 0.949,
+     "timeBasis": "order-assigned"
     },
-    "model": "hilo-2",
-    "observed": {
-     "bars": 18,
-     "high": 149.8000030517578,
-     "highTime": "09:45",
-     "low": 145.80999755859375,
-     "lowTime": "09:30"
-    },
-    "prevHash": "7c31b6a985e1af68f56c1ea6865aeedc81bdae1f67034408058faa24e788c9fb",
-    "session": "2026-12-15",
-    "target": "final full-session high and low of 2026-12-15, including bars already traded",
-    "ticker": "SPCX",
     "timing": {
-     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair",
-     "consistent": true,
      "early": {
-      "p60": 0.983,
-      "pBar": 0.881,
-      "time": "09:30"
+      "time": "09:30",
+      "pBar": 0.949,
+      "p60": 1.0
      },
      "late": {
-      "p60": 0.593,
-      "pBar": 0.593,
-      "time": "09:45"
+      "time": "09:45",
+      "pBar": 0.729,
+      "p60": 0.729
      },
-     "n": 59,
-     "pHighFirst": 0.119,
-     "pPair": 0.593,
+     "pPair": 0.729,
+     "pHighFirst": 0.051,
      "pPairHighFirst": 0.0,
      "pSameBar": 0.0,
-     "resolved": true
+     "consistent": true,
+     "resolved": true,
+     "n": 59,
+     "basis": "per past session (or replayed scenario): (early, late) = the earlier and later of the high and low bars; the reported pair is the most frequent such ordered pair (pPair); pBar/p60 are each bar's own share; pHighFirst = share of sessions where the high came first; pPairHighFirst = the same share among sessions that produced the selected pair"
     },
-    "v": 1
+    "dataCutoff": "2026-12-15T15:00:00-05:00",
+    "lastBar": "2026-12-15 14:45",
+    "checkpoint": 22,
+    "v": 1,
+    "model": "hilo-2",
+    "ticker": "SPCX",
+    "session": "2026-12-15",
+    "kind": "intraday",
+    "issuedAt": "2026-12-15T20:08:31+00:00",
+    "lagMin": 8.5,
+    "late": false,
+    "prevHash": "21b5fe7da6a1529f8ccbc2ac90801d281797d64921662d673a6434e273ee1897",
+    "id": "a894db686fec0c44"
    }
   }
  },
- "notes": {
-  "TSLA": "checkpoint 18 already recorded",
-  "HOOD": "checkpoint 18 already recorded",
-  "QQQ": "checkpoint 18 already recorded",
-  "JPM": "checkpoint 18 already recorded",
-  "GOOGL": "checkpoint 18 already recorded",
-  "NVDA": "checkpoint 18 already recorded",
-  "AMZN": "checkpoint 18 already recorded",
-  "SPY": "checkpoint 18 already recorded",
-  "VOO": "checkpoint 18 already recorded",
-  "META": "checkpoint 18 already recorded",
-  "SPCX": "checkpoint 18 already recorded"
- },
+ "notes": {},
  "excluded": {
   "GC=F": "futures session calendar not implemented"
  },
  "ledger": {
   "ok": true,
-  "records": 3198
+  "records": 3209
  },
  "otherModelRecords": 10,
  "lateIntradayRecords": 469,
@@ -7742,7 +7730,7 @@
   }
  },
  "build": {
-  "commit": "abb457c9e6a3cf3f2bcd86e74ecfa5d87c4f4305",
-  "run": "49628634675"
+  "commit": "67340f062a6b4ff679b6a40ccfae2c6de4442713",
+  "run": "49635524386"
  }
 }
