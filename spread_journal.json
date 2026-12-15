@@ -7321,7 +7321,7 @@
         "time": "16:03 ET",
         "contracts": 1,
         "taken": false,
-        "outcome": "pending",
+        "outcome": "expired: condition gone (12/15 9:32am, META $675.53 above 96% of the 10-day high, $664.94)",
         "validUntil": "2026-12-17",
         "id": 201,
         "symbol": "META",
@@ -7367,6 +7367,32 @@
         "appLine": "App's next turn: low 12/15 ~$618.37 (information only)",
         "reason": "Dip deeper: $631.76 close is 6.5% below the 10-day high of $675.47; replaces #200 (610P mid +$1.64; new rule strike 605P, 96% of spot = $606.49); premium 1.94% of strike; QQQ has no earnings.",
         "paperTest": "no new paper position: QQQ put already open in both tracks"
+      },
+      {
+        "kind": "sell call",
+        "rule": "pop",
+        "date": "2026-12-15",
+        "time": "9:32 ET",
+        "contracts": 1,
+        "taken": false,
+        "outcome": "pending",
+        "validUntil": "2026-12-18",
+        "id": 203,
+        "symbol": "TSLA",
+        "contract": "TSLA 1/15 390C",
+        "instrumentId": "cff08d84-3860-4be4-9b4f-ad265d9b9745",
+        "midAtAlert": 13.175,
+        "suggestedLimit": 13.2,
+        "delta": 0.4,
+        "spot": 371.17,
+        "popBase": 347.87,
+        "pctOfStrike": 3.38,
+        "coverage": "uncovered: no TSLA shares in any account; needs 100 shares or naked-call approval",
+        "breakeven": 403.18,
+        "plannedExit": "Ladder: GTC buy-back $6.59 (50%) on day 0, then 20% ($10.54) days 1-2, 30% ($9.22) days 3-4, 50% days 5-7, 75% from day 8; warning only at $26.35 (2x) or a close above 390",
+        "appLine": "App's next turn: low 12/17 ~$339.97, then high 12/21 ~$377.51 (information only)",
+        "reason": "Pop: $371.17 is 6.7% above the 12/10 close of $347.87 (3 sessions ago); strike 390C (first at or above 104% of spot = $386.02); expiry 1/15 closest to 30 days; premium 3.38% of strike; no TSLA earnings before expiry.",
+        "paperTest": "WAIT opened TSLA 1/15 390C at 13.175; RESELL already holds a TSLA call"
       }
     ],
     "paperTest": {
@@ -7440,6 +7466,17 @@
             "entryDate": "2026-12-14",
             "lastMark": 19.575,
             "lastMarkDate": "2026-12-14"
+          },
+          {
+            "alert": 203,
+            "symbol": "TSLA",
+            "side": "call",
+            "contract": "TSLA 1/15 390C",
+            "instrumentId": "cff08d84-3860-4be4-9b4f-ad265d9b9745",
+            "entry": 13.175,
+            "entryDate": "2026-12-15",
+            "lastMark": 13.175,
+            "lastMarkDate": "2026-12-15"
           }
         ],
         "closed": [
