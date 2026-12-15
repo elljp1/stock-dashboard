@@ -342,6 +342,7 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 204 | 12/15 9:45am | SELL CALL TSLA 1/15 395C (pop rule: 8.4% above the 12/10 close $347.87; premium 3.51% of strike; uncovered; replaces #203) | $13.85 (limit $13.85, 1x) | Pushed, open until 12/18 | pending |
 | 205 | 12/15 10:32am | SELL PUT HOOD 1/15 60P (dip rule: 13.7% below the 10-day high $75.87; premium 4.97% of strike; collateral $6,000; replaces #192) | $2.98 (limit $2.98, 1x) | Pushed, open until 12/18 | replaced: better price (#206) |
 | 206 | 12/15 11:45am | SELL PUT HOOD 1/15 60P (dip rule: 15.2% below the 10-day high $75.87; premium 5.42% of strike; collateral $6,000; replaces #205) | $3.25 (limit $3.25, 1x) | Pushed, open until 12/18 | pending |
+| 207 | 12/15 3:45pm | SELL PUT META 1/15 635P (dip rule: 4.2% below the 10-day high $692.65; premium 3.11% of strike; collateral $63,500) | $19.75 (limit $19.75, 1x) | Pushed, open until 12/18 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
