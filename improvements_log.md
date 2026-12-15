@@ -5886,3 +5886,42 @@ quoted in past entries, which suggests those past figures may have been scoped t
 narrower recent window rather than compared like-for-like across tickers - worth reconciling before
 treating that gap as a real, actionable edge); the still-open AMZN/SPCX thin-edge items; and whether
 this sandbox's Yahoo block ever lifts (it has not, across every review so far).
+
+## 2026-12-15 (Tue, evening) — no change warranted, grades logged; one watch item resolved
+
+**NVDA calibration fix: first real result is in, and it's one data point, not a verdict.**
+Tuesday 12/15's day-ahead forecast (logged Monday 12/14, the first one made under Saturday's
+40-session-rolling-median fix) can now be checked against today's actual close: predicted high
+$131.76 vs. actual $123.57 (+6.6% overshoot) and predicted low $118.42 vs. actual $119.11 (-0.6%,
+essentially on target). The low is clearly better than the old pattern (undershoots had been
+running 2-10%); the high still overshoots by a similar margin to before the fix. One session isn't
+a trend - per the standing rule, this needs at least two more graded days before concluding
+anything about whether the fix helped the high side. (Today's committed `data.js` still shows
+12/14 as the last graded session; the cloud run that will fold in 12/15's grade and extend
+`calibHigh`/`calibLow` hasn't landed yet, so this session computed the comparison directly from
+`horizons_log.json` and `daily_extremes.json` rather than from the dashboard's own numbers.)
+
+**Gann-vs-rhythm gap, reconciled.** Re-ran the aggregate properly this time, summing hits and `n`
+across all 12 tickers rather than eyeballing per-ticker rates: Gann sits at 13.2% (32/242) vs.
+rhythm at 15.9% (77/483) - a real but modest gap, not the dramatic edge some past entries implied.
+More to the point, the self-grading weight learner has already priced this in on its own:
+`methodFactors` for every ticker checked carries gann below rhythm (e.g. QQQ 0.82 vs. 0.87), so the
+confluence engine is already down-weighting Gann calls appropriately without any manual
+intervention. Nothing to change here - this is the honesty/self-correction machinery working as
+designed. (Also noted in passing: Sepharial sits at a striking 2.2% hit rate (1/45) aggregate, but
+every ticker's sample is tiny (n=4-15) and a couple of those tickers show `methodFactors` above 1.0
+despite zero hits - likely prior-regularization on small samples rather than a bug, but worth a
+second look if Sepharial's sample grows and still looks this weak.)
+
+**Everything else.** Full test suite (147 tests), `coherence_check.py`, and `anomaly_audit.py` all
+passed clean on the currently-published build. `real_trades.json` is unchanged (still the closed
+TSLA 9/11 trade) - no new real positions. This sandbox's Yahoo block is still in effect (every
+ticker refused with 403), so no fresh bars were pulled here today; all grading above used the data
+the cloud refresh workflow had already published to `main` earlier today. No code change made -
+one data point on a fix and a reconciled-but-unsurprising number don't meet the 3+ day bar.
+
+**Watch next:** NVDA's day-ahead high-side error over the next 2 sessions graded under the new
+calibration (12/16 and 12/17) - that's what will actually say whether Saturday's fix helped or
+just moved the miss from one side to the other. Also still open: the AMZN/SPCX thin-edge items,
+Sepharial's small-sample weirdness above, and whether this sandbox's Yahoo block ever lifts (still
+no, every day so far).
