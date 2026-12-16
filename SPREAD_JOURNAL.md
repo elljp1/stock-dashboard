@@ -339,13 +339,14 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 201 | 12/14 4:03pm | SELL PUT META 1/15 630P (dip rule: 4.2% below the 10-day high $688.00; premium 3.11% of strike; collateral $63,000) | $19.575 (limit $19.60, 1x) | Pushed, open until 12/17 | expired: condition gone (12/15) |
 | 202 | 12/14 4:03pm | SELL PUT QQQ 1/15 605P (dip rule: 6.5% below the 10-day high $675.47; premium 1.94% of strike; collateral $60,500; replaces #200) | $11.75 (limit $11.75, 1x) | Pushed, open until 12/17 | replaced: better price (#209) |
 | 203 | 12/15 9:32am | SELL CALL TSLA 1/15 390C (pop rule: 6.7% above the 12/10 close $347.87; premium 3.38% of strike; uncovered) | $13.175 (limit $13.20, 1x) | Pushed, open until 12/18 | replaced: better price (#204) |
-| 204 | 12/15 9:45am | SELL CALL TSLA 1/15 395C (pop rule: 8.4% above the 12/10 close $347.87; premium 3.51% of strike; uncovered; replaces #203) | $13.85 (limit $13.85, 1x) | Pushed, open until 12/18 | pending |
+| 204 | 12/15 9:45am | SELL CALL TSLA 1/15 395C (pop rule: 8.4% above the 12/10 close $347.87; premium 3.51% of strike; uncovered; replaces #203) | $13.85 (limit $13.85, 1x) | Pushed, open until 12/18 | expired: condition gone (12/16) |
 | 205 | 12/15 10:32am | SELL PUT HOOD 1/15 60P (dip rule: 13.7% below the 10-day high $75.87; premium 4.97% of strike; collateral $6,000; replaces #192) | $2.98 (limit $2.98, 1x) | Pushed, open until 12/18 | replaced: better price (#206) |
 | 206 | 12/15 11:45am | SELL PUT HOOD 1/15 60P (dip rule: 15.2% below the 10-day high $75.87; premium 5.42% of strike; collateral $6,000; replaces #205) | $3.25 (limit $3.25, 1x) | Pushed, open until 12/18 | pending |
 | 207 | 12/15 3:45pm | SELL PUT META 1/15 635P (dip rule: 4.2% below the 10-day high $692.65; premium 3.11% of strike; collateral $63,500) | $19.75 (limit $19.75, 1x) | Pushed, open until 12/18 | replaced: better price (#210) |
 | 208 | 12/15 4:03pm | SELL PUT GOOGL 1/15 250P (dip rule: 13.0% below the 10-day high $301.68; premium 2.74% of strike; collateral $25,000; replaces #194) | $6.85 (limit $6.85, 1x) | Pushed, open until 12/18 | pending |
 | 209 | 12/15 4:03pm | SELL PUT QQQ 1/15 600P (dip rule: 7.3% below the 10-day high $675.47; premium 1.85% of strike; collateral $60,000; replaces #202) | $11.125 (limit $11.13, 1x) | Pushed, open until 12/18 | pending |
-| 210 | 12/15 4:03pm | SELL PUT META 1/15 630P (dip rule: 5.0% below the 10-day high $692.65; premium 3.14% of strike; collateral $63,000; replaces #207) | $19.80 (limit $19.80, 1x) | Pushed, open until 12/18 | pending |
+| 210 | 12/15 4:03pm | SELL PUT META 1/15 630P (dip rule: 5.0% below the 10-day high $692.65; premium 3.14% of strike; collateral $63,000; replaces #207) | $19.80 (limit $19.80, 1x) | Pushed, open until 12/18 | expired: condition gone (12/16) |
+| 211 | 12/16 9:32am | SELL PUT TSLA 1/15 345P (dip rule: 15.5% below the 10-day high $430.50; premium 3.46% of strike; collateral $34,500) | $11.95 (limit $11.95, 1x) | Pushed, open until 12/21 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
