@@ -118915,23 +118915,23 @@
    "logged": "2026-12-16",
    "sheet": {
     "TSLA": {
-     "asof": "2026-12-16 21:35",
-     "spot": 364.25,
+     "asof": "2026-12-16 22:36",
+     "spot": 365.1,
      "trades": [
       {
        "kind": "RIDE",
        "hz": "TODAY",
        "sortd": "2026-12-16",
-       "label": "Buy Dec 31 $365/$420 call spread (ride to the projected high)",
-       "detail": "debit ~$12.82 ($1282) - max value $5500 - ROI 329% if $415.36 prints by Thu 12/24",
+       "label": "Buy Dec 31 $370/$420 call spread (ride to the projected high)",
+       "detail": "debit ~$10.55 ($1055) - max value $5000 - ROI 374% if $415.36 prints by Thu 12/24",
        "thesis": "price is projected to rise into the Thu 12/24 high - this is the actionable trade NOW, not the far-off put entry",
        "exp": "Dec 31",
        "expIso": "2026-12-31",
        "strikes": [
-        365.0,
+        370.0,
         420.0
        ],
-       "premium": 12.82,
+       "premium": 10.55,
        "execute": "now / today - Venus 9:36-10:22 AM; Saturn 11:55-12:42 PM; Venus 3:01-3:47 PM",
        "exitWin": "Thu 12/24 - Venus 9:36-10:22 AM; Saturn 11:55-12:42 PM; Venus 3:01-3:47 PM"
       },
@@ -119018,12 +119018,12 @@
        "exitWin": "Mon 01/18 - Venus 11:18-12:06 PM; Saturn 1:43-2:31 PM"
       }
      ],
-     "bestToday": "Buy Dec 31 $365/$420 call spread (ride to the projected high)",
-     "bestWeek": "Buy Dec 31 $365/$420 call spread (ride to the projected high)"
+     "bestToday": "Buy Dec 31 $370/$420 call spread (ride to the projected high)",
+     "bestWeek": "Buy Dec 31 $370/$420 call spread (ride to the projected high)"
     },
     "HOOD": {
-     "asof": "2026-12-16 21:35",
-     "spot": 64.9,
+     "asof": "2026-12-16 22:36",
+     "spot": 65.19,
      "trades": [
       {
        "kind": "INCOME",
@@ -119063,8 +119063,8 @@
      "bestWeek": "Sell Jan 15 $55 put (cash-secured)"
     },
     "QQQ": {
-     "asof": "2026-12-16 21:35",
-     "spot": 640.0,
+     "asof": "2026-12-16 22:36",
+     "spot": 640.76,
      "trades": [
       {
        "kind": "RIDE",
@@ -119170,82 +119170,115 @@
      "bestWeek": "Buy Dec 31 $641/$662 call spread (ride to the projected high)"
     },
     "JPM": {
-     "asof": "2026-12-16 21:35",
-     "spot": 292.01,
+     "asof": "2026-12-16 22:36",
+     "spot": 292.72,
      "trades": [
       {
-       "kind": "MODEL",
+       "kind": "RIDE",
        "hz": "TODAY",
        "sortd": "2026-12-16",
-       "label": "Sell Jan 08 $280 put AT the projected low",
+       "label": "Buy Jan 08 $300/$315 call spread (ride to the projected high)",
+       "detail": "debit ~$3.30 ($330) - max value $1500 - ROI 355% if $311.59 prints by Wed 12/30",
+       "thesis": "price is projected to rise into the Wed 12/30 high - this is the actionable trade NOW, not the far-off put entry",
+       "exp": "Jan 08",
+       "expIso": "2027-01-08",
+       "strikes": [
+        300.0,
+        315.0
+       ],
+       "premium": 3.3,
+       "execute": "now / today - Jupiter 9:39-10:25 AM; Jupiter 3:04-3:51 PM",
+       "exitWin": "Wed 12/30 - Jupiter 9:39-10:25 AM; Jupiter 3:04-3:51 PM"
+      },
+      {
+       "kind": "INCOME NOW",
+       "hz": "TODAY",
+       "sortd": "2026-12-16",
+       "label": "Sell Jan 08 $280 put at nearest support",
        "detail": "~$4.25 ($425/contract) - yield 1.5% - breakeven $275.75 - collateral $28,000",
-       "thesis": "enter at the projected Wed 12/16 low (~$283.78), buy-to-close into the Fri 12/25 high (~$300.92). Highest premium - assigned if the low overshoots; size accordingly",
+       "thesis": "collect premium while price is projected to rise into Wed 12/30; strike sits on the nearest tested support",
        "exp": "Jan 08",
        "expIso": "2027-01-08",
        "strikes": [
         280.0
        ],
        "premium": 4.25,
-       "execute": "Wed 12/16 - Saturn 9:30-9:32 AM; Jupiter 9:32-10:18 AM; Saturn 2:10-2:57 PM",
-       "exitWin": "Fri 12/25 - Jupiter 10:23-11:09 AM; Jupiter 3:48-4:00 PM"
+       "execute": "now / today",
+       "exitWin": "Wed 12/30 - Jupiter 9:39-10:25 AM; Jupiter 3:04-3:51 PM (or 50% profit)"
+      },
+      {
+       "kind": "MODEL",
+       "hz": "IN 13 SESSIONS",
+       "sortd": "2027-01-04",
+       "label": "Sell Jan 22 $295 put AT the projected low",
+       "detail": "~$13.20 ($1320/contract) - yield 4.5% - breakeven $281.80 - collateral $29,500",
+       "thesis": "enter at the projected Mon 01/04 low (~$299.79), buy-to-close into the Fri 01/08 high (~$312.9). Highest premium - assigned if the low overshoots; size accordingly",
+       "exp": "Jan 22",
+       "expIso": "2027-01-22",
+       "strikes": [
+        295.0
+       ],
+       "premium": 13.2,
+       "execute": "Mon 01/04 - Jupiter 9:30-9:40 AM; Saturn 1:34-2:21 PM; Jupiter 2:21-3:08 PM",
+       "exitWin": "Fri 01/08 - Jupiter 10:28-11:15 AM; Jupiter 3:58-4:00 PM"
       },
       {
        "kind": "INCOME",
-       "hz": "TODAY",
-       "sortd": "2026-12-16",
-       "label": "Sell Jan 08 $260 put (cash-secured)",
-       "detail": "~$1.12 ($112/contract) - yield 0.4% - breakeven $258.88 - collateral $26,000",
+       "hz": "IN 13 SESSIONS",
+       "sortd": "2027-01-04",
+       "label": "Sell Jan 22 $260 put (cash-secured)",
+       "detail": "~$2.75 ($274/contract) - yield 1.1% - breakeven $257.25 - collateral $26,000",
        "thesis": "strike below the deep/crash target - paid to wait",
-       "exp": "Jan 08",
-       "expIso": "2027-01-08",
+       "exp": "Jan 22",
+       "expIso": "2027-01-22",
        "strikes": [
         260.0
        ],
-       "premium": 1.12,
-       "execute": "Wed 12/16 - Saturn 9:30-9:32 AM; Jupiter 9:32-10:18 AM; Saturn 2:10-2:57 PM",
+       "premium": 2.75,
+       "execute": "Mon 01/04 - Jupiter 9:30-9:40 AM; Saturn 1:34-2:21 PM; Jupiter 2:21-3:08 PM",
        "exitWin": "50% profit or ~1 week"
       },
       {
        "kind": "DEFINED",
-       "hz": "TODAY",
-       "sortd": "2026-12-16",
-       "label": "Sell Jan 08 $280/$265 put spread",
-       "detail": "credit ~$2.66 ($266) - max loss $1234 - ROI 22% if price holds $280",
+       "hz": "IN 13 SESSIONS",
+       "sortd": "2027-01-04",
+       "label": "Sell Jan 22 $295/$280 put spread",
+       "detail": "credit ~$6.25 ($625) - max loss $875 - ROI 71% if price holds $295",
        "thesis": "short strike at the projected low shelf, risk capped",
-       "exp": "Jan 08",
-       "expIso": "2027-01-08",
+       "exp": "Jan 22",
+       "expIso": "2027-01-22",
        "strikes": [
-        280.0,
-        265.0
+        295.0,
+        280.0
        ],
-       "premium": 2.66,
-       "execute": "Wed 12/16 - Saturn 9:30-9:32 AM; Jupiter 9:32-10:18 AM; Saturn 2:10-2:57 PM",
+       "premium": 6.25,
+       "execute": "Mon 01/04 - Jupiter 9:30-9:40 AM; Saturn 1:34-2:21 PM; Jupiter 2:21-3:08 PM",
        "exitWin": "50% profit or ~1 week"
       },
       {
        "kind": "BOUNCE",
-       "hz": "TODAY",
-       "sortd": "2026-12-16",
-       "label": "Buy Dec 31 $285/$305 call spread",
-       "detail": "debit ~$9.24 ($924) - max value $2000 - ROI 116% if $300.92 prints by Fri 12/25",
-       "thesis": "targets the Fri 12/25 rebound. DO NOT enter on the date alone - wait for the low to CONFIRM (price back +3% off the low). Bounce bets in a falling tape are lottery tickets (graded lesson 7/23-24)",
-       "exp": "Dec 31",
-       "expIso": "2026-12-31",
+       "hz": "IN 13 SESSIONS",
+       "sortd": "2027-01-04",
+       "label": "Buy Jan 15 $300/$315 call spread",
+       "detail": "debit ~$4.25 ($424) - max value $1500 - ROI 253% if $312.9 prints by Fri 01/08",
+       "thesis": "targets the Fri 01/08 rebound. DO NOT enter on the date alone - wait for the low to CONFIRM (price back +3% off the low). Bounce bets in a falling tape are lottery tickets (graded lesson 7/23-24)",
+       "exp": "Jan 15",
+       "expIso": "2027-01-15",
        "strikes": [
-        285.0,
-        305.0
+        300.0,
+        315.0
        ],
-       "premium": 9.24,
-       "execute": "Wed 12/16 - Saturn 9:30-9:32 AM; Jupiter 9:32-10:18 AM; Saturn 2:10-2:57 PM - AFTER +3% reversal confirms",
-       "exitWin": "Fri 12/25 - Jupiter 10:23-11:09 AM; Jupiter 3:48-4:00 PM"
+       "premium": 4.25,
+       "execute": "Mon 01/04 - Jupiter 9:30-9:40 AM; Saturn 1:34-2:21 PM; Jupiter 2:21-3:08 PM - AFTER +3% reversal confirms",
+       "exitWin": "Fri 01/08 - Jupiter 10:28-11:15 AM; Jupiter 3:58-4:00 PM"
       }
      ],
-     "bestToday": "Sell Jan 08 $280 put AT the projected low",
-     "bestWeek": "Sell Jan 08 $280 put AT the projected low"
+     "bestToday": "Buy Jan 08 $300/$315 call spread (ride to the projected high)",
+     "bestWeek": "Buy Jan 08 $300/$315 call spread (ride to the projected high)"
     },
     "GOOGL": {
-     "asof": "2026-12-16 21:35",
-     "spot": 266.45,
+     "asof": "2026-12-16 22:36",
+     "spot": 267.05,
      "trades": [
       {
        "kind": "RIDE",
@@ -119268,15 +119301,15 @@
        "kind": "INCOME NOW",
        "hz": "TODAY",
        "sortd": "2026-12-16",
-       "label": "Sell Jan 08 $250 put at nearest support",
-       "detail": "~$4.72 ($472/contract) - yield 1.9% - breakeven $245.28 - collateral $25,000",
+       "label": "Sell Jan 08 $265 put at nearest support",
+       "detail": "~$9.80 ($980/contract) - yield 3.7% - breakeven $255.20 - collateral $26,500",
        "thesis": "collect premium while price is projected to rise into Thu 12/31; strike sits on the nearest tested support",
        "exp": "Jan 08",
        "expIso": "2027-01-08",
        "strikes": [
-        250.0
+        265.0
        ],
-       "premium": 4.72,
+       "premium": 9.8,
        "execute": "now / today",
        "exitWin": "Thu 12/31 - Saturn 11:59-12:45 PM (or 50% profit)"
       },
@@ -119300,15 +119333,15 @@
        "kind": "INCOME",
        "hz": "IN 17 SESSIONS",
        "sortd": "2027-01-08",
-       "label": "Sell Feb 19 $235 put (cash-secured)",
-       "detail": "~$7.47 ($748/contract) - yield 3.2% - breakeven $227.53 - collateral $23,500",
+       "label": "Sell Feb 19 $240 put (cash-secured)",
+       "detail": "~$8.78 ($878/contract) - yield 3.7% - breakeven $231.22 - collateral $24,000",
        "thesis": "strike below the deep/crash target - paid to wait",
        "exp": "Feb 19",
        "expIso": "2027-02-19",
        "strikes": [
-        235.0
+        240.0
        ],
-       "premium": 7.47,
+       "premium": 8.78,
        "execute": "Fri 01/08 - 9:30 AM ET",
        "exitWin": "50% profit or ~1 week"
       },
@@ -119351,8 +119384,8 @@
      "bestWeek": "Buy Jan 08 $270/$280 call spread (ride to the projected high)"
     },
     "NVDA": {
-     "asof": "2026-12-16 21:35",
-     "spot": 123.49,
+     "asof": "2026-12-16 22:36",
+     "spot": 124.42,
      "trades": [
       {
        "kind": "RIDE",
@@ -119458,8 +119491,8 @@
      "bestWeek": "Buy Jan 08 $125/$135 call spread (ride to the projected high)"
     },
     "AMZN": {
-     "asof": "2026-12-16 21:35",
-     "spot": 250.32,
+     "asof": "2026-12-16 22:36",
+     "spot": 250.82,
      "trades": [
       {
        "kind": "MODEL",
@@ -119532,8 +119565,8 @@
      "bestWeek": "Sell Jan 08 $235 put AT the projected low"
     },
     "SPY": {
-     "asof": "2026-12-16 21:35",
-     "spot": 697.05,
+     "asof": "2026-12-16 22:36",
+     "spot": 697.16,
      "trades": [
       {
        "kind": "MODEL",
@@ -119606,8 +119639,8 @@
      "bestWeek": null
     },
     "VOO": {
-     "asof": "2026-12-16 21:35",
-     "spot": 640.76,
+     "asof": "2026-12-16 22:36",
+     "spot": 641.1,
      "trades": [
       {
        "kind": "MODEL",
@@ -119615,7 +119648,7 @@
        "sortd": "2027-01-01",
        "label": "Sell Jan 29 $600 put AT the projected low",
        "detail": "~$6.50 ($650/contract) - yield 1.1% - breakeven $593.50 - collateral $60,000",
-       "thesis": "enter at the projected Fri 01/01 low (~$600.95), buy-to-close into the Mon 01/18 high (~$636.72). Highest premium - assigned if the low overshoots; size accordingly",
+       "thesis": "enter at the projected Fri 01/01 low (~$600.95), buy-to-close into the Mon 01/18 high (~$636.89). Highest premium - assigned if the low overshoots; size accordingly",
        "exp": "Jan 29",
        "expIso": "2027-01-29",
        "strikes": [
@@ -119663,7 +119696,7 @@
        "hz": "IN 12 SESSIONS",
        "sortd": "2027-01-01",
        "label": "Buy Jan 29 $630/$647.5 call spread",
-       "detail": "debit ~$10.55 ($1055) - max value $1750 - ROI 66% if $636.72 prints by Mon 01/18",
+       "detail": "debit ~$10.55 ($1055) - max value $1750 - ROI 66% if $636.89 prints by Mon 01/18",
        "thesis": "targets the Mon 01/18 rebound. DO NOT enter on the date alone - wait for the low to CONFIRM (price back +3% off the low). Bounce bets in a falling tape are lottery tickets (graded lesson 7/23-24)",
        "exp": "Jan 29",
        "expIso": "2027-01-29",
@@ -119680,8 +119713,8 @@
      "bestWeek": null
     },
     "GC=F": {
-     "asof": "2026-12-16 21:35",
-     "spot": 3678.0,
+     "asof": "2026-12-16 22:36",
+     "spot": 3676.5,
      "trades": [
       {
        "kind": "NOTE",
@@ -119701,23 +119734,23 @@
      "bestWeek": null
     },
     "META": {
-     "asof": "2026-12-16 21:35",
-     "spot": 679.0,
+     "asof": "2026-12-16 22:36",
+     "spot": 680.01,
      "trades": [
       {
        "kind": "RIDE",
        "hz": "TODAY",
        "sortd": "2026-12-16",
-       "label": "Buy Dec 24 $680/$695 call spread (ride to the projected high)",
-       "detail": "debit ~$6.43 ($643) - max value $1500 - ROI 133% if $694.04 prints by Thu 12/17",
+       "label": "Buy Dec 24 $682.5/$695 call spread (ride to the projected high)",
+       "detail": "debit ~$5.05 ($505) - max value $1250 - ROI 148% if $694.04 prints by Thu 12/17",
        "thesis": "price is projected to rise into the Thu 12/17 high - this is the actionable trade NOW, not the far-off put entry",
        "exp": "Dec 24",
        "expIso": "2026-12-24",
        "strikes": [
-        680.0,
+        682.5,
         695.0
        ],
-       "premium": 6.43,
+       "premium": 5.05,
        "execute": "now / today - Jupiter 12:38-1:24 PM",
        "exitWin": "Thu 12/17 - Jupiter 12:38-1:24 PM"
       },
@@ -119804,12 +119837,12 @@
        "exitWin": "Thu 01/07 - Jupiter 12:49-1:36 PM"
       }
      ],
-     "bestToday": "Buy Dec 24 $680/$695 call spread (ride to the projected high)",
-     "bestWeek": "Buy Dec 24 $680/$695 call spread (ride to the projected high)"
+     "bestToday": "Buy Dec 24 $682.5/$695 call spread (ride to the projected high)",
+     "bestWeek": "Buy Dec 24 $682.5/$695 call spread (ride to the projected high)"
     },
     "SPCX": {
-     "asof": "2026-12-16 21:35",
-     "spot": 147.25,
+     "asof": "2026-12-16 22:36",
+     "spot": 147.28,
      "trades": [
       {
        "kind": "RIDE",
