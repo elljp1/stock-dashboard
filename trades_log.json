@@ -118915,8 +118915,8 @@
    "logged": "2026-12-16",
    "sheet": {
     "TSLA": {
-     "asof": "2026-12-16 12:09",
-     "spot": 370.67,
+     "asof": "2026-12-16 12:35",
+     "spot": 371.57,
      "trades": [
       {
        "kind": "MODEL",
@@ -118989,8 +118989,8 @@
      "bestWeek": "Sell Jan 08 $335 put AT the projected low"
     },
     "HOOD": {
-     "asof": "2026-12-16 12:09",
-     "spot": 63.94,
+     "asof": "2026-12-16 12:35",
+     "spot": 64.05,
      "trades": [
       {
        "kind": "INCOME",
@@ -119030,82 +119030,115 @@
      "bestWeek": "Sell Jan 15 $55 put (cash-secured)"
     },
     "QQQ": {
-     "asof": "2026-12-16 12:09",
-     "spot": 633.34,
+     "asof": "2026-12-16 12:36",
+     "spot": 635.45,
      "trades": [
       {
-       "kind": "MODEL",
-       "hz": "THIS WEEK",
-       "sortd": "2026-12-17",
-       "label": "Sell Jan 15 $615 put AT the projected low",
-       "detail": "~$15.68 ($1568/contract) - yield 2.5% - breakeven $599.32 - collateral $61,500",
-       "thesis": "enter at the projected Thu 12/17 low (~$616.3), buy-to-close into the Mon 01/04 high (~$649.04). Highest premium - assigned if the low overshoots; size accordingly",
-       "exp": "Jan 15",
-       "expIso": "2027-01-15",
+       "kind": "RIDE",
+       "hz": "TODAY",
+       "sortd": "2026-12-16",
+       "label": "Buy Dec 31 $636/$662 call spread (ride to the projected high)",
+       "detail": "debit ~$8.08 ($808) - max value $2600 - ROI 222% if $661.73 prints by Fri 12/25",
+       "thesis": "price is projected to rise into the Fri 12/25 high - this is the actionable trade NOW, not the far-off put entry",
+       "exp": "Dec 31",
+       "expIso": "2026-12-31",
+       "strikes": [
+        636.0,
+        662.0
+       ],
+       "premium": 8.08,
+       "execute": "now / today - Saturn 9:37-10:23 AM; Saturn 3:01-3:48 PM",
+       "exitWin": "Fri 12/25 - Saturn 9:37-10:23 AM; Saturn 3:01-3:48 PM"
+      },
+      {
+       "kind": "INCOME NOW",
+       "hz": "TODAY",
+       "sortd": "2026-12-16",
+       "label": "Sell Dec 31 $615 put at nearest support",
+       "detail": "~$10.71 ($1071/contract) - yield 1.7% - breakeven $604.29 - collateral $61,500",
+       "thesis": "collect premium while price is projected to rise into Fri 12/25; strike sits on the nearest tested support",
+       "exp": "Dec 31",
+       "expIso": "2026-12-31",
        "strikes": [
         615.0
        ],
-       "premium": 15.68,
-       "execute": "Thu 12/17 - Saturn 11:52-12:38 PM",
-       "exitWin": "Mon 01/04 - Saturn 1:34-2:21 PM"
+       "premium": 10.71,
+       "execute": "now / today",
+       "exitWin": "Fri 12/25 - Saturn 9:37-10:23 AM; Saturn 3:01-3:48 PM (or 50% profit)"
+      },
+      {
+       "kind": "MODEL",
+       "hz": "IN 13 SESSIONS",
+       "sortd": "2027-01-04",
+       "label": "Sell Jan 29 $610 put AT the projected low",
+       "detail": "~$17.81 ($1781/contract) - yield 2.9% - breakeven $592.19 - collateral $61,000",
+       "thesis": "enter at the projected Mon 01/04 low (~$614.65), buy-to-close into the Mon 01/18 high (~$646.3). Highest premium - assigned if the low overshoots; size accordingly",
+       "exp": "Jan 29",
+       "expIso": "2027-01-29",
+       "strikes": [
+        610.0
+       ],
+       "premium": 17.81,
+       "execute": "Mon 01/04 - Saturn 1:34-2:21 PM",
+       "exitWin": "Mon 01/18 - Saturn 1:43-2:31 PM"
       },
       {
        "kind": "INCOME",
-       "hz": "THIS WEEK",
-       "sortd": "2026-12-17",
-       "label": "Sell Jan 15 $570 put (cash-secured)",
-       "detail": "~$5.68 ($568/contract) - yield 1.0% - breakeven $564.32 - collateral $57,000",
+       "hz": "IN 13 SESSIONS",
+       "sortd": "2027-01-04",
+       "label": "Sell Jan 29 $570 put (cash-secured)",
+       "detail": "~$8.21 ($821/contract) - yield 1.4% - breakeven $561.79 - collateral $57,000",
        "thesis": "strike below the deep/crash target - paid to wait",
-       "exp": "Jan 15",
-       "expIso": "2027-01-15",
+       "exp": "Jan 29",
+       "expIso": "2027-01-29",
        "strikes": [
         570.0
        ],
-       "premium": 5.68,
-       "execute": "Thu 12/17 - Saturn 11:52-12:38 PM",
+       "premium": 8.21,
+       "execute": "Mon 01/04 - Saturn 1:34-2:21 PM",
        "exitWin": "50% profit or ~1 week"
       },
       {
        "kind": "DEFINED",
-       "hz": "THIS WEEK",
-       "sortd": "2026-12-17",
-       "label": "Sell Jan 15 $615/$590 put spread",
-       "detail": "credit ~$6.72 ($672) - max loss $1828 - ROI 37% if price holds $615",
+       "hz": "IN 13 SESSIONS",
+       "sortd": "2027-01-04",
+       "label": "Sell Jan 29 $610/$585 put spread",
+       "detail": "credit ~$6.87 ($687) - max loss $1813 - ROI 38% if price holds $610",
        "thesis": "short strike at the projected low shelf, risk capped",
-       "exp": "Jan 15",
-       "expIso": "2027-01-15",
+       "exp": "Jan 29",
+       "expIso": "2027-01-29",
        "strikes": [
-        615.0,
-        590.0
+        610.0,
+        585.0
        ],
-       "premium": 6.72,
-       "execute": "Thu 12/17 - Saturn 11:52-12:38 PM",
+       "premium": 6.87,
+       "execute": "Mon 01/04 - Saturn 1:34-2:21 PM",
        "exitWin": "50% profit or ~1 week"
       },
       {
        "kind": "BOUNCE",
-       "hz": "THIS WEEK",
-       "sortd": "2026-12-17",
-       "label": "Buy Jan 15 $620/$650 call spread",
-       "detail": "debit ~$15.26 ($1526) - max value $3000 - ROI 97% if $649.04 prints by Mon 01/04",
-       "thesis": "targets the Mon 01/04 rebound. DO NOT enter on the date alone - wait for the low to CONFIRM (price back +3% off the low). Bounce bets in a falling tape are lottery tickets (graded lesson 7/23-24)",
-       "exp": "Jan 15",
-       "expIso": "2027-01-15",
+       "hz": "IN 13 SESSIONS",
+       "sortd": "2027-01-04",
+       "label": "Buy Jan 29 $615/$647 call spread",
+       "detail": "debit ~$15.56 ($1556) - max value $3200 - ROI 106% if $646.3 prints by Mon 01/18",
+       "thesis": "targets the Mon 01/18 rebound. DO NOT enter on the date alone - wait for the low to CONFIRM (price back +3% off the low). Bounce bets in a falling tape are lottery tickets (graded lesson 7/23-24)",
+       "exp": "Jan 29",
+       "expIso": "2027-01-29",
        "strikes": [
-        620.0,
-        650.0
+        615.0,
+        647.0
        ],
-       "premium": 15.26,
-       "execute": "Thu 12/17 - Saturn 11:52-12:38 PM - AFTER +3% reversal confirms",
-       "exitWin": "Mon 01/04 - Saturn 1:34-2:21 PM"
+       "premium": 15.56,
+       "execute": "Mon 01/04 - Saturn 1:34-2:21 PM - AFTER +3% reversal confirms",
+       "exitWin": "Mon 01/18 - Saturn 1:43-2:31 PM"
       }
      ],
-     "bestToday": null,
-     "bestWeek": "Sell Jan 15 $615 put AT the projected low"
+     "bestToday": "Buy Dec 31 $636/$662 call spread (ride to the projected high)",
+     "bestWeek": "Buy Dec 31 $636/$662 call spread (ride to the projected high)"
     },
     "JPM": {
-     "asof": "2026-12-16 12:09",
-     "spot": 290.99,
+     "asof": "2026-12-16 12:36",
+     "spot": 290.41,
      "trades": [
       {
        "kind": "MODEL",
@@ -119178,8 +119211,8 @@
      "bestWeek": "Sell Jan 08 $280 put AT the projected low"
     },
     "GOOGL": {
-     "asof": "2026-12-16 12:09",
-     "spot": 263.7,
+     "asof": "2026-12-16 12:36",
+     "spot": 264.31,
      "trades": [
       {
        "kind": "MODEL",
@@ -119252,8 +119285,8 @@
      "bestWeek": "Sell Jan 15 $255 put AT the projected low"
     },
     "NVDA": {
-     "asof": "2026-12-16 12:09",
-     "spot": 120.64,
+     "asof": "2026-12-16 12:36",
+     "spot": 121.2,
      "trades": [
       {
        "kind": "MODEL",
@@ -119326,8 +119359,8 @@
      "bestWeek": "Sell Jan 08 $115 put AT the projected low"
     },
     "AMZN": {
-     "asof": "2026-12-16 12:09",
-     "spot": 251.27,
+     "asof": "2026-12-16 12:36",
+     "spot": 251.63,
      "trades": [
       {
        "kind": "MODEL",
@@ -119400,8 +119433,8 @@
      "bestWeek": "Sell Jan 08 $235 put AT the projected low"
     },
     "SPY": {
-     "asof": "2026-12-16 12:09",
-     "spot": 692.27,
+     "asof": "2026-12-16 12:36",
+     "spot": 693.64,
      "trades": [
       {
        "kind": "MODEL",
@@ -119474,8 +119507,8 @@
      "bestWeek": null
     },
     "VOO": {
-     "asof": "2026-12-16 12:09",
-     "spot": 636.36,
+     "asof": "2026-12-16 12:36",
+     "spot": 637.57,
      "trades": [
       {
        "kind": "MODEL",
@@ -119548,8 +119581,8 @@
      "bestWeek": null
     },
     "GC=F": {
-     "asof": "2026-12-16 12:09",
-     "spot": 3676.8,
+     "asof": "2026-12-16 12:36",
+     "spot": 3676.3,
      "trades": [
       {
        "kind": "NOTE",
@@ -119569,8 +119602,8 @@
      "bestWeek": null
     },
     "META": {
-     "asof": "2026-12-16 12:09",
-     "spot": 667.22,
+     "asof": "2026-12-16 12:36",
+     "spot": 667.4,
      "trades": [
       {
        "kind": "RIDE",
@@ -119676,8 +119709,8 @@
      "bestWeek": "Buy Dec 24 $667.5/$695 call spread (ride to the projected high)"
     },
     "SPCX": {
-     "asof": "2026-12-16 12:09",
-     "spot": 150.62,
+     "asof": "2026-12-16 12:36",
+     "spot": 151.1,
      "trades": [
       {
        "kind": "RIDE",
@@ -119718,7 +119751,7 @@
        "sortd": "2026-12-24",
        "label": "Sell Jan 15 $135 put AT the projected low",
        "detail": "~$3.32 ($332/contract) - yield 2.5% - breakeven $131.68 - collateral $13,500",
-       "thesis": "enter at the projected Thu 12/24 low (~$136.98), buy-to-close into the Mon 01/04 high (~$150.62). Highest premium - assigned if the low overshoots; size accordingly",
+       "thesis": "enter at the projected Thu 12/24 low (~$136.98), buy-to-close into the Mon 01/04 high (~$151.1). Highest premium - assigned if the low overshoots; size accordingly",
        "exp": "Jan 15",
        "expIso": "2027-01-15",
        "strikes": [
@@ -119766,7 +119799,7 @@
        "hz": "IN 6 SESSIONS",
        "sortd": "2026-12-24",
        "label": "Buy Jan 15 $140/$155 call spread",
-       "detail": "debit ~$8.42 ($842) - max value $1500 - ROI 78% if $150.62 prints by Mon 01/04",
+       "detail": "debit ~$8.42 ($842) - max value $1500 - ROI 78% if $151.1 prints by Mon 01/04",
        "thesis": "targets the Mon 01/04 rebound. DO NOT enter on the date alone - wait for the low to CONFIRM (price back +3% off the low). Bounce bets in a falling tape are lottery tickets (graded lesson 7/23-24)",
        "exp": "Jan 15",
        "expIso": "2027-01-15",
