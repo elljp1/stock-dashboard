@@ -349,7 +349,7 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 211 | 12/16 9:32am | SELL PUT TSLA 1/15 345P (dip rule: 15.5% below the 10-day high $430.50; premium 3.46% of strike; collateral $34,500) | $11.95 (limit $11.95, 1x) | Pushed, open until 12/21 | replaced: better price (#212) |
 | 212 | 12/16 11:45am | SELL PUT TSLA 1/15 345P (dip rule: 15.8% below the 10-day high $430.50; premium 3.62% of strike; collateral $34,500; replaces #211) | $12.475 (limit $12.50, 1x) | Pushed, open until 12/21 | pending |
 | 213 | 12/16 2:32pm | SELL CALL TSLA 1/15 385C (pop rule: 5.2% above the 12/11 close $349.17; premium 3.30% of strike; uncovered) | $12.70 (limit $12.70, 1x) | Pushed, open until 12/21 | replaced: better price (#214) |
-| 214 | 12/16 3:03pm | SELL CALL TSLA 1/15 385C (pop rule: 5.5% above the 12/11 close $349.17; premium 3.40% of strike; uncovered; replaces #213) | $13.10 (limit $13.10, 1x) | Pushed, open until 12/21 | pending |
+| 214 | 12/16 3:03pm | SELL CALL TSLA 1/15 385C (pop rule: 5.5% above the 12/11 close $349.17; premium 3.40% of strike; uncovered; replaces #213) | $13.10 (limit $13.10, 1x) | Pushed, open until 12/21 | expired: condition gone (12/16 3:32pm) |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
