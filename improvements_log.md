@@ -5925,3 +5925,39 @@ calibration (12/16 and 12/17) - that's what will actually say whether Saturday's
 just moved the miss from one side to the other. Also still open: the AMZN/SPCX thin-edge items,
 Sepharial's small-sample weirdness above, and whether this sandbox's Yahoo block ever lifts (still
 no, every day so far).
+
+## 2026-12-16 (Wed, evening) — no change warranted, grades logged
+
+**NVDA calibration fix: second graded day is in, and it's a mixed but encouraging signal.**
+Wednesday 12/16's day-ahead forecast (logged Tuesday 12/15) checked against today's actual close:
+predicted high $125.53 vs. actual $124.44 (+0.9% overshoot - the best high-side reading since the
+12/12 fix landed) and predicted low $106.98 vs. actual $118.25 (-9.5%, the worst low-side miss in
+weeks). Taken together with yesterday's entry (12/15: high +6.6%, low -0.6%), the high side is now
+two-for-two much better than the pre-fix baseline (which ran 4-15% overshoot most days in late
+November/early December) - a real early signal the fix is working as intended. The low-side miss
+looked alarming in isolation, but checking all 12 tickers' day-ahead lows for the same 12/16
+session shows every single one undershot (from -0.4% to -9.5%), which points to a broad
+market-wide down-move that session rather than anything specific to NVDA or the calibration change.
+Per the standing rule this is still one day short of the 3+ graded-day bar for the high-side fix,
+and the low-side miss is a brand-new, one-day observation with an obvious alternative explanation -
+neither is actionable yet.
+
+**Everything else.** Full test suite (147 tests, 14 subtests) and `coherence_check.py` both passed
+clean on the currently-published build (12 tickers), and `anomaly_audit.py` found no anomalies.
+`real_trades.json` is unchanged (still just the closed TSLA 9/11 trade). The automated trade-card
+alert scan logged four more TSLA setups today (#211-214); all were superseded or expired
+automatically as the price moved and none were taken, which is the system working as designed, not
+a problem. This sandbox's Yahoo block is still in effect (every ticker refused with a fast 403), so
+no fresh bars were pulled here today; `fetch_data.py` was not left to exhaust its retries once the
+block was confirmed, and all grading above used the data the cloud refresh workflow had already
+published to `main` earlier today (commit from 2026-12-16 22:37 UTC). No code change made - one
+more data point on a fix in progress, plus a probable one-off market move, don't meet the bar for
+a change.
+
+**Watch next:** NVDA's day-ahead high-side error on the 12/17 session (the third post-fix reading,
+which clears the 3+ day bar) - if it stays in the same ~0-7% range as the last two days, that's
+enough to call the fix a success; if it snaps back to the old 10%+ overshoots, that's a reason to
+look again. Also watch whether another broad low-side undershoot shows up across tickers on 12/17 -
+if so, the 12/16 miss wasn't a one-off and is worth a closer look. Still open from before: the
+AMZN/SPCX thin-edge items, Sepharial's small-sample weirdness, and whether this sandbox's Yahoo
+block ever lifts (still no, every day so far).
