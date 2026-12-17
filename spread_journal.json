@@ -7683,6 +7683,32 @@
         "appLine": "App's next turn: low 12/17 ~$339.97 (information only)",
         "reason": "Pop: $368.21 is 5.5% above the 12/11 close of $349.17; replaces #213 (385C mid +$0.40); rule strike 104% of spot = $382.94, so 385C again; premium 3.40% of strike; no TSLA earnings before expiry.",
         "paperTest": "no new paper position: TSLA call already open in both tracks"
+      },
+      {
+        "kind": "sell call",
+        "rule": "pop",
+        "date": "2026-12-17",
+        "time": "9:45 ET",
+        "contracts": 1,
+        "taken": false,
+        "outcome": "pending",
+        "validUntil": "2026-12-22",
+        "id": 215,
+        "symbol": "META",
+        "contract": "META 1/15 735C",
+        "instrumentId": "04604c7f-a315-43d9-99c4-cfcd9a0cd3a6",
+        "midAtAlert": 19.825,
+        "suggestedLimit": 19.85,
+        "delta": 0.38,
+        "spot": 703.27,
+        "popBase": 659.14,
+        "pctOfStrike": 2.7,
+        "coverage": "uncovered: the 100 META shares in Individual and in Joint already cover the open 12/31 650C; needs 100 more shares or naked-call approval",
+        "breakeven": 754.83,
+        "plannedExit": "Ladder: GTC buy-back $9.90 (50%) on day 0, then 20% ($15.85) days 1-2, 30% ($13.90) days 3-4, 50% days 5-7, 75% from day 8; warning only at $39.65 (2x) or a close above 735",
+        "appLine": "App's next turn: high 12/17 ~$710.46 (information only)",
+        "reason": "Pop: $703.27 is 6.7% above the 12/14 close of $659.14 (3 sessions ago); strike 735C (first at or above 104% of spot = $731.40; no 732.5C on 1/15); expiry 1/15 closest to 30 days; premium 2.70% of strike; no META earnings before expiry.",
+        "paperTest": "WAIT opened META 1/15 735C at 19.825; RESELL already holds a META call"
       }
     ],
     "paperTest": {
@@ -7734,6 +7760,17 @@
             "entryDate": "2026-12-10",
             "lastMark": 9.875,
             "lastMarkDate": "2026-12-16"
+          },
+          {
+            "alert": 215,
+            "symbol": "META",
+            "side": "call",
+            "contract": "META 1/15 735C",
+            "instrumentId": "04604c7f-a315-43d9-99c4-cfcd9a0cd3a6",
+            "entry": 19.825,
+            "entryDate": "2026-12-17",
+            "lastMark": 19.825,
+            "lastMarkDate": "2026-12-17"
           }
         ],
         "closed": [
