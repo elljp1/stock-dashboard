@@ -352,7 +352,8 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 214 | 12/16 3:03pm | SELL CALL TSLA 1/15 385C (pop rule: 5.5% above the 12/11 close $349.17; premium 3.40% of strike; uncovered; replaces #213) | $13.10 (limit $13.10, 1x) | Pushed, open until 12/21 | expired: condition gone (12/16 3:32pm) |
 | 215 | 12/17 9:45am | SELL CALL META 1/15 735C (pop rule: 6.7% above the 12/14 close $659.14; premium 2.70% of strike; uncovered) | $19.825 (limit $19.85, 1x) | Pushed, open until 12/22 | replaced: better price (#217) |
 | 216 | 12/17 11:45am | SELL CALL HOOD 1/15 75C (pop rule: 5.5% above the 12/14 close $66.95; premium 4.73% of strike; covered by Individual HOOD shares) | $3.55 (limit $3.55, 1x) | Pushed, open until 12/22 | pending |
-| 217 | 12/17 11:45am | SELL CALL META 1/15 735C (pop rule: 7.0% above the 12/14 close $659.14; premium 2.77% of strike; uncovered; replaces #215) | $20.375 (limit $20.40, 1x) | Pushed, open until 12/22 | pending |
+| 217 | 12/17 11:45am | SELL CALL META 1/15 735C (pop rule: 7.0% above the 12/14 close $659.14; premium 2.77% of strike; uncovered; replaces #215) | $20.375 (limit $20.40, 1x) | Pushed, open until 12/22 | replaced: better price (#218) |
+| 218 | 12/17 12:15pm | SELL CALL META 1/15 740C (pop rule: 7.2% above the 12/14 close $659.14; premium 2.58% of strike; uncovered; replaces #217) | $19.075 (limit $19.10, 1x) | Pushed, open until 12/22 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
