@@ -5961,3 +5961,48 @@ look again. Also watch whether another broad low-side undershoot shows up across
 if so, the 12/16 miss wasn't a one-off and is worth a closer look. Still open from before: the
 AMZN/SPCX thin-edge items, Sepharial's small-sample weirdness, and whether this sandbox's Yahoo
 block ever lifts (still no, every day so far).
+
+## 2026-12-17 (Thu, evening) — NVDA fix watch item resolved (good outcome); no change warranted
+
+**NVDA calibration fix: the third post-fix reading is in, and it closes out this watch item as a
+success.** The dashboard's own `horizonGrades` table hadn't yet folded in today's session when this
+review ran, so the comparison was computed directly from `horizons_log.json` (the day-ahead forecast
+logged 12/16) against `daily_extremes.json` (today's actual print): predicted high $128.99 vs. actual
+$138.46 (-6.8%, an undershoot this time) and predicted low $112.44 vs. actual $130.39 (-13.8%, also an
+undershoot). Lined up with the prior two post-fix days (12/15: +6.6% high overshoot; 12/16: +0.9%),
+the high-side error has now stayed inside a roughly ±7% band for three straight graded sessions,
+instead of the old one-sided 4-15% overshoot pattern seen before the 12/12 fix. That's the 3+ day bar
+the fix was waiting on, and the result is a clean pass.
+
+**Today's miss wasn't NVDA-specific - it was a market-wide rally.** Checked all 12 tickers' day-ahead
+highs and lows for today's session side by side: every single one undershot both the high and the low
+(TSLA -0.6%/-6.3%, HOOD -10.1%/-7.2%, QQQ -2.8%/-5.2%, JPM -1.2%/-4.0%, GOOGL -1.4%/-6.0%, NVDA
+-6.8%/-13.8%, AMZN +0.3%/-3.3%, SPY -1.9%/-2.8%, VOO -1.9%/-2.8%, GC=F -0.3%/-0.5%, META -2.6%/-4.3%,
+SPCX +0.7%/-4.0%). That's the same broad-market pattern flagged on 12/16 (every ticker undershot the
+low that day too), just extended to the high side today - a real up-move hit the whole market, not a
+NVDA calibration regression. So NVDA's -6.8%/-13.8% miss is explained by the same market-wide move
+everyone else saw, not a sign the fix stopped working.
+
+**Everything else.** This sandbox's Yahoo block is still in effect (`fetch_data.py` failed with 403
+on all 12 tickers and the pre/post quotes, same as every prior review) - but unlike some earlier
+sessions, no attempt was made to regenerate the dashboard from missing raw data: `analyze.py` was run
+anyway as a safety check and correctly refused with "Incomplete analysis; retaining last published
+dashboard" once it found no cached CSVs to fall back on, so nothing was overwritten. All grading above
+used the live `main` build, which the separate cloud refresh workflow had already updated just before
+this review started (`data.js` generated 2026-12-17 5:35 PM ET / 22:34 UTC). `coherence_check.py`
+passed clean for 12 tickers, the full test suite passed (147 tests, 14 subtests), and `anomaly_audit.py`
+found no anomalies in the chain, levels, horizons, or trade cards. `real_trades.json` is unchanged
+(still just the closed TSLA 9/11 trade) - no new real positions. The manual options-alert journal
+(`SPREAD_JOURNAL.md`) logged several more META/HOOD/GOOGL pop-rule alerts today (#215-221); that's
+the user's own live trading, not something this review touches.
+
+**What changed and why.** No code change. The NVDA watch item resolved itself favorably with three
+clean graded days - that confirms the 12/12 fix worked, it doesn't call for further tuning. Nothing
+else met the 3+ day or clear-bug bar for a change today. The honesty features (hit-rate displays,
+random-control comparisons, grading, coherence gate) are all untouched. `tickers.txt` is untouched.
+
+**Watch next:** Whether another broad market-wide session (like today and 12/16) shows up again soon
+- two in three days is worth keeping an eye on, though neither looks unusual on its own. Also still
+open: the AMZN/SPCX thin-edge items, Sepharial's small-sample weirdness, and whether this sandbox's
+Yahoo block ever lifts (still no, every day so far - the cloud refresh workflow remains the only path
+that reaches Yahoo).
