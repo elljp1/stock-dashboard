@@ -363,7 +363,8 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 223 | 12/18 9:32am | SELL PUT HOOD 1/15 65P (dip rule: 5.1% below the 10-day high $75.30; premium 3.87% of strike; $6,500 collateral) | $2.515 (limit $2.52, 1x) | Pushed, open until 12/23 | expired: condition gone |
 | 224 | 12/18 9:45am | SELL CALL TSLA 1/15 405C (pop rule: 5.4% above the 12/15 close $366.18; premium 2.72% of strike; uncovered) | $11.00 (limit $11.00, 1x) | Pushed, open until 12/23 | replaced: better price (#226) |
 | 225 | 12/18 11:45am | SELL CALL GOOGL 1/15 295C (pop rule: 7.4% above the 12/15 close $262.57; premium 1.92% of strike; uncovered; replaces #222) | $5.65 (limit $5.65, 1x) | Pushed, open until 12/23 | pending |
-| 226 | 12/18 11:45am | SELL CALL TSLA 1/15 410C (pop rule: 6.8% above the 12/15 close $366.18; premium 2.52% of strike; uncovered; replaces #224) | $10.35 (limit $10.35, 1x) | Pushed, open until 12/23 | pending |
+| 226 | 12/18 11:45am | SELL CALL TSLA 1/15 410C (pop rule: 6.8% above the 12/15 close $366.18; premium 2.52% of strike; uncovered; replaces #224) | $10.35 (limit $10.35, 1x) | Pushed, open until 12/23 | replaced: better price (#227) |
+| 227 | 12/18 12:15pm | SELL CALL TSLA 1/15 410C (pop rule: 7.1% above the 12/15 close $366.18; premium 2.60% of strike; uncovered; replaces #226) | $10.65 (limit $10.65, 1x) | Pushed, open until 12/23 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
