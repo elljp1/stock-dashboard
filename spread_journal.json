@@ -7899,7 +7899,7 @@
         "time": "9:32 ET",
         "contracts": 1,
         "taken": false,
-        "outcome": "pending",
+        "outcome": "expired: condition gone (12/18 9:45am; HOOD $72.61 above the $72.29 dip line)",
         "validUntil": "2026-12-23",
         "id": 223,
         "symbol": "HOOD",
@@ -7917,6 +7917,32 @@
         "appLine": "App's next turn: high 12/24 ~$77.87 (information only)",
         "reason": "Dip: $71.48 is 5.1% below the 10-day high of $75.30 (line $72.29); strike 65P (first at or below 96% of spot = $68.62; $5 strikes on 1/15); expiry 1/15 closest to 30 days; premium 3.87% of strike; no HOOD earnings before expiry.",
         "paperTest": "no new paper position: HOOD put already open in both tracks"
+      },
+      {
+        "kind": "sell call",
+        "rule": "pop",
+        "date": "2026-12-18",
+        "time": "9:45 ET",
+        "contracts": 1,
+        "taken": false,
+        "outcome": "pending",
+        "validUntil": "2026-12-23",
+        "id": 224,
+        "symbol": "TSLA",
+        "contract": "TSLA 1/15 405C",
+        "instrumentId": "3204736e-12e8-4a5d-b8e1-d283b694ed01",
+        "midAtAlert": 11.0,
+        "suggestedLimit": 11.0,
+        "delta": 0.37,
+        "spot": 385.89,
+        "popBase": 366.18,
+        "pctOfStrike": 2.72,
+        "coverage": "uncovered: needs 100 shares or naked-call approval",
+        "breakeven": 416.0,
+        "plannedExit": "Ladder: GTC buy-back $5.50 (50%) on day 0, then 20% ($8.80) days 1-2, 30% ($7.70) days 3-4, 50% days 5-7, 75% from day 8; warning only at $22.00 (2x) or a close above 405",
+        "appLine": "App's next turn: high 12/24 ~$415.36 (information only; above the strike)",
+        "reason": "Pop: $385.89 is 5.4% above the 12/15 close of $366.18 (3 sessions ago); strike 405C (first at or above 104% of spot = $401.33; no 402.5C on 1/15); expiry 1/15 closest to 30 days; premium 2.72% of strike; no TSLA earnings before expiry.",
+        "paperTest": "WAIT opened TSLA 1/15 405C at 11.00; RESELL already holds a TSLA call"
       }
     ],
     "paperTest": {
@@ -7990,6 +8016,17 @@
             "entryDate": "2026-12-17",
             "lastMark": 5.375,
             "lastMarkDate": "2026-12-17"
+          },
+          {
+            "alert": 224,
+            "symbol": "TSLA",
+            "side": "call",
+            "contract": "TSLA 1/15 405C",
+            "instrumentId": "3204736e-12e8-4a5d-b8e1-d283b694ed01",
+            "entry": 11.0,
+            "entryDate": "2026-12-18",
+            "lastMark": 11.0,
+            "lastMarkDate": "2026-12-18"
           }
         ],
         "closed": [
