@@ -357,6 +357,8 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 219 | 12/17 3:03pm | SELL CALL HOOD 1/15 75C (pop rule: 6.7% above the 12/14 close $66.95; premium 5.13% of strike; covered by Individual HOOD shares; replaces #216) | $3.85 (limit $3.85, 1x) | Pushed, open until 12/22 | replaced: better price (#221) |
 | 220 | 12/17 3:03pm | SELL CALL GOOGL 1/15 295C (pop rule: 5.2% above the 12/14 close $266.59; premium 1.94% of strike; uncovered) | $5.725 (limit $5.75, 1x) | Pushed, open until 12/22 | expired: condition gone |
 | 221 | 12/17 4:03pm | SELL CALL HOOD 1/15 80C (pop rule: 8.3% above the 12/14 close $66.95; premium 3.29% of strike; covered by Individual HOOD shares; replaces #219) | $2.635 (limit $2.64, 1x) | Pushed, open until 12/22 | pending |
+| 222 | 12/18 9:32am | SELL CALL GOOGL 1/15 290C (pop rule: 5.6% above the 12/15 close $262.57; premium 2.09% of strike; uncovered) | $6.05 (limit $6.05, 1x) | Pushed, open until 12/23 | pending |
+| 223 | 12/18 9:32am | SELL PUT HOOD 1/15 65P (dip rule: 5.1% below the 10-day high $75.30; premium 3.87% of strike; $6,500 collateral) | $2.515 (limit $2.52, 1x) | Pushed, open until 12/23 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
