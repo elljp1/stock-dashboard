@@ -6006,3 +6006,40 @@ random-control comparisons, grading, coherence gate) are all untouched. `tickers
 open: the AMZN/SPCX thin-edge items, Sepharial's small-sample weirdness, and whether this sandbox's
 Yahoo block ever lifts (still no, every day so far - the cloud refresh workflow remains the only path
 that reaches Yahoo).
+
+## 2026-12-18 (Fri, evening) — third straight low-side undershoot, but matches the existing rally explanation; no change warranted
+
+**This sandbox still cannot reach Yahoo** (`fetch_data.py` hung and was killed at the 180s mark,
+same policy-level block noted every prior review) - the separate cloud refresh workflow had already
+updated the live `main` build earlier today (`data.js` generated 2026-12-18 5:35 PM ET / 22:35 UTC,
+about 25 minutes before this review started), so nothing here was missing. `analyze.py` was run
+anyway as a safety check and correctly refused with "Incomplete analysis; retaining last published
+dashboard" (no cached CSVs in this sandbox), so nothing was overwritten. `coherence_check.py` passed
+clean for 12 tickers, the full test suite passed (147 tests, 14 subtests), and `anomaly_audit.py`
+found no anomalies in the chain, levels, horizons, or trade cards.
+
+**Grading today's session (12/18):** the dashboard's own `horizonGrades` table hadn't yet absorbed
+today's close when this review ran, so the day-ahead calls logged 12/17 were checked directly against
+`daily_extremes.json`'s 12/18 print. 11 of 12 tickers undershot the predicted low again (actual low
+printed above the predicted low): TSLA -4.3%, HOOD -2.6%, QQQ -2.2%, JPM -1.3%, GOOGL -1.8%, NVDA
+-6.7%, AMZN -9.0%, SPY -1.1%, VOO -1.5%, META -3.1%, SPCX -0.4% (only GC=F came in flat/slightly over
+at +0.2%). That's the same direction as 12/16 and 12/17 - three straight sessions where almost every
+ticker's low never got as low as forecast.
+
+**Why this isn't today's code fix.** Read through the daily-calibration block in `analyze.py`
+(`cal_dlo`/`cal_dhi`, ~line 1780): it already learns this exact ratio from a rolling 40-session median
+of actual/predicted, clipped to [0.85, 1.15], specifically so a short streak like this doesn't yank the
+calibration around - that windowing was tuned from the earlier NVDA case (7 of 8 sessions overshooting
+before the 12/12 fix) and is working as designed. A 3-day streak that's broad across all 12 tickers at
+once reads as a market-wide trait (continuing rally, lows just not getting tested), not a per-ticker
+calibration bug - the same read given for 12/16 and 12/17. Since the direction is consistent but the
+cause looks environmental rather than a flaw in the method, and the self-calibration is deliberately
+built to absorb exactly this over time rather than react to 3 days, no code change was made today.
+`real_trades.json` is unchanged (still just the 2 historical QQQ examples and the closed TSLA 9/11
+trade) - no new real positions. `tickers.txt` and the honesty features (hit-rate displays,
+random-control comparisons, grading, coherence gate) are all untouched.
+
+**Watch next:** If the low-side undershoot runs to a 4th or 5th straight broad session, that would be
+real evidence the 40-session window is too slow for the current regime and worth revisiting
+`cal_dlo`'s window length or floor. Still open: the AMZN/SPCX thin-edge items, Sepharial's small-sample
+weirdness, and whether this sandbox's Yahoo block ever lifts (still no, every day so far).
