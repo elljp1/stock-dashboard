@@ -6043,3 +6043,26 @@ random-control comparisons, grading, coherence gate) are all untouched.
 real evidence the 40-session window is too slow for the current regime and worth revisiting
 `cal_dlo`'s window length or floor. Still open: the AMZN/SPCX thin-edge items, Sepharial's small-sample
 weirdness, and whether this sandbox's Yahoo block ever lifts (still no, every day so far).
+
+## 2026-12-19 (Sat) — housekeeping fix (yesterday's update wasn't live); no new trading session, no change warranted
+
+**Found and fixed a pipeline problem first.** Yesterday's review (12/18) had committed its work, but
+those commits were never attached to the `main` branch and never pushed - the live dashboard at
+elljp1.github.io had been stuck showing Wednesday 12/17's numbers for about a day. Confirmed the
+12/18 commits were a clean continuation of history (nothing conflicting, nothing lost), fast-forwarded
+`main` to include them, and pushed - the live site is now showing the 12/18 data as it should have
+all along. Nothing in today's review below needed that fix; it's a one-time publishing slip, not a
+ticker or method problem.
+
+**Today's own run.** This sandbox still cannot reach Yahoo (same policy-level block every day so far -
+every ticker failed with a 403 at the connection level). `analyze.py` correctly refused rather than
+overwrite anything ("Incomplete analysis; retaining last published dashboard" - no cached CSVs here).
+`coherence_check.py` passed clean for all 12 tickers. Today is Saturday with no new trading session,
+so there is no new close to grade and the low-side-undershoot streak noted on 12/16, 12/17, and 12/18
+stays at 3 sessions - nothing happened today to make it a 4th. No code change made; `tickers.txt` and
+the honesty features (hit-rate displays, random-control comparisons, grading, coherence gate) untouched.
+
+**Watch for Monday (12/21):** whether the low-side undershoot extends to a 4th straight broad session
+(if so, worth revisiting `cal_dlo`'s 40-session calibration window per the 12/18 note). Also watch
+that `main` stays correctly updated and pushed each day going forward - today's fix should prevent a
+repeat, but worth a quick glance at the top of `git log` next time just in case.
