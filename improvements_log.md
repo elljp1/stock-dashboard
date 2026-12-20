@@ -6066,3 +6066,26 @@ the honesty features (hit-rate displays, random-control comparisons, grading, co
 (if so, worth revisiting `cal_dlo`'s 40-session calibration window per the 12/18 note). Also watch
 that `main` stays correctly updated and pushed each day going forward - today's fix should prevent a
 repeat, but worth a quick glance at the top of `git log` next time just in case.
+
+## 2026-12-20 (Sun) — another no-new-session weekend day; no change warranted
+
+**No new trading day to grade.** The live dashboard is already current through Friday 12/18's close
+(`data.js` last generated 2026-12-19 6:12 PM ET, `daily_extremes.json`'s last entry is still 12/18),
+and today is Sunday with markets closed, so there's nothing new to score and the 3-session low-side
+undershoot streak noted on 12/16-12/18 stays at 3 - it simply didn't get a chance to become a 4th
+today. `main` was already correctly up to date with its remote this time (no repeat of Friday's
+stranded-branch slip).
+
+**This sandbox still cannot reach Yahoo** (same policy-level 403 block at the connection level, every
+attempt failed). `analyze.py` correctly refused rather than overwrite anything ("Incomplete analysis;
+retaining last published dashboard" - no cached CSVs here). `coherence_check.py` passed clean for all
+12 tickers, the full test suite passed (147 tests, 14 subtests), and `anomaly_audit.py` found no
+anomalies across the chain, levels, horizons, or trade cards. `real_trades.json` is unchanged (still
+just the 2 historical QQQ examples and the closed TSLA 9/11 trade) - no new real positions. No code
+change made; `tickers.txt` and the honesty features (hit-rate displays, random-control comparisons,
+grading, coherence gate) are all untouched.
+
+**Watch for Monday (12/21):** the first real re-test of the low-side undershoot streak - if Monday's
+close extends it to a 4th straight broad session, that's the trigger to revisit `cal_dlo`'s 40-session
+calibration window per the 12/18 note. Also worth a quick glance at the top of `git log` each day to
+make sure the cloud refresh and this review stay properly chained onto `main`.
