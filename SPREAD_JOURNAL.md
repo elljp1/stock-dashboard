@@ -129,8 +129,8 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | Joint | Sell to open QQQ $675 call 12/31 x1 (covered, re-offer) | $17.00 GTC (extended hours) | cancelled 12/09 3:28pm, unfilled | 100 QQQ shares | 12/04 2:56pm |
 | Individual | Sell to open TSLA $330 put 1/8 x1 (cash-secured, $33,000) | $20.00 GTC (extended hours) | cancelled by user 12/18 11:35am, never filled | — | 12/09 3:30pm |
 | Joint | Sell to open TSLA $330 put 1/8 x1 (cash-secured, $33,000) | $20.00 GTC (extended hours) | cancelled by user 12/18 11:35am, never filled | — | 12/09 3:31pm |
-| Individual | Sell to open QQQ $685 call 1/15 x1 (covered) | $13.00 GTC (extended hours) | resting | — | 12/17 12:53pm |
-| Joint | Sell to open QQQ $685 call 1/15 x1 (covered) | $13.00 GTC (extended hours) | resting | — | 12/17 12:52pm |
+| Individual | Sell to open QQQ $685 call 1/15 x1 (covered) | $13.00 GTC (extended hours) | cancelled by user 12/21 1:35am, never filled | — | 12/17 12:53pm |
+| Joint | Sell to open QQQ $685 call 1/15 x1 (covered) | $13.00 GTC (extended hours) | cancelled by user 12/21 1:35am, never filled | — | 12/17 12:52pm |
 | Individual | Sell to open QQQ $675 call 12/31 x1 (covered by 100 shares) | $13.00 GTC (extended hours) | filled 11/30 10:54am at $13.00; buy to close $6.50 GTC resting (10:59am; cancelled 12/03 9:59am, re-placed at $6.50 10:02am; moved to $9.50 12/04 2:20pm; filled 2:49pm, +$350 (+27%)) | 100 QQQ shares | 11/30 10:04am |
 | Joint | Sell to open QQQ $675 call 12/31 x1 (covered by 100 shares) | $13.00 GTC (extended hours) | filled 11/30 10:54am at $13.00; buy to close $6.50 GTC resting (10:59am; cancelled 12/03 9:59am, re-placed at $6.50 10:02am; moved to $9.50 12/04 2:20pm; filled 2:49pm, +$350 (+27%)) | 100 QQQ shares | 11/30 10:04am |
 
@@ -349,23 +349,26 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 209 | 12/15 4:03pm | SELL PUT QQQ 1/15 600P (dip rule: 7.3% below the 10-day high $675.47; premium 1.85% of strike; collateral $60,000; replaces #202) | $11.125 (limit $11.13, 1x) | Pushed, open until 12/18 | expired: condition gone (12/17) |
 | 210 | 12/15 4:03pm | SELL PUT META 1/15 630P (dip rule: 5.0% below the 10-day high $692.65; premium 3.14% of strike; collateral $63,000; replaces #207) | $19.80 (limit $19.80, 1x) | Pushed, open until 12/18 | expired: condition gone (12/16) |
 | 211 | 12/16 9:32am | SELL PUT TSLA 1/15 345P (dip rule: 15.5% below the 10-day high $430.50; premium 3.46% of strike; collateral $34,500) | $11.95 (limit $11.95, 1x) | Pushed, open until 12/21 | replaced: better price (#212) |
-| 212 | 12/16 11:45am | SELL PUT TSLA 1/15 345P (dip rule: 15.8% below the 10-day high $430.50; premium 3.62% of strike; collateral $34,500; replaces #211) | $12.475 (limit $12.50, 1x) | Pushed, open until 12/21 | pending |
+| 212 | 12/16 11:45am | SELL PUT TSLA 1/15 345P (dip rule: 15.8% below the 10-day high $430.50; premium 3.62% of strike; collateral $34,500; replaces #211) | $12.475 (limit $12.50, 1x) | Pushed, open until 12/21 | expired: condition gone |
 | 213 | 12/16 2:32pm | SELL CALL TSLA 1/15 385C (pop rule: 5.2% above the 12/11 close $349.17; premium 3.30% of strike; uncovered) | $12.70 (limit $12.70, 1x) | Pushed, open until 12/21 | replaced: better price (#214) |
 | 214 | 12/16 3:03pm | SELL CALL TSLA 1/15 385C (pop rule: 5.5% above the 12/11 close $349.17; premium 3.40% of strike; uncovered; replaces #213) | $13.10 (limit $13.10, 1x) | Pushed, open until 12/21 | expired: condition gone (12/16 3:32pm) |
 | 215 | 12/17 9:45am | SELL CALL META 1/15 735C (pop rule: 6.7% above the 12/14 close $659.14; premium 2.70% of strike; uncovered) | $19.825 (limit $19.85, 1x) | Pushed, open until 12/22 | replaced: better price (#217) |
 | 216 | 12/17 11:45am | SELL CALL HOOD 1/15 75C (pop rule: 5.5% above the 12/14 close $66.95; premium 4.73% of strike; covered by Individual HOOD shares) | $3.55 (limit $3.55, 1x) | Pushed, open until 12/22 | replaced: better price (#219) |
 | 217 | 12/17 11:45am | SELL CALL META 1/15 735C (pop rule: 7.0% above the 12/14 close $659.14; premium 2.77% of strike; uncovered; replaces #215) | $20.375 (limit $20.40, 1x) | Pushed, open until 12/22 | replaced: better price (#218) |
-| 218 | 12/17 12:15pm | SELL CALL META 1/15 740C (pop rule: 7.2% above the 12/14 close $659.14; premium 2.58% of strike; uncovered; replaces #217) | $19.075 (limit $19.10, 1x) | Pushed, open until 12/22 | pending |
+| 218 | 12/17 12:15pm | SELL CALL META 1/15 740C (pop rule: 7.2% above the 12/14 close $659.14; premium 2.58% of strike; uncovered; replaces #217) | $19.075 (limit $19.10, 1x) | Pushed, open until 12/22 | replaced: better price (#229) |
 | 219 | 12/17 3:03pm | SELL CALL HOOD 1/15 75C (pop rule: 6.7% above the 12/14 close $66.95; premium 5.13% of strike; covered by Individual HOOD shares; replaces #216) | $3.85 (limit $3.85, 1x) | Pushed, open until 12/22 | replaced: better price (#221) |
 | 220 | 12/17 3:03pm | SELL CALL GOOGL 1/15 295C (pop rule: 5.2% above the 12/14 close $266.59; premium 1.94% of strike; uncovered) | $5.725 (limit $5.75, 1x) | Pushed, open until 12/22 | expired: condition gone |
 | 221 | 12/17 4:03pm | SELL CALL HOOD 1/15 80C (pop rule: 8.3% above the 12/14 close $66.95; premium 3.29% of strike; covered by Individual HOOD shares; replaces #219) | $2.635 (limit $2.64, 1x) | Pushed, open until 12/22 | pending |
 | 222 | 12/18 9:32am | SELL CALL GOOGL 1/15 290C (pop rule: 5.6% above the 12/15 close $262.57; premium 2.09% of strike; uncovered) | $6.05 (limit $6.05, 1x) | Pushed, open until 12/23 | replaced: better price (#225) |
 | 223 | 12/18 9:32am | SELL PUT HOOD 1/15 65P (dip rule: 5.1% below the 10-day high $75.30; premium 3.87% of strike; $6,500 collateral) | $2.515 (limit $2.52, 1x) | Pushed, open until 12/23 | expired: condition gone |
 | 224 | 12/18 9:45am | SELL CALL TSLA 1/15 405C (pop rule: 5.4% above the 12/15 close $366.18; premium 2.72% of strike; uncovered) | $11.00 (limit $11.00, 1x) | Pushed, open until 12/23 | replaced: better price (#226) |
-| 225 | 12/18 11:45am | SELL CALL GOOGL 1/15 295C (pop rule: 7.4% above the 12/15 close $262.57; premium 1.92% of strike; uncovered; replaces #222) | $5.65 (limit $5.65, 1x) | Pushed, open until 12/23 | pending |
+| 225 | 12/18 11:45am | SELL CALL GOOGL 1/15 295C (pop rule: 7.4% above the 12/15 close $262.57; premium 1.92% of strike; uncovered; replaces #222) | $5.65 (limit $5.65, 1x) | Pushed, open until 12/23 | replaced: better price (#230) |
 | 226 | 12/18 11:45am | SELL CALL TSLA 1/15 410C (pop rule: 6.8% above the 12/15 close $366.18; premium 2.52% of strike; uncovered; replaces #224) | $10.35 (limit $10.35, 1x) | Pushed, open until 12/23 | replaced: better price (#227) |
-| 227 | 12/18 12:15pm | SELL CALL TSLA 1/15 410C (pop rule: 7.1% above the 12/15 close $366.18; premium 2.60% of strike; uncovered; replaces #226) | $10.65 (limit $10.65, 1x) | Pushed, open until 12/23 | pending |
-| 228 | 12/18 3:45pm | SELL PUT GOOGL 1/15 270P (dip rule: 4.1% below the 10-day high $294.42; premium 1.83% of strike; $27,000 collateral) | $4.95 (limit $4.95, 1x) | Pushed, open until 12/23 | pending |
+| 227 | 12/18 12:15pm | SELL CALL TSLA 1/15 410C (pop rule: 7.1% above the 12/15 close $366.18; premium 2.60% of strike; uncovered; replaces #226) | $10.65 (limit $10.65, 1x) | Pushed, open until 12/23 | replaced: better price (#231) |
+| 228 | 12/18 3:45pm | SELL PUT GOOGL 1/15 270P (dip rule: 4.1% below the 10-day high $294.42; premium 1.83% of strike; $27,000 collateral) | $4.95 (limit $4.95, 1x) | Pushed, open until 12/23 | expired: condition gone |
+| 229 | 12/21 9:32am | SELL CALL META 1/15 760C (pop rule: 7.7% above the 12/16 close $677.91; premium 1.93% of strike; uncovered; replaces #218) | $14.70 (limit $14.70, 1x) | Pushed, open until 12/24 | pending |
+| 230 | 12/21 9:32am | SELL CALL GOOGL 1/15 307.5C (pop rule: 11.0% above the 12/16 close $266.00; premium 1.79% of strike; uncovered; replaces #225) | $5.50 (limit $5.50, 1x) | Pushed, open until 12/24 | pending |
+| 231 | 12/21 9:32am | SELL CALL TSLA 1/15 420C (pop rule: 10.2% above the 12/16 close $363.56; premium 2.18% of strike; uncovered; replaces #227) | $9.175 (limit $9.20, 1x) | Pushed, open until 12/24 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
