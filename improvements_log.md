@@ -6089,3 +6089,32 @@ grading, coherence gate) are all untouched.
 close extends it to a 4th straight broad session, that's the trigger to revisit `cal_dlo`'s 40-session
 calibration window per the 12/18 note. Also worth a quick glance at the top of `git log` each day to
 make sure the cloud refresh and this review stay properly chained onto `main`.
+
+## 2026-12-21 (Mon) — grading still lags a day behind; streak unchanged, no change warranted
+
+**Today's own run.** This sandbox still cannot reach Yahoo (same policy-level 403 block at the
+connection level, every ticker failed again). That's fine today: the cloud workflow had already
+refreshed and published a fresh build about 30 minutes before this review started (committed
+22:37 UTC / ~5:36 PM ET), so the live site is already current through today's close.
+`analyze.py` correctly refused to touch anything here (no cached CSVs in this sandbox, as every day).
+`coherence_check.py` passed clean for all 12 tickers, `anomaly_audit.py` found no anomalies across
+the chain/levels/horizons/trade cards, and the full Python test suite passed (139 tests).
+
+**Grading check, and a correction to how I read the last two days' notes.** Grading always lags one
+full business day behind the price data - today's (Monday 12/21) close is already in the dashboard,
+but it can't be scored until tomorrow's run treats it as a completed past session. So the most
+recently *graded* session is still Friday 12/18, same as Saturday and Sunday's reviews, and the
+low-side undershoot streak (10-12 of 12 tickers' predicted lows printing below where the stock
+actually bottomed, each of 12/16, 12/17, 12/18) is still sitting at 3 sessions - it hasn't had a
+chance to become a 4th yet. "Watch Monday's close" in the last two entries should have meant "watch
+Tuesday's grading of Monday's close," not tonight's review - noting that so tomorrow's check is
+pointed at the right thing.
+
+**No code change made today.** `real_trades.json` is unchanged (still just the 2 historical QQQ
+examples and the closed TSLA 9/11 trade) - no new real positions. `tickers.txt` and the honesty
+features (hit-rate displays, random-control comparisons, grading, coherence gate) are all untouched.
+
+**Watch tomorrow (12/22):** whether Monday 12/21 grades in as a 4th straight broad low-undershoot
+session once the next run scores it. If it does, that's the trigger to revisit `cal_dlo`'s 40-session
+calibration window per the 12/18 note. Also worth a quick glance at the top of `git log` each day to
+make sure the cloud refresh and this review stay properly chained onto `main`.
