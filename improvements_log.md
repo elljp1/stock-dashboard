@@ -6118,3 +6118,47 @@ features (hit-rate displays, random-control comparisons, grading, coherence gate
 session once the next run scores it. If it does, that's the trigger to revisit `cal_dlo`'s 40-session
 calibration window per the 12/18 note. Also worth a quick glance at the top of `git log` each day to
 make sure the cloud refresh and this review stay properly chained onto `main`.
+
+## 2026-12-22 (Tue) — low-undershoot streak hits its 4th-session trigger; no code change shipped, flagged for next data-connected session
+
+**Today's own run.** This sandbox still cannot reach Yahoo's price feed (same policy-level 403 block,
+all 12 tickers failed, so `fetch_data.py` correctly downloaded nothing and left no files behind).
+That's fine - the cloud workflow had already refreshed and published a fresh build about 50 minutes
+before this review started (committed 22:11 UTC / ~5:11 PM ET), so the live site is already current
+through today's (Tuesday 12/22) close. With no fresh price data and no cached CSVs sitting around,
+`analyze.py` correctly refused to touch anything ("Incomplete analysis; retaining last published
+dashboard"). `coherence_check.py` passed clean for all 12 tickers, the full Python test suite passed
+(147 tests, 14 subtests), and `anomaly_audit.py` found no anomalies across the chain, levels, horizons,
+or trade cards.
+
+**Grading: the low-undershoot streak flagged on 12/18-12/21 has now hit its trigger.** For four
+straight trading sessions in a row (Dec 16, 17, 18, and now Monday Dec 21's graded close), the
+dashboard's "how low can it go today" number came in lower than where the stock actually bottomed, on
+nearly every one of the 12 tickers each day (all 12 on 12/21; 10-11 of 12 on the three days before
+that). NVDA is the worst case - its predicted daily low has missed low by 4-14% on 8 of the last 10
+graded sessions. The high-side ("how high can it go") number does not show the same one-directional
+problem; it is roughly balanced. This is exactly the condition the 12/18 note said to watch for before
+touching the self-correcting calibration code (`cal_dlo` in `analyze.py`), and it has now been met.
+
+**No code change made today, on purpose.** The fix lives in `analyze.py`'s daily-low calibration, but
+this sandbox cannot download any price data today, so there is no way to re-run `analyze.py` and
+`coherence_check.py` afterward to confirm a change actually helps rather than quietly breaking
+something - and shipping an unverified change to the core engine is a bigger risk than one more day
+of a known, already-disclosed calibration gap (the measured low-side error is shown openly in the
+"grades" the dashboard already publishes, so nothing is being hidden from view in the meantime).
+Shipping it safely needs a session where the price-data fetch actually works, so the change can be
+tested end to end before it goes live. Flagging this clearly so that session makes the fix rather than
+re-discovering the same pattern again.
+
+Trade cards: a quick spot check of several option-card ideas logged around 12/10 (TSLA, NVDA, SPY
+cash-secured-put ideas) shows their breakeven prices are still comfortably clear of the stock's actual
+price action since - no card is in trouble. `real_trades.json` is unchanged (still just the 2
+historical QQQ examples and the closed TSLA 9/11 trade) - no new real positions, and none should be;
+this review only grades and studies, it never places trades. `tickers.txt` and the honesty features
+(hit-rate displays, random-control comparisons, grading, coherence gate) are all untouched.
+
+**Watch tomorrow (12/23):** first, whether the price-data fetch works - if it does, that is the day to
+make the `cal_dlo` calibration fix and verify it with a real `analyze.py` + `coherence_check.py` run
+before shipping. Second, whether the low-undershoot streak extends further or starts correcting on its
+own as the 40-session calibration window keeps adjusting. Also worth a quick glance at the top of
+`git log` each day to make sure the cloud refresh and this review stay properly chained onto `main`.
