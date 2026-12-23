@@ -6162,3 +6162,54 @@ make the `cal_dlo` calibration fix and verify it with a real `analyze.py` + `coh
 before shipping. Second, whether the low-undershoot streak extends further or starts correcting on its
 own as the 40-session calibration window keeps adjusting. Also worth a quick glance at the top of
 `git log` each day to make sure the cloud refresh and this review stay properly chained onto `main`.
+
+## 2026-12-23 (Wed) — undershoot streak extends to a 5th session but shrinks sharply; still no verified fix possible, no change shipped
+
+**Today's own run.** This sandbox hit the same policy-level 403 block on Yahoo's price feed as the
+last several reviews - all 12 tickers failed and `fetch_data.py` correctly left no files behind, so
+`analyze.py` correctly refused to touch anything ("Incomplete analysis; retaining last published
+dashboard") rather than run on stale or missing inputs. That is fine because the cloud workflow had
+already refreshed and published a fresh build at 5:37 PM ET today, so the live site is already current
+through today's (Wednesday 12/23) session. `coherence_check.py` passed clean for all 12 tickers, the
+full test suite passed (147 tests, 14 subtests), and `anomaly_audit.py` found no anomalies across the
+chain, levels, horizons, or trade cards. One housekeeping note: this sandbox's local copy of `main` had
+gone stale (pointing at Monday's commit) while the checked-out code was already sitting on today's
+latest cloud-refresh commit; a fresh fetch confirmed the two are the same history and resynced `main`
+to match, so nothing here was at risk of pushing on top of out-of-date code.
+
+**Grading: the low-undershoot streak flagged on 12/18-12/22 has now reached a 5th straight graded
+session (12/16 through 12/22, the most recent graded close), but the size of the miss shrank a lot on
+the newest graded day.** Every one of the 12 tickers again printed a lower actual low than the
+dashboard's predicted daily low on 12/22, continuing the pattern - but the misses that day were much
+smaller than the four sessions before (e.g. NVDA's low-side miss eased from -8.0% on 12/21 to -1.6% on
+12/22; TSLA from -3.2% to -1.1%; most other tickers to within a point or two of zero). The catch:
+12/22's high-side numbers flipped mostly positive the same day (actual highs running above the
+predicted high on most tickers, e.g. TSLA +5.4%, NVDA +7.9%, QQQ +4.9%), which looks less like the
+daily-low calibration quietly fixing itself and more like 12/22 simply being a broad up day across the
+board - both ends of the range got pulled the same direction by the market move, not by the model
+getting better. One session of data is not enough to tell those two explanations apart.
+
+**No code change made today, on purpose, for the same reason as 12/22.** The fix still lives in
+`analyze.py`'s daily-low calibration (`cal_dlo`), and this sandbox still cannot download fresh price
+data, so there is still no way to make a change and then confirm with a real `analyze.py` +
+`coherence_check.py` run that it helps rather than breaks something. Shipping an unverified change to
+the core engine remains a bigger risk than one more day of a known, already-disclosed gap - the
+measured low-side error is shown openly in the published grades, so nothing is being hidden. This is
+now two scheduled reviews in a row blocked from fixing a flagged pattern purely by the sandbox's
+network restriction, not by any lack of evidence; the fix needs a session where `fetch_data.py` can
+actually reach Yahoo.
+
+Trade cards: spot-checked the newest TSLA cards logged 12/22 (the Dec 30 $395/$415 call spread riding
+to the projected 12/24 high, and the Jan 22 $350 put at the projected 1/4 low) - too new to grade, but
+TSLA's spot today ($394.51) sits right in line with the thesis so far. `real_trades.json` is unchanged
+(still just the 2 historical QQQ examples and the closed TSLA 9/11 trade) - no new real positions, and
+none should be; this review only grades and studies, it never places trades. `tickers.txt` and the
+honesty features (hit-rate displays, random-control comparisons, grading, coherence gate) are all
+untouched.
+
+**Watch tomorrow (12/24):** first, whether the price-data fetch finally works - if it does, that is the
+day to make the `cal_dlo` fix and verify it end to end before shipping. Second, whether the next graded
+session (12/23) keeps the smaller low-side miss seen on 12/22, which would start to support a genuine
+calibration improvement, or whether the miss widens back out, which would point to 12/22 having just
+been an up day. Also worth a quick glance at the top of `git log` each day, and at whether `main` and
+`origin/main` actually agree, since today's housekeeping note shows that drift can happen quietly.
