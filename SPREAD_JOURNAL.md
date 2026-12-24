@@ -131,6 +131,8 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | Joint | Sell to open TSLA $330 put 1/8 x1 (cash-secured, $33,000) | $20.00 GTC (extended hours) | cancelled by user 12/18 11:35am, never filled | — | 12/09 3:31pm |
 | Individual | Sell to open QQQ $685 call 1/15 x1 (covered) | $13.00 GTC (extended hours) | cancelled by user 12/21 1:35am, never filled | — | 12/17 12:53pm |
 | Joint | Sell to open QQQ $685 call 1/15 x1 (covered) | $13.00 GTC (extended hours) | cancelled by user 12/21 1:35am, never filled | — | 12/17 12:52pm |
+| Individual | Sell to open QQQ $685 call 1/29 x1 (covered) | $16.00 GTC (extended hours) | resting, unfilled | — | 12/24 12:39pm |
+| Joint | Sell to open QQQ $685 call 1/29 x1 (covered) | $16.00 GTC (extended hours) | resting, unfilled | — | 12/24 12:40pm |
 | Individual | Sell to open QQQ $675 call 12/31 x1 (covered by 100 shares) | $13.00 GTC (extended hours) | filled 11/30 10:54am at $13.00; buy to close $6.50 GTC resting (10:59am; cancelled 12/03 9:59am, re-placed at $6.50 10:02am; moved to $9.50 12/04 2:20pm; filled 2:49pm, +$350 (+27%)) | 100 QQQ shares | 11/30 10:04am |
 | Joint | Sell to open QQQ $675 call 12/31 x1 (covered by 100 shares) | $13.00 GTC (extended hours) | filled 11/30 10:54am at $13.00; buy to close $6.50 GTC resting (10:59am; cancelled 12/03 9:59am, re-placed at $6.50 10:02am; moved to $9.50 12/04 2:20pm; filled 2:49pm, +$350 (+27%)) | 100 QQQ shares | 11/30 10:04am |
 
