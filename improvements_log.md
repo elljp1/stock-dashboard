@@ -6213,3 +6213,47 @@ session (12/23) keeps the smaller low-side miss seen on 12/22, which would start
 calibration improvement, or whether the miss widens back out, which would point to 12/22 having just
 been an up day. Also worth a quick glance at the top of `git log` each day, and at whether `main` and
 `origin/main` actually agree, since today's housekeeping note shows that drift can happen quietly.
+
+## 2026-12-24 (Thu, half day) — undershoot streak reaches a 6th graded session; still no verified fix possible, no change shipped
+
+**Today's own run.** This sandbox hit the same policy-level 403 block on Yahoo's price feed as every
+review since 12/18 - all 12 tickers failed in `fetch_data.py` and no files were left behind, so
+`analyze.py` correctly refused to touch anything ("Incomplete analysis; retaining last published
+dashboard") rather than run on stale or missing inputs. That's fine because the cloud workflow had
+already refreshed and published a fresh build about 25 minutes before this review started (committed
+22:37 UTC / ~5:37 PM ET on this half trading day), so the live site is already current through today's
+close. `coherence_check.py` passed clean for all 12 tickers, the full Python test suite passed (139
+tests), and `anomaly_audit.py` found no anomalies across the chain, levels, horizons, or trade cards.
+Local `main` matched `origin/main` exactly before and after this review - no drift to fix this time.
+
+**Grading: the low-undershoot streak now covers a 6th straight graded session.** The most recently
+graded close is 12/23 (grading always lags a day behind the live price data). On that session, all 12
+of 12 tickers again printed an actual low lower than the dashboard's predicted daily low, continuing
+the run that started 12/16. The high side stayed mixed/slightly positive (predicted high above actual
+high on most names, e.g. TSLA +4.9%, NVDA -0.9% being the exception). Reading `analyze.py`'s own
+`cal_dlo`/`cal_dhi` calibration code confirms this is already a *known, self-correcting* mechanism -
+it medians the most recent 40 graded sessions' actual/predicted ratio per ticker and clips the
+adjustment to 0.85-1.15 - so the persistent miss means either the 40-session window is reacting too
+slowly to a regime shift, or 0.85 is clipping the correction before it reaches the true ratio for some
+names (NVDA's recent ratios look closest to the clip edge). This matches the exact diagnosis flagged
+on 12/18 and reconfirmed on every review since.
+
+**No code change made today, on purpose, for the same reason as every day since 12/18.** The fix
+belongs in `cal_dlo`'s window/clip parameters in `analyze.py`, but with no price data reachable today,
+there is no way to make that change and then re-run `analyze.py` + `coherence_check.py` to confirm it
+actually helps rather than quietly breaking the forecast for some ticker. An unverified change to the
+core engine is a bigger risk than one more day of a gap that is already shown openly in the published
+grades. `real_trades.json` is unchanged (still just the 2 historical QQQ examples and the closed TSLA
+9/11 trade) - no new real positions, and none should be; this review only grades and studies, it never
+places trades. `tickers.txt` and the honesty features (hit-rate displays, random-control comparisons,
+grading, coherence gate) are all untouched. Note: today's automated ledger shows a paper-test option
+roll (GOOGL/QQQ/META puts closed and re-sold for 1/22 expiry) - that is the existing paper-trading
+scan logging its own rolls, not an action taken by this review.
+
+**Watch tomorrow (12/25, holiday - markets closed):** no new session to grade, so the streak will sit
+at 6 unless Thursday 12/24's close (today, graded tomorrow once there's a next session to compare
+against) extends or breaks it. The real test is still whichever review first gets a working
+`fetch_data.py` - that is the day to make the `cal_dlo` window/clip fix and verify it end to end with
+a real `analyze.py` + `coherence_check.py` run before shipping, rather than re-logging the same
+diagnosis again. Also worth a quick glance at the top of `git log` each day to confirm `main` and
+`origin/main` still agree.
