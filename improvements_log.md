@@ -6257,3 +6257,52 @@ against) extends or breaks it. The real test is still whichever review first get
 a real `analyze.py` + `coherence_check.py` run before shipping, rather than re-logging the same
 diagnosis again. Also worth a quick glance at the top of `git log` each day to confirm `main` and
 `origin/main` still agree.
+
+## 2026-12-25 (Fri, Christmas - markets closed) — the 6-session low-undershoot streak just broke, but for a reason that argues against a code fix, not for one
+
+**Today's own run.** Same policy-level 403 block on Yahoo's price feed as every review since 12/18 -
+all 12 tickers failed in `fetch_data.py`, and `analyze.py` correctly refused to touch anything
+("Incomplete analysis; retaining last published dashboard") since there were no price files to work
+from. That's fine because the cloud workflow had already refreshed and published at 10:36 PM UTC
+today (before markets closed for the holiday), so the live site is current. `coherence_check.py`
+passed clean for all 12 tickers, the full Python test suite passed (147 tests, 14 subtests), and
+`anomaly_audit.py` found no anomalies across the chain, levels, horizons, or trade cards. Markets are
+shut for Christmas today, so there is no new session to grade - the most recently graded close is
+still Thursday 12/24 (a half day, early close at 1 PM ET).
+
+**Grading: the streak broke, but the explanation points at the calendar, not the model.** Checked the
+most recently graded session (12/24) directly against the live predicted daily low/high for every
+ticker. For the first time since the streak started on 12/16, all 12 of 12 tickers flipped the
+*opposite* way: every actual low printed *above* the predicted low (misses of +1.2% to +6.2%, e.g.
+NVDA +6.2%, GOOGL +5.1%), and every actual high printed *below* the predicted high (e.g. TSLA -3.1%,
+QQQ -2.8%). That looks at first glance like the `cal_dlo` fix finally arriving on its own - except
+checking the actual realized daily range tells a simpler story: 12/24 was a half trading day (markets
+closed at 1 PM ET for Christmas Eve), and 11 of the 12 tickers printed a daily high-low range well
+under half their trailing 9-day average (SPY 0.57% vs. 1.48% average; QQQ 0.73% vs. 2.03%; NVDA 2.64%
+vs. 4.59%). A session with roughly half the normal trading hours naturally has a narrower range, so
+*both* the predicted floor and the predicted ceiling - sized for a full six-and-a-half-hour session -
+missed on the same side (too wide) for every single ticker at once. That is a much better explanation
+than "the model got better overnight," and it also fits the data: a genuine calibration fix would be
+expected to narrow the *low-side* miss specifically, not flip both the high side and the low side the
+same way across all 12 names simultaneously. Net read: the 6-session undershoot streak (12/16-12/23)
+is still unresolved and still points at the same `cal_dlo` window/clip issue flagged on 12/18; 12/24's
+reversal is a half-day artifact, not evidence the underlying problem fixed itself.
+
+**No code change made today, for two separate reasons.** First, this is still a single half-day
+data point about a different (calendar/session-length) issue, not 3+ sessions of evidence about it,
+so it does not clear the bar for a change on its own. Second, and still the binding constraint, this
+sandbox still cannot reach Yahoo, so there is no way to make either the standing `cal_dlo` fix or a new
+half-day-range adjustment and then verify it with a real `analyze.py` + `coherence_check.py` run before
+shipping. `real_trades.json` is unchanged (still just the 2 historical QQQ examples and the closed
+TSLA 9/11 trade) - no new real positions, and none should be; this review only grades and studies, it
+never places trades. `tickers.txt` and the honesty features (hit-rate displays, random-control
+comparisons, grading, coherence gate) are all untouched.
+
+**Watch next (Monday 12/28, first full regular session back):** that is the session that actually
+tests the standing `cal_dlo` diagnosis - a full-length trading day should either resume the low-side
+undershoot (confirming the 40-session window/0.85 clip is still the real bug) or keep tracking cleanly
+(which would say 12/24's flip carried into a genuine improvement, though a half day plus a weekend gap
+would be an odd place for that to happen). Whichever review first gets a working `fetch_data.py`
+should use that day to make the `cal_dlo` window/clip fix and verify it end to end, rather than
+re-logging the same diagnosis again. Also worth a quick glance at the top of `git log` each day to
+confirm `main` and `origin/main` still agree.
