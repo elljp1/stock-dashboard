@@ -6356,3 +6356,47 @@ is the real test of the `cal_dlo` diagnosis, and whichever review first gets a w
 should use it to make and verify the fix. Also: keep running the `git fetch` + compare-to-origin check
 added today at the start of every review, since this is the first time it actually caught real drift
 rather than finding everything already in sync.
+
+## 2026-12-27 (Sun, markets closed) — main/origin check clean this time; grade + log only, no code change
+
+**Housekeeping check (the one added yesterday):** ran `git fetch` and compared `origin/main` to local
+`HEAD` before anything else. This time everything matched exactly - no drift. One thing worth noting:
+between yesterday's review and today's, the separate cloud refresh workflow ran once more on its own
+(Saturday 12/26, 11:13 PM UTC) and pushed a commit on top of yesterday's review. That's the workflow
+doing its normal job, not a problem, but it means this review is grading a repo state that already
+moved since the last human-readable log entry - worth remembering that the daily log can be one cloud-
+refresh behind the moment it's written.
+
+**Today's own run.** Same policy-level 403 block on Yahoo's price feed in this sandbox as every review
+since 12/18 - all 12 tickers failed in `fetch_data.py` (confirmed via the agent-proxy error: "no rule
+or network setting allows this host"), no CSVs were left behind, and `analyze.py` correctly refused to
+touch anything ("Incomplete analysis; retaining last published dashboard"). `coherence_check.py` passed
+clean for all 12 tickers, and the full test suite passed (147 tests, 14 subtests, all green).
+
+**Anomaly audit is clean today** - zero flags, where recent days have shown the "chain still shows a
+PAST event" staleness warning on non-trading days. That's because Saturday's cloud refresh already
+rolled the confluence chain forward (it logged fresh forward-looking predictions dated 12/26 for TSLA
+and the other 11 tickers, out to early January), so the chain isn't pointing at a stale past date today.
+
+**Grading: still nothing new.** `daily_extremes.json` was last written 12/25 and its most recent
+recorded session is still Thursday 12/24 (the half day) - Friday was a holiday, Saturday and today are
+weekend, so there is no new close to grade. Saturday's cloud-refresh commit only added new forward-
+looking entries to `predictions_log.json` and `trades_log.json` (both dated 12/26); it did not resolve
+any existing prediction against a new actual price, since there was no new trading session for it to
+resolve against. The standing diagnosis is unchanged from the last two entries: the 6-session daily-low
+undershoot streak (12/16-12/23) in `cal_dlo` is still unresolved, and Thursday 12/24 is still read as a
+half-day-range artifact rather than a genuine fix. No new data exists to move that read either way.
+
+**No code change made today**, for the same two reasons as every day since 12/18: no new graded session
+exists to confirm or disconfirm the `cal_dlo` pattern, and this sandbox still can't reach Yahoo, so any
+fix still can't be verified end-to-end with a real `analyze.py` + `coherence_check.py` run before
+shipping. `real_trades.json` is unchanged (still just the 2 historical QQQ examples and the closed TSLA
+9/11 trade) - no new real positions, and none should be; this review only grades and studies, it never
+places trades. `tickers.txt` and the honesty features (hit-rate displays, random-control comparisons,
+grading, coherence gate) are all untouched.
+
+**Watch next (Monday 12/28, first full regular session back):** unchanged - that session is the real
+test of the `cal_dlo` diagnosis, and whichever review first gets a working `fetch_data.py` should use it
+to make and verify the fix. Keep running the `git fetch` + compare-to-origin check at the start of every
+review, and keep in mind the cloud workflow can push between reviews, so always re-check the live state
+rather than assuming it matches the last log entry.
