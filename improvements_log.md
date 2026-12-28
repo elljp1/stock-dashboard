@@ -6400,3 +6400,59 @@ test of the `cal_dlo` diagnosis, and whichever review first gets a working `fetc
 to make and verify the fix. Keep running the `git fetch` + compare-to-origin check at the start of every
 review, and keep in mind the cloud workflow can push between reviews, so always re-check the live state
 rather than assuming it matches the last log entry.
+
+## 2026-12-28 (Mon, first full regular session back) — direct test of the cal_dlo clip theory: it's disconfirmed, and the streak broke on its own; grade + log only, no code change
+
+**Today's own run.** Same policy-level 403 block on Yahoo's price feed in this sandbox as every review
+since 12/18 - all 12 tickers failed in `fetch_data.py`, no CSVs left behind, and `analyze.py` correctly
+refused to touch anything ("Incomplete analysis; retaining last published dashboard"). That's fine
+because the separate cloud refresh workflow had already run successfully five times today (most
+recently 22:37 UTC / ~5:37 PM ET) and the live site is fully current through today's close.
+`coherence_check.py` passed clean for all 12 tickers, the full Python test suite passed (139 tests),
+and `anomaly_audit.py` found zero anomalies across the chain, levels, horizons, and trade cards. `git
+fetch` confirmed local `main` matches `origin/main` exactly.
+
+**Grading: today was the real test flagged on every review since 12/22, and it answers the open
+question two ways.** Since the cloud workflow's own `analyze.py` had already produced fresh,
+real `horizons_log.json` and `daily_extremes.json` entries through today's close, I reproduced the
+exact `cal_dlo`/`cal_dhi` calibration computation from `analyze.py` (~line 1780) standalone against
+those committed ledgers, rather than needing my own price fetch to check it. Two findings:
+
+1. **The "0.85-clip" theory floated since 12/18 is disconfirmed.** The actual rolling-40-session median
+   ratio for every one of the 12 tickers currently sits between 1.004 and 1.021 - nowhere near the 0.85
+   floor the prior entries speculated might be binding (NVDA, the ticker flagged as "closest to the
+   clip edge," is actually at 1.015). The calibration has been applying a small, sane upward nudge to
+   the daily-low prediction this whole time; it was never stuck at a clip boundary. That speculation
+   can be retired rather than re-raised on future reviews.
+2. **The streak broke the same day, uniformly, across every ticker.** The 7 sessions 12/16-12/24 all
+   showed the actual/predicted daily-low ratio well above 1 (roughly 1.01-1.16 depending on ticker -
+   predictions running more bearish than what printed). Today, 12/28, that ratio landed between 0.983
+   and 1.001 for all 12 of 12 tickers at once. A uniform same-day shift across every name, right after a
+   full week of market closures and half days, reads as the broad rally pausing/consolidating (same
+   explanation the 12/25 entry already favored over a code fix), not the per-ticker calibration
+   suddenly correcting itself for 12 different tickers simultaneously.
+
+**Trade-card spot check backs up the same "market pattern, not model flaw" read.** TSLA's two most
+recent "ride to the high" call-spread cards both missed their target: the 12/18 card wanted $427.28 by
+Thu 12/24 (Dec 31 $395/$430 spread) and the 12/22 card wanted $413.50 by the same date (Dec 30 $395/$415
+spread); TSLA's actual 12/24 high was $399.50, short of both, so neither spread would have been worth
+much by expiry. The paired "sell put" income legs on those same cards (breakevens $370.90 and $374.66)
+stayed safe throughout, since spot never got near them (TSLA closed today at $384.74). Both the
+low-side undershoot and the high-side overshoot point the same direction over this stretch: the model
+was pricing in more movement, both up and down, than a holiday-thinned, largely sideways market
+actually delivered - consistent with a seasonal/liquidity effect rather than a bug in either
+calibration.
+
+**No code change made today.** The clip-floor hypothesis that was the leading candidate for a `cal_dlo`
+fix is now actively ruled out by direct measurement, not just unverified, and the pattern it was meant
+to explain broke on its own the moment real trading resumed - there is no live 3+-day pattern left to
+fix. `real_trades.json` is unchanged (still just the 2 historical QQQ examples and the closed TSLA
+9/11 trade) - no new real positions, and none should be; this review only grades and studies, it never
+places trades. `tickers.txt` and the honesty features (hit-rate displays, random-control comparisons,
+grading, coherence gate) are all untouched.
+
+**Watch tomorrow (12/29):** whether the next graded session keeps the daily-low ratio near 1.0 (confirming
+the holiday lull explanation) or drifts back above 1.0 (which would just mean the 40-session window is
+still carrying some of last week's bias forward, not that the clip theory was right after all - that
+theory is now closed). Also keep running the `git fetch` + compare-to-origin check at the start of every
+review.
