@@ -380,7 +380,8 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 238 | 12/28 9:32am | SELL PUT HOOD 1/29 72P (dip rule: 5.1% below the 10-day high $79.26; premium 5.17% of strike; $7,200 collateral) | $3.725 (limit $3.75, 1x) | Pushed, open until 12/31 | replaced: better price |
 | 239 | 12/28 9:32am | SELL PUT TSLA 1/29 370P (dip rule: 4.5% below the 10-day high $406.20; premium 3.34% of strike; $37,000 collateral; spans TSLA 1/27 report) | $12.35 (limit $12.35, 1x) | Pushed, open until 12/31 | replaced: better price |
 | 240 | 12/28 9:45am | SELL PUT TSLA 1/29 365P (dip rule: 5.8% below the 10-day high $406.20; premium 3.43% of strike; $36,500 collateral; replaces #239; spans TSLA 1/27 report) | $12.525 (limit $12.55, 1x) | Pushed, open until 12/31 | pending |
-| 241 | 12/28 2:32pm | SELL PUT HOOD 1/29 71P (dip rule: 6.6% below the 10-day high $79.26; premium 4.93% of strike; $7,100 collateral; replaces #238) | $3.50 (limit $3.50, 1x) | Pushed, open until 12/31 | pending |
+| 241 | 12/28 2:32pm | SELL PUT HOOD 1/29 71P (dip rule: 6.6% below the 10-day high $79.26; premium 4.93% of strike; $7,100 collateral; replaces #238) | $3.50 (limit $3.50, 1x) | Pushed, open until 12/31 | replaced: better price |
+| 242 | 12/29 12:15pm | SELL PUT HOOD 1/29 69P (dip rule: 8.2% below the 10-day high $79.26; premium 4.35% of strike; $6,900 collateral; replaces #241) | $3.00 (limit $3.00, 1x) | Pushed, open until 1/4 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
