@@ -388,9 +388,10 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 246 | 12/30 10:32am | SELL PUT META 1/29 680P (dip rule: 4.3% below the 10-day high $744.64; premium 3.07% of strike; $68,000 collateral; spans META 1/27 report) | $20.90 (limit $20.90, 1x) | Pushed, open until 1/5 | replaced: better price |
 | 247 | 12/30 10:32am | SELL PUT GOOGL 1/29 270P (dip rule: 4.6% below the 10-day high $296.69; premium 1.79% of strike; $27,000 collateral; replaces #244) | $4.825 (limit $4.85, 1x) | Pushed, open until 1/5 | replaced: better price |
 | 248 | 12/30 10:32am | SELL PUT HOOD 1/29 68P (dip rule: 10.2% below the 10-day high $79.26; premium 4.63% of strike; $6,800 collateral; replaces #243) | $3.15 (limit $3.15, 1x) | Pushed, open until 1/5 | replaced: better price |
-| 249 | 12/30 11:45am | SELL PUT META 1/29 675P (dip rule: 5.0% below the 10-day high $744.64; premium 3.12% of strike; $67,500 collateral; spans META 1/27 report; replaces #246) | $21.05 (limit $21.05, 1x) | Pushed, open until 1/5 | pending |
+| 249 | 12/30 11:45am | SELL PUT META 1/29 675P (dip rule: 5.0% below the 10-day high $744.64; premium 3.12% of strike; $67,500 collateral; spans META 1/27 report; replaces #246) | $21.05 (limit $21.05, 1x) | Pushed, open until 1/5 | replaced: better price |
 | 250 | 12/30 11:45am | SELL PUT GOOGL 1/29 270P (dip rule: 5.1% below the 10-day high $296.69; premium 2.00% of strike; $27,000 collateral; replaces #247) | $5.40 (limit $5.40, 1x) | Pushed, open until 1/5 | pending |
 | 251 | 12/30 11:45am | SELL PUT HOOD 1/29 67P (dip rule: 11.1% below the 10-day high $79.26; premium 4.59% of strike; $6,700 collateral; replaces #248) | $3.075 (limit $3.10, 1x) | Pushed, open until 1/5 | pending |
+| 252 | 12/30 12:15pm | SELL PUT META 1/29 675P (dip rule: 5.0% below the 10-day high $744.64; premium 3.23% of strike; $67,500 collateral; spans META 1/27 report; replaces #249) | $21.775 (limit $21.80, 1x) | Pushed, open until 1/5 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
