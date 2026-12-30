@@ -384,7 +384,7 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 242 | 12/29 12:15pm | SELL PUT HOOD 1/29 69P (dip rule: 8.2% below the 10-day high $79.26; premium 4.35% of strike; $6,900 collateral; replaces #241) | $3.00 (limit $3.00, 1x) | Pushed, open until 1/4 | replaced: better price |
 | 243 | 12/29 2:32pm | SELL PUT HOOD 1/29 68P (dip rule: 9.3% below the 10-day high $79.26; premium 4.26% of strike; $6,800 collateral; replaces #242) | $2.90 (limit $2.90, 1x) | Pushed, open until 1/4 | pending |
 | 244 | 12/30 9:32am | SELL PUT GOOGL 1/29 270P (dip rule: 4.4% below the 10-day high $296.69; premium 1.68% of strike; $27,000 collateral) | $4.525 (limit $4.55, 1x) | Pushed, open until 1/5 | pending |
-| 245 | 12/30 9:32am | SELL PUT META 1/29 685P (dip rule: 4.1% below the 10-day high $744.64; premium 3.28% of strike; $68,500 collateral; spans META 1/27 report) | $22.45 (limit $22.45, 1x) | Pushed, open until 1/5 | pending |
+| 245 | 12/30 9:32am | SELL PUT META 1/29 685P (dip rule: 4.1% below the 10-day high $744.64; premium 3.28% of strike; $68,500 collateral; spans META 1/27 report) | $22.45 (limit $22.45, 1x) | Pushed, open until 1/5 | expired: condition gone (12/30 9:45am) |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
 
