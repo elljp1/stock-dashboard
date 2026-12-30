@@ -8501,6 +8501,58 @@
         "appLine": "App's next turn: low 1/4 ~$63.93 (information only; below the strike and the $65.10 breakeven)",
         "reason": "Dip: $71.86 is 9.3% below the 10-day high of $79.26 (line $76.09); strike 68P (first at or below 96% of spot = $68.99); expiry 1/29 closest to 30 days (31); premium 4.26% of strike; replaces #242 (69P mid up $0.33 to $3.325); no HOOD earnings before expiry.",
         "paperTest": "no new paper position: WAIT holds HOOD 1/29 72P (#238), RESELL holds HOOD 1/8 71P"
+      },
+      {
+        "kind": "sell put",
+        "rule": "dip",
+        "date": "2026-12-30",
+        "time": "9:32 ET",
+        "contracts": 1,
+        "taken": false,
+        "outcome": "pending",
+        "validUntil": "2027-01-05",
+        "id": 244,
+        "symbol": "GOOGL",
+        "contract": "GOOGL 1/29 270P",
+        "instrumentId": "e0d75fa0-b83c-46cd-b56a-5a6d693ccaf5",
+        "midAtAlert": 4.525,
+        "suggestedLimit": 4.55,
+        "delta": -0.27,
+        "spot": 283.56,
+        "tenDayHigh": 296.69,
+        "pctOfStrike": 1.68,
+        "collateral": "$27,000 cash-secured; Individual or Joint (too large for Agentic's ~$8,600)",
+        "breakeven": 265.45,
+        "plannedExit": "Ladder: GTC buy-back $2.28 (50%) on day 0, then 20% ($3.65) days 1-2, 30% ($3.20) days 3-4, 50% days 5-7, 75% from day 8; warning only at $9.10 (2x) or a close below 270",
+        "appLine": "App's next turn: low 1/4 ~$267.23 (information only; below the strike, above the $265.45 breakeven)",
+        "reason": "Dip: $283.56 is 4.4% below the 10-day high of $296.69 (line $284.82); strike 270P (first at or below 96% of spot = $272.22); expiry 1/29 closest to 30 days; premium 1.68% of strike; wide opening market $4.05/$5.00; next GOOGL report 2/3 (unverified) is after expiry.",
+        "paperTest": "opened in WAIT at 4.525; RESELL holds GOOGL 1/22 280P"
+      },
+      {
+        "kind": "sell put",
+        "rule": "dip",
+        "date": "2026-12-30",
+        "time": "9:32 ET",
+        "contracts": 1,
+        "taken": false,
+        "outcome": "pending",
+        "validUntil": "2027-01-05",
+        "id": 245,
+        "symbol": "META",
+        "contract": "META 1/29 685P",
+        "instrumentId": "a526cf97-2823-4114-9418-24f980aa2ebe",
+        "midAtAlert": 22.45,
+        "suggestedLimit": 22.45,
+        "delta": -0.34,
+        "spot": 714.36,
+        "tenDayHigh": 744.64,
+        "pctOfStrike": 3.28,
+        "collateral": "$68,500 cash-secured; Individual or Joint (too large for Agentic's ~$8,600)",
+        "breakeven": 662.55,
+        "plannedExit": "Ladder: GTC buy-back $11.25 (50%) on day 0, then 20% ($17.95) days 1-2, 30% ($15.70) days 3-4, 50% days 5-7, 75% from day 8; warning only at $44.90 (2x) or a close below 685",
+        "appLine": "App's next turn: high 12/30 ~$746.13 (information only)",
+        "reason": "Dip: $714.36 is 4.1% below the 10-day high of $744.64 (line $714.85); strike 685P (first at or below 96% of spot = $685.78); expiry 1/29 closest to 30 days; premium 3.28% of strike; wide opening market $21.25/$23.65. Spans META 1/27 report.",
+        "paperTest": "opened in WAIT at 22.45; RESELL holds META 1/22 705P"
       }
     ],
     "paperTest": {
@@ -8563,6 +8615,24 @@
             "entryDate": "2026-12-28",
             "lastMark": 4.3,
             "lastMarkDate": "2026-12-29"
+          },
+          {
+            "alert": 244,
+            "symbol": "GOOGL",
+            "side": "put",
+            "contract": "GOOGL 1/29 270P",
+            "instrumentId": "e0d75fa0-b83c-46cd-b56a-5a6d693ccaf5",
+            "entry": 4.525,
+            "entryDate": "2026-12-30"
+          },
+          {
+            "alert": 245,
+            "symbol": "META",
+            "side": "put",
+            "contract": "META 1/29 685P",
+            "instrumentId": "a526cf97-2823-4114-9418-24f980aa2ebe",
+            "entry": 22.45,
+            "entryDate": "2026-12-30"
           }
         ],
         "closed": [
