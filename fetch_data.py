@@ -44,6 +44,10 @@ def fetch(ticker, rng, interval, tries=3):
     }, index=pd.to_datetime(ts, unit="s", utc=True).tz_convert(ET))
     df.index.name = "Datetime"
     df = df.dropna(subset=["Open", "High", "Low", "Close"])
+    # Yahoo sometimes emits a still-in-progress bar (seen on GC=F) with a real
+    # Close but Open/High/Low all 0 - drop those rather than let a $0 price
+    # corrupt swing-low/high math downstream.
+    df = df[(df[["Open", "High", "Low", "Close"]] > 0).all(axis=1)]
     return df, res["meta"]
 
 

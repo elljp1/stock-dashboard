@@ -11,7 +11,6 @@ import time
 import bisect
 import math
 import string
-import traceback
 import pandas as pd
 import numpy as np
 import ephem
@@ -1478,14 +1477,6 @@ def analyze(tkr):
         # the time available - a level 15% away is not reachable in 9 sessions
         _ceil = last_close * (1 + cap)
         _floor = last_close * (1 - cap)
-        if tkr == "GC=F":
-            print(f"DEBUG GC=F k={k} ty={ty} base={base} price={price} cap={cap} "
-                  f"last_close={last_close} med_up={med_up} med_dn={med_dn} "
-                  f"cal_hi={cal_hi} cal_lo={cal_lo} ahead={ahead} "
-                  f"swing_lo={swing_lo} swing_hi={swing_hi} last_piv_date={last_piv['date']}")
-            _bad = _cs[(_cs["Low"] <= 0) | (_cs["High"] <= 0) | (_cs["Close"] <= 0) | (_cs["Open"] <= 0)]
-            if len(_bad):
-                print(f"DEBUG GC=F bad rows in current swing:\n{_bad[['Open','High','Low','Close']]}")
         near = [c["price"] for c in lv_c
                 if abs(c["price"] / price - 1) < 0.03 and c["price"] not in used_levels
                 and (c["price"] <= _ceil if ty == "high" else c["price"] >= _floor)]
@@ -2477,7 +2468,6 @@ for tkr in TICKERS:
               f"first pred {p['predictions'][0]['date']} {p['predictions'][0]['type']}")
     except Exception as e:
         print(f"{tkr}: FAILED - {e}")
-        traceback.print_exc()
 
 if set(all_out) != set(TICKERS):
     raise RuntimeError("Incomplete analysis; retaining last published dashboard")
