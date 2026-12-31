@@ -11,6 +11,7 @@ import time
 import bisect
 import math
 import string
+import traceback
 import pandas as pd
 import numpy as np
 import ephem
@@ -2468,6 +2469,7 @@ for tkr in TICKERS:
               f"first pred {p['predictions'][0]['date']} {p['predictions'][0]['type']}")
     except Exception as e:
         print(f"{tkr}: FAILED - {e}")
+        traceback.print_exc()
 
 if set(all_out) != set(TICKERS):
     raise RuntimeError("Incomplete analysis; retaining last published dashboard")
