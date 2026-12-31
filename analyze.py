@@ -1481,7 +1481,11 @@ def analyze(tkr):
         if tkr == "GC=F":
             print(f"DEBUG GC=F k={k} ty={ty} base={base} price={price} cap={cap} "
                   f"last_close={last_close} med_up={med_up} med_dn={med_dn} "
-                  f"cal_hi={cal_hi} cal_lo={cal_lo} ahead={ahead}")
+                  f"cal_hi={cal_hi} cal_lo={cal_lo} ahead={ahead} "
+                  f"swing_lo={swing_lo} swing_hi={swing_hi} last_piv_date={last_piv['date']}")
+            _bad = _cs[(_cs["Low"] <= 0) | (_cs["High"] <= 0) | (_cs["Close"] <= 0) | (_cs["Open"] <= 0)]
+            if len(_bad):
+                print(f"DEBUG GC=F bad rows in current swing:\n{_bad[['Open','High','Low','Close']]}")
         near = [c["price"] for c in lv_c
                 if abs(c["price"] / price - 1) < 0.03 and c["price"] not in used_levels
                 and (c["price"] <= _ceil if ty == "high" else c["price"] >= _floor)]
