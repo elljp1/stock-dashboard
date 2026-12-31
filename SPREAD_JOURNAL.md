@@ -394,7 +394,7 @@ Closed: 7 trades, 7 wins, **+$2,552** (Agentic +$309, Individual +$1,043, Joint 
 | 252 | 12/30 12:15pm | SELL PUT META 1/29 675P (dip rule: 5.0% below the 10-day high $744.64; premium 3.23% of strike; $67,500 collateral; spans META 1/27 report; replaces #249) | $21.775 (limit $21.80, 1x) | Pushed, open until 1/5 | replaced: better price |
 | 253 | 12/30 2:32pm | SELL PUT META 1/29 670P (dip rule: 5.9% below the 10-day high $744.64; premium 3.36% of strike; $67,000 collateral; spans META 1/27 report; replaces #252) | $22.50 (limit $22.50, 1x) | Pushed, open until 1/5 | pending |
 | 254 | 12/30 2:32pm | SELL PUT GOOGL 1/29 265P (dip rule: 5.5% below the 10-day high $296.69; premium 1.70% of strike; $26,500 collateral; replaces #250) | $4.50 (limit $4.50, 1x) | Pushed, open until 1/5 | pending |
-| 255 | 12/30 2:32pm | SELL PUT TSLA 1/29 365P (dip rule: 5.8% below the 10-day high $406.20; premium 3.60% of strike; $36,500 collateral; spans TSLA 1/27 report; replaces #240) | $13.15 (limit $13.15, 1x) | Pushed, open until 1/5 | pending |
+| 255 | 12/30 2:32pm | SELL PUT TSLA 1/29 365P (dip rule: 5.8% below the 10-day high $406.20; premium 3.60% of strike; $36,500 collateral; spans TSLA 1/27 report; replaces #240) | $13.15 (limit $13.15, 1x) | Pushed, open until 1/5 | expired: condition gone (12/31 9:32am) |
 | 256 | 12/30 3:03pm | SELL PUT HOOD 1/29 67P (dip rule: 11.9% below the 10-day high $79.26; premium 5.07% of strike; $6,700 collateral; replaces #251) | $3.40 (limit $3.40, 1x) | Pushed, open until 1/5 | pending |
 
 ## Trade 3 (CLOSED 10:20am ET 9/18 at $0.90, +$190)
