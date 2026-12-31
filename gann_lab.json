@@ -1,5 +1,5 @@
 {
- "computed": "2026-12-24",
+ "computed": "2026-12-31",
  "version": 2,
  "window": 2,
  "split": 0.7,
@@ -11,8 +11,8 @@
   "TSLA": {
    "history": {
     "from": "2010-06-29",
-    "to": "2026-12-23",
-    "sessions": 4148
+    "to": "2026-12-31",
+    "sessions": 4153
    },
    "swingThresholdPct": 10.0,
    "majorThresholdPct": 25.0,
@@ -2380,8 +2380,8 @@
   "HOOD": {
    "history": {
     "from": "2021-07-29",
-    "to": "2026-12-23",
-    "sessions": 1358
+    "to": "2026-12-31",
+    "sessions": 1363
    },
    "swingThresholdPct": 10.0,
    "majorThresholdPct": 25.0,
@@ -4644,8 +4644,8 @@
   "QQQ": {
    "history": {
     "from": "1999-03-10",
-    "to": "2026-12-23",
-    "sessions": 6992
+    "to": "2026-12-31",
+    "sessions": 6997
    },
    "swingThresholdPct": 3.5,
    "majorThresholdPct": 8.8,
@@ -7052,45 +7052,68 @@
    ],
    "upcoming": [],
    "nullInPlay": [
-    10,
-    6,
-    12
+    11,
+    7,
+    14
    ]
   },
   "JPM": {
    "history": {
     "from": "1980-03-17",
-    "to": "2026-12-23",
-    "sessions": 11789
+    "to": "2026-12-31",
+    "sessions": 11794
    },
-   "swingThresholdPct": 3.9,
-   "majorThresholdPct": 9.8,
-   "turns": 1062,
-   "majorTurns": 296,
+   "swingThresholdPct": 4.0,
+   "majorThresholdPct": 10.0,
+   "turns": 1037,
+   "majorTurns": 286,
    "split": "2012-11-27",
    "tested": 97,
-   "inPlay": 1,
+   "inPlay": 2,
    "tools": [
     {
      "tool": "range squared in time, 2 pt/day",
      "family": "range squared",
      "sel": {
-      "n": 68,
+      "n": 67,
       "hits": 58,
-      "hitPct": 85.3,
-      "chancePct": 68.2,
-      "lift": 1.25,
-      "p": 0.001,
-      "pBinomial": 0.00108
+      "hitPct": 86.6,
+      "chancePct": 67.8,
+      "lift": 1.28,
+      "p": 0.0005,
+      "pBinomial": 0.000365
      },
      "hold": {
-      "n": 78,
-      "hits": 41,
-      "hitPct": 52.6,
-      "chancePct": 36.8,
-      "lift": 1.43,
+      "n": 77,
+      "hits": 40,
+      "hitPct": 51.9,
+      "chancePct": 36.2,
+      "lift": 1.44,
       "p": 0.0025,
-      "pBinomial": 0.00323
+      "pBinomial": 0.00334
+     },
+     "verdict": "IN PLAY"
+    },
+    {
+     "tool": "prior swing duration x0.5",
+     "family": "swing ratios",
+     "sel": {
+      "n": 372,
+      "hits": 208,
+      "hitPct": 55.9,
+      "chancePct": 46.4,
+      "lift": 1.2,
+      "p": 0.0005,
+      "pBinomial": 0.000147
+     },
+     "hold": {
+      "n": 120,
+      "hits": 50,
+      "hitPct": 41.7,
+      "chancePct": 31.5,
+      "lift": 1.32,
+      "p": 0.01249,
+      "pBinomial": 0.0123
      },
      "verdict": "IN PLAY"
     },
@@ -7099,16 +7122,16 @@
      "family": "price levels",
      "tol": "1% of price",
      "sel": {
-      "n": 735,
+      "n": 718,
       "hits": 2,
       "hitPct": 0.3,
       "chancePct": 0.1,
-      "lift": 2.9,
-      "p": 0.14943,
-      "pBinomial": 0.152
+      "lift": 2.88,
+      "p": 0.14143,
+      "pBinomial": 0.154
      },
      "hold": {
-      "n": 316,
+      "n": 309,
       "hits": 0,
       "hitPct": 0.0,
       "chancePct": 0.4,
@@ -7123,46 +7146,22 @@
      "family": "price levels",
      "tol": "1% of price",
      "sel": {
-      "n": 735,
+      "n": 718,
       "hits": 2,
       "hitPct": 0.3,
       "chancePct": 0.1,
-      "lift": 1.97,
-      "p": 0.26537,
-      "pBinomial": 0.269
+      "lift": 1.99,
+      "p": 0.26287,
+      "pBinomial": 0.267
      },
      "hold": {
-      "n": 316,
+      "n": 309,
       "hits": 0,
       "hitPct": 0.0,
       "chancePct": 0.5,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Venus's longitude as a price",
-     "family": "price levels",
-     "tol": "1% of price",
-     "sel": {
-      "n": 735,
-      "hits": 1,
-      "hitPct": 0.1,
-      "chancePct": 0.1,
-      "lift": 1.46,
-      "p": 0.52574,
-      "pBinomial": 0.496
-     },
-     "hold": {
-      "n": 316,
-      "hits": 4,
-      "hitPct": 1.3,
-      "chancePct": 0.5,
-      "lift": 2.64,
-      "p": 0.06047,
-      "pBinomial": 0.0668
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -7173,44 +7172,45 @@
       "n": 12,
       "hits": 12,
       "hitPct": 100.0,
-      "chancePct": 69.7,
-      "lift": 1.43,
-      "p": 0.01099,
-      "pBinomial": 0.0132
+      "chancePct": 68.5,
+      "lift": 1.46,
+      "p": 0.0065,
+      "pBinomial": 0.0106
      },
      "hold": {
       "n": 41,
       "hits": 20,
       "hitPct": 48.8,
-      "chancePct": 38.3,
-      "lift": 1.27,
-      "p": 0.08696,
-      "pBinomial": 0.112
+      "chancePct": 37.8,
+      "lift": 1.29,
+      "p": 0.07846,
+      "pBinomial": 0.0991
      },
      "verdict": "TOO FEW CALLS"
     },
     {
-     "tool": "price squares time, 0.1 pt/day",
-     "family": "price = time",
+     "tool": "Venus's longitude as a price",
+     "family": "price levels",
+     "tol": "1% of price",
      "sel": {
-      "n": 241,
-      "hits": 136,
-      "hitPct": 56.4,
-      "chancePct": 46.0,
-      "lift": 1.23,
-      "p": 0.001,
-      "pBinomial": 0.000701
+      "n": 718,
+      "hits": 1,
+      "hitPct": 0.1,
+      "chancePct": 0.1,
+      "lift": 1.4,
+      "p": 0.52824,
+      "pBinomial": 0.51
      },
      "hold": {
-      "n": 118,
-      "hits": 32,
-      "hitPct": 27.1,
-      "chancePct": 27.4,
-      "lift": 0.99,
-      "p": 0.55872,
-      "pBinomial": 0.563
+      "n": 309,
+      "hits": 4,
+      "hitPct": 1.3,
+      "chancePct": 0.5,
+      "lift": 2.68,
+      "p": 0.05547,
+      "pBinomial": 0.0641
      },
-     "verdict": "FAILED HOLDOUT"
+     "verdict": "NOT ABOVE CHANCE"
     },
     {
      "tool": "Saturn squares the anchor price's degree",
@@ -7219,16 +7219,16 @@
       "n": 22,
       "hits": 6,
       "hitPct": 27.3,
-      "chancePct": 22.6,
-      "lift": 1.2,
-      "p": 0.38281,
-      "pBinomial": 0.379
+      "chancePct": 20.9,
+      "lift": 1.31,
+      "p": 0.29985,
+      "pBinomial": 0.303
      },
      "hold": {
       "n": 4,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 21.4,
+      "chancePct": 21.8,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -7236,27 +7236,27 @@
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "prior swing duration x0.5",
-     "family": "swing ratios",
+     "tool": "price squares time, 0.1 pt/day",
+     "family": "price = time",
      "sel": {
-      "n": 378,
-      "hits": 214,
-      "hitPct": 56.6,
-      "chancePct": 47.4,
-      "lift": 1.19,
-      "p": 0.0005,
-      "pBinomial": 0.000209
+      "n": 238,
+      "hits": 131,
+      "hitPct": 55.0,
+      "chancePct": 45.0,
+      "lift": 1.22,
+      "p": 0.0015,
+      "pBinomial": 0.00122
      },
      "hold": {
-      "n": 120,
-      "hits": 50,
-      "hitPct": 41.7,
-      "chancePct": 31.8,
-      "lift": 1.31,
-      "p": 0.01449,
-      "pBinomial": 0.0146
+      "n": 116,
+      "hits": 31,
+      "hitPct": 26.7,
+      "chancePct": 27.0,
+      "lift": 0.99,
+      "p": 0.56272,
+      "pBinomial": 0.559
      },
-     "verdict": "NOT ABOVE CHANCE"
+     "verdict": "FAILED HOLDOUT"
     },
     {
      "tool": "price on Saturn's degree (price mod 360)",
@@ -7265,10 +7265,10 @@
       "n": 9,
       "hits": 7,
       "hitPct": 77.8,
-      "chancePct": 65.2,
-      "lift": 1.19,
-      "p": 0.34483,
-      "pBinomial": 0.341
+      "chancePct": 64.0,
+      "lift": 1.21,
+      "p": 0.30585,
+      "pBinomial": 0.315
      },
      "hold": {
       "n": 0
@@ -7279,114 +7279,22 @@
      "tool": "range squared in time, 1 pt/day",
      "family": "range squared",
      "sel": {
-      "n": 192,
-      "hits": 138,
-      "hitPct": 71.9,
-      "chancePct": 60.7,
-      "lift": 1.18,
-      "p": 0.0015,
-      "pBinomial": 0.000835
-     },
-     "hold": {
-      "n": 127,
-      "hits": 49,
-      "hitPct": 38.6,
-      "chancePct": 35.9,
-      "lift": 1.07,
-      "p": 0.29035,
-      "pBinomial": 0.297
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "price squares time, 0.5 pt/day",
-     "family": "price = time",
-     "sel": {
-      "n": 93,
-      "hits": 76,
-      "hitPct": 81.7,
-      "chancePct": 69.1,
-      "lift": 1.18,
-      "p": 0.006,
-      "pBinomial": 0.00442
-     },
-     "hold": {
-      "n": 71,
-      "hits": 31,
-      "hitPct": 43.7,
-      "chancePct": 28.9,
-      "lift": 1.51,
-      "p": 0.003,
-      "pBinomial": 0.00573
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "price on Sun's degree (price mod 360)",
-     "family": "planet degree",
-     "sel": {
-      "n": 28,
-      "hits": 14,
-      "hitPct": 50.0,
-      "chancePct": 42.4,
-      "lift": 1.18,
-      "p": 0.26087,
-      "pBinomial": 0.266
-     },
-     "hold": {
-      "n": 9,
-      "hits": 2,
-      "hitPct": 22.2,
-      "chancePct": 33.3,
-      "lift": 0.67,
-      "p": 0.86807,
-      "pBinomial": 0.857
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Mars squares the anchor price's degree",
-     "family": "planet degree",
-     "sel": {
-      "n": 233,
-      "hits": 119,
-      "hitPct": 51.1,
-      "chancePct": 43.6,
-      "lift": 1.17,
-      "p": 0.0065,
-      "pBinomial": 0.0128
-     },
-     "hold": {
-      "n": 66,
-      "hits": 22,
-      "hitPct": 33.3,
-      "chancePct": 26.7,
-      "lift": 1.25,
-      "p": 0.12344,
-      "pBinomial": 0.14
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "range squared in time, 0.5 pt/day",
-     "family": "range squared",
-     "sel": {
-      "n": 346,
-      "hits": 231,
-      "hitPct": 66.8,
-      "chancePct": 57.2,
-      "lift": 1.17,
+      "n": 189,
+      "hits": 136,
+      "hitPct": 72.0,
+      "chancePct": 60.5,
+      "lift": 1.19,
       "p": 0.0005,
-      "pBinomial": 0.000181
+      "pBinomial": 0.000675
      },
      "hold": {
-      "n": 170,
-      "hits": 68,
-      "hitPct": 40.0,
-      "chancePct": 34.4,
-      "lift": 1.16,
-      "p": 0.06647,
-      "pBinomial": 0.0736
+      "n": 125,
+      "hits": 45,
+      "hitPct": 36.0,
+      "chancePct": 35.3,
+      "lift": 1.02,
+      "p": 0.47276,
+      "pBinomial": 0.467
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -7394,91 +7302,91 @@
      "tool": "Mercury squares the anchor price's degree",
      "family": "planet degree",
      "sel": {
-      "n": 235,
-      "hits": 122,
-      "hitPct": 51.9,
-      "chancePct": 44.8,
-      "lift": 1.16,
-      "p": 0.01,
-      "pBinomial": 0.0165
+      "n": 230,
+      "hits": 119,
+      "hitPct": 51.7,
+      "chancePct": 43.7,
+      "lift": 1.18,
+      "p": 0.009,
+      "pBinomial": 0.00888
      },
      "hold": {
       "n": 137,
       "hits": 44,
       "hitPct": 32.1,
-      "chancePct": 29.8,
-      "lift": 1.08,
-      "p": 0.30285,
-      "pBinomial": 0.31
+      "chancePct": 29.2,
+      "lift": 1.1,
+      "p": 0.24338,
+      "pBinomial": 0.251
      },
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "range squared in time, 0.25 pt/day",
-     "family": "range squared",
+     "tool": "Mars squares the anchor price's degree",
+     "family": "planet degree",
      "sel": {
-      "n": 507,
-      "hits": 315,
-      "hitPct": 62.1,
-      "chancePct": 53.4,
-      "lift": 1.16,
-      "p": 0.0005,
-      "pBinomial": 4.65e-05
+      "n": 228,
+      "hits": 114,
+      "hitPct": 50.0,
+      "chancePct": 42.2,
+      "lift": 1.18,
+      "p": 0.0065,
+      "pBinomial": 0.0109
      },
      "hold": {
-      "n": 202,
-      "hits": 73,
-      "hitPct": 36.1,
-      "chancePct": 35.8,
-      "lift": 1.01,
-      "p": 0.48126,
-      "pBinomial": 0.481
+      "n": 66,
+      "hits": 22,
+      "hitPct": 33.3,
+      "chancePct": 26.2,
+      "lift": 1.27,
+      "p": 0.11494,
+      "pBinomial": 0.123
      },
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "price squares time, 4 pt/day",
+     "tool": "price squares time, 0.5 pt/day",
      "family": "price = time",
      "sel": {
-      "n": 4,
-      "hits": 4,
-      "hitPct": 100.0,
-      "chancePct": 86.0,
-      "lift": 1.16,
-      "p": 0.53273,
-      "pBinomial": 0.548
+      "n": 91,
+      "hits": 74,
+      "hitPct": 81.3,
+      "chancePct": 68.6,
+      "lift": 1.18,
+      "p": 0.0015,
+      "pBinomial": 0.0048
      },
      "hold": {
-      "n": 7,
-      "hits": 6,
-      "hitPct": 85.7,
-      "chancePct": 48.6,
-      "lift": 1.76,
-      "p": 0.03548,
-      "pBinomial": 0.0539
+      "n": 70,
+      "hits": 30,
+      "hitPct": 42.9,
+      "chancePct": 28.8,
+      "lift": 1.49,
+      "p": 0.007,
+      "pBinomial": 0.00832
      },
-     "verdict": "TOO FEW CALLS"
+     "verdict": "NOT ABOVE CHANCE"
     },
     {
      "tool": "225 calendar days from a major turn",
      "family": "time counts",
      "sel": {
-      "n": 233,
-      "hits": 129,
-      "hitPct": 55.4,
-      "chancePct": 48.3,
-      "lift": 1.15,
-      "p": 0.01449,
-      "pBinomial": 0.0177
+      "n": 223,
+      "hits": 124,
+      "hitPct": 55.6,
+      "chancePct": 47.7,
+      "lift": 1.17,
+      "p": 0.01099,
+      "pBinomial": 0.0108
      },
      "hold": {
       "n": 61,
       "hits": 16,
       "hitPct": 26.2,
-      "chancePct": 30.0,
-      "lift": 0.87,
-      "p": 0.7956,
-      "pBinomial": 0.78
+      "chancePct": 28.7,
+      "lift": 0.91,
+      "p": 0.72164,
+      "pBinomial": 0.713
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -7486,13 +7394,13 @@
      "tool": "Jupiter reaches the anchor price's degree",
      "family": "planet degree",
      "sel": {
-      "n": 81,
-      "hits": 49,
-      "hitPct": 60.5,
-      "chancePct": 52.8,
-      "lift": 1.15,
-      "p": 0.09995,
-      "pBinomial": 0.0997
+      "n": 80,
+      "hits": 48,
+      "hitPct": 60.0,
+      "chancePct": 51.5,
+      "lift": 1.17,
+      "p": 0.06947,
+      "pBinomial": 0.0779
      },
      "hold": {
       "n": 0
@@ -7500,25 +7408,48 @@
      "verdict": "NOT ABOVE CHANCE"
     },
     {
+     "tool": "range squared in time, 0.5 pt/day",
+     "family": "range squared",
+     "sel": {
+      "n": 340,
+      "hits": 226,
+      "hitPct": 66.5,
+      "chancePct": 56.7,
+      "lift": 1.17,
+      "p": 0.0005,
+      "pBinomial": 0.000156
+     },
+     "hold": {
+      "n": 165,
+      "hits": 63,
+      "hitPct": 38.2,
+      "chancePct": 34.0,
+      "lift": 1.12,
+      "p": 0.13393,
+      "pBinomial": 0.146
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
      "tool": "Sun reaches the anchor price's degree",
      "family": "planet degree",
      "sel": {
-      "n": 274,
-      "hits": 143,
-      "hitPct": 52.2,
-      "chancePct": 45.6,
-      "lift": 1.14,
+      "n": 266,
+      "hits": 138,
+      "hitPct": 51.9,
+      "chancePct": 44.5,
+      "lift": 1.16,
       "p": 0.01049,
-      "pBinomial": 0.0169
+      "pBinomial": 0.00959
      },
      "hold": {
       "n": 127,
-      "hits": 41,
-      "hitPct": 32.3,
-      "chancePct": 32.1,
-      "lift": 1.01,
-      "p": 0.51124,
-      "pBinomial": 0.516
+      "hits": 39,
+      "hitPct": 30.7,
+      "chancePct": 31.5,
+      "lift": 0.97,
+      "p": 0.61169,
+      "pBinomial": 0.611
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -7529,42 +7460,111 @@
       "n": 42,
       "hits": 21,
       "hitPct": 50.0,
-      "chancePct": 43.7,
-      "lift": 1.14,
-      "p": 0.24338,
-      "pBinomial": 0.253
+      "chancePct": 43.0,
+      "lift": 1.16,
+      "p": 0.2039,
+      "pBinomial": 0.221
      },
      "hold": {
       "n": 6,
       "hits": 3,
       "hitPct": 50.0,
-      "chancePct": 25.7,
-      "lift": 1.95,
-      "p": 0.17841,
-      "pBinomial": 0.18
+      "chancePct": 25.2,
+      "lift": 1.98,
+      "p": 0.16492,
+      "pBinomial": 0.173
      },
      "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "range squared in time, 0.25 pt/day",
+     "family": "range squared",
+     "sel": {
+      "n": 493,
+      "hits": 303,
+      "hitPct": 61.5,
+      "chancePct": 52.8,
+      "lift": 1.16,
+      "p": 0.001,
+      "pBinomial": 7.08e-05
+     },
+     "hold": {
+      "n": 198,
+      "hits": 75,
+      "hitPct": 37.9,
+      "chancePct": 34.8,
+      "lift": 1.09,
+      "p": 0.18691,
+      "pBinomial": 0.201
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "price squares time, 4 pt/day",
+     "family": "price = time",
+     "sel": {
+      "n": 4,
+      "hits": 4,
+      "hitPct": 100.0,
+      "chancePct": 86.4,
+      "lift": 1.16,
+      "p": 0.53023,
+      "pBinomial": 0.557
+     },
+     "hold": {
+      "n": 7,
+      "hits": 6,
+      "hitPct": 85.7,
+      "chancePct": 49.8,
+      "lift": 1.72,
+      "p": 0.03848,
+      "pBinomial": 0.0609
+     },
+     "verdict": "TOO FEW CALLS"
     },
     {
      "tool": "prior swing duration x0.618",
      "family": "swing ratios",
      "sel": {
-      "n": 449,
-      "hits": 240,
-      "hitPct": 53.5,
-      "chancePct": 47.4,
+      "n": 439,
+      "hits": 231,
+      "hitPct": 52.6,
+      "chancePct": 46.7,
       "lift": 1.13,
-      "p": 0.003,
-      "pBinomial": 0.00615
+      "p": 0.0065,
+      "pBinomial": 0.00746
      },
      "hold": {
-      "n": 134,
+      "n": 131,
       "hits": 45,
-      "hitPct": 33.6,
-      "chancePct": 32.5,
-      "lift": 1.03,
-      "p": 0.43178,
-      "pBinomial": 0.428
+      "hitPct": 34.4,
+      "chancePct": 31.8,
+      "lift": 1.08,
+      "p": 0.28986,
+      "pBinomial": 0.293
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "price on Sun's degree (price mod 360)",
+     "family": "planet degree",
+     "sel": {
+      "n": 28,
+      "hits": 13,
+      "hitPct": 46.4,
+      "chancePct": 41.4,
+      "lift": 1.12,
+      "p": 0.34233,
+      "pBinomial": 0.362
+     },
+     "hold": {
+      "n": 9,
+      "hits": 2,
+      "hitPct": 22.2,
+      "chancePct": 32.2,
+      "lift": 0.69,
+      "p": 0.84208,
+      "pBinomial": 0.84
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -7572,62 +7572,22 @@
      "tool": "Sun opposes the anchor price's degree",
      "family": "planet degree",
      "sel": {
-      "n": 261,
-      "hits": 136,
-      "hitPct": 52.1,
-      "chancePct": 46.7,
-      "lift": 1.12,
-      "p": 0.03148,
-      "pBinomial": 0.0443
+      "n": 257,
+      "hits": 131,
+      "hitPct": 51.0,
+      "chancePct": 46.0,
+      "lift": 1.11,
+      "p": 0.04398,
+      "pBinomial": 0.0638
      },
      "hold": {
       "n": 123,
       "hits": 23,
       "hitPct": 18.7,
-      "chancePct": 28.6,
-      "lift": 0.65,
-      "p": 0.9975,
-      "pBinomial": 0.996
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Saturn reaches the anchor price's degree",
-     "family": "planet degree",
-     "sel": {
-      "n": 71,
-      "hits": 48,
-      "hitPct": 67.6,
-      "chancePct": 60.8,
-      "lift": 1.11,
-      "p": 0.13243,
-      "pBinomial": 0.145
-     },
-     "hold": {
-      "n": 0
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "price squares time, 0.25 pt/day",
-     "family": "price = time",
-     "sel": {
-      "n": 194,
-      "hits": 129,
-      "hitPct": 66.5,
-      "chancePct": 60.7,
-      "lift": 1.1,
-      "p": 0.05197,
-      "pBinomial": 0.0562
-     },
-     "hold": {
-      "n": 146,
-      "hits": 49,
-      "hitPct": 33.6,
-      "chancePct": 31.5,
-      "lift": 1.06,
-      "p": 0.32234,
-      "pBinomial": 0.328
+      "chancePct": 27.8,
+      "lift": 0.67,
+      "p": 0.9935,
+      "pBinomial": 0.993
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -7635,68 +7595,45 @@
      "tool": "90 calendar days from a major turn",
      "family": "time counts",
      "sel": {
-      "n": 231,
-      "hits": 129,
-      "hitPct": 55.8,
-      "chancePct": 51.0,
-      "lift": 1.09,
-      "p": 0.05847,
-      "pBinomial": 0.081
+      "n": 221,
+      "hits": 123,
+      "hitPct": 55.7,
+      "chancePct": 50.4,
+      "lift": 1.1,
+      "p": 0.05347,
+      "pBinomial": 0.0691
      },
      "hold": {
-      "n": 59,
-      "hits": 23,
-      "hitPct": 39.0,
-      "chancePct": 33.1,
-      "lift": 1.18,
-      "p": 0.1984,
-      "pBinomial": 0.205
+      "n": 58,
+      "hits": 22,
+      "hitPct": 37.9,
+      "chancePct": 32.9,
+      "lift": 1.15,
+      "p": 0.23588,
+      "pBinomial": 0.249
      },
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "540 calendar days from a major turn",
-     "family": "time counts",
-     "sel": {
-      "n": 228,
-      "hits": 107,
-      "hitPct": 46.9,
-      "chancePct": 43.2,
-      "lift": 1.09,
-      "p": 0.12644,
-      "pBinomial": 0.145
-     },
-     "hold": {
-      "n": 65,
-      "hits": 21,
-      "hitPct": 32.3,
-      "chancePct": 30.3,
-      "lift": 1.07,
-      "p": 0.4013,
-      "pBinomial": 0.41
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "20-year anniversaries of major turns",
+     "tool": "10-year anniversaries of major turns",
      "family": "year circle",
      "sel": {
-      "n": 78,
-      "hits": 32,
-      "hitPct": 41.0,
-      "chancePct": 37.7,
-      "lift": 1.09,
-      "p": 0.29035,
-      "pBinomial": 0.311
+      "n": 145,
+      "hits": 72,
+      "hitPct": 49.7,
+      "chancePct": 45.0,
+      "lift": 1.1,
+      "p": 0.12094,
+      "pBinomial": 0.146
      },
      "hold": {
-      "n": 86,
-      "hits": 22,
-      "hitPct": 25.6,
-      "chancePct": 33.1,
-      "lift": 0.77,
-      "p": 0.96552,
-      "pBinomial": 0.948
+      "n": 91,
+      "hits": 21,
+      "hitPct": 23.1,
+      "chancePct": 28.8,
+      "lift": 0.8,
+      "p": 0.92304,
+      "pBinomial": 0.908
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -7704,92 +7641,45 @@
      "tool": "prior swing duration x1.272",
      "family": "swing ratios",
      "sel": {
-      "n": 649,
-      "hits": 352,
-      "hitPct": 54.2,
-      "chancePct": 49.5,
-      "lift": 1.09,
-      "p": 0.0065,
-      "pBinomial": 0.00932
-     },
-     "hold": {
-      "n": 182,
-      "hits": 71,
-      "hitPct": 39.0,
-      "chancePct": 33.9,
-      "lift": 1.15,
-      "p": 0.08596,
-      "pBinomial": 0.0845
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "prior swing duration x1.618",
-     "family": "swing ratios",
-     "sel": {
-      "n": 704,
-      "hits": 382,
-      "hitPct": 54.3,
-      "chancePct": 50.3,
-      "lift": 1.08,
-      "p": 0.01649,
-      "pBinomial": 0.02
-     },
-     "hold": {
-      "n": 188,
-      "hits": 72,
-      "hitPct": 38.3,
-      "chancePct": 34.9,
+      "n": 636,
+      "hits": 344,
+      "hitPct": 54.1,
+      "chancePct": 49.0,
       "lift": 1.1,
-      "p": 0.18391,
-      "pBinomial": 0.187
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "1/8ths and 1/3rds of the last major range",
-     "family": "price levels",
-     "tol": "1% of price",
-     "sel": {
-      "n": 735,
-      "hits": 331,
-      "hitPct": 45.0,
-      "chancePct": 41.6,
-      "lift": 1.08,
-      "p": 0.01849,
-      "pBinomial": 0.0339
+      "p": 0.005,
+      "pBinomial": 0.00556
      },
      "hold": {
-      "n": 316,
-      "hits": 161,
-      "hitPct": 50.9,
-      "chancePct": 42.8,
-      "lift": 1.19,
-      "p": 0.0005,
-      "pBinomial": 0.00213
+      "n": 178,
+      "hits": 68,
+      "hitPct": 38.2,
+      "chancePct": 33.3,
+      "lift": 1.15,
+      "p": 0.08896,
+      "pBinomial": 0.0983
      },
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "price squares time, 1 pt/day",
+     "tool": "price squares time, 0.25 pt/day",
      "family": "price = time",
      "sel": {
-      "n": 40,
-      "hits": 34,
-      "hitPct": 85.0,
-      "chancePct": 79.4,
-      "lift": 1.07,
-      "p": 0.23638,
-      "pBinomial": 0.256
+      "n": 189,
+      "hits": 126,
+      "hitPct": 66.7,
+      "chancePct": 60.9,
+      "lift": 1.1,
+      "p": 0.04598,
+      "pBinomial": 0.0586
      },
      "hold": {
-      "n": 28,
-      "hits": 16,
-      "hitPct": 57.1,
-      "chancePct": 44.4,
-      "lift": 1.29,
-      "p": 0.10395,
-      "pBinomial": 0.123
+      "n": 145,
+      "hits": 49,
+      "hitPct": 33.8,
+      "chancePct": 31.0,
+      "lift": 1.09,
+      "p": 0.26387,
+      "pBinomial": 0.261
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -7800,42 +7690,42 @@
       "n": 25,
       "hits": 11,
       "hitPct": 44.0,
-      "chancePct": 41.0,
-      "lift": 1.07,
-      "p": 0.45127,
-      "pBinomial": 0.454
+      "chancePct": 39.9,
+      "lift": 1.1,
+      "p": 0.41329,
+      "pBinomial": 0.412
      },
      "hold": {
       "n": 14,
       "hits": 5,
       "hitPct": 35.7,
-      "chancePct": 29.0,
-      "lift": 1.23,
-      "p": 0.38531,
-      "pBinomial": 0.384
+      "chancePct": 29.3,
+      "lift": 1.22,
+      "p": 0.3903,
+      "pBinomial": 0.392
      },
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "330 calendar days from a major turn",
+     "tool": "540 calendar days from a major turn",
      "family": "time counts",
      "sel": {
-      "n": 233,
-      "hits": 115,
-      "hitPct": 49.4,
-      "chancePct": 46.7,
-      "lift": 1.06,
-      "p": 0.2054,
-      "pBinomial": 0.223
+      "n": 218,
+      "hits": 101,
+      "hitPct": 46.3,
+      "chancePct": 42.5,
+      "lift": 1.09,
+      "p": 0.13493,
+      "pBinomial": 0.139
      },
      "hold": {
-      "n": 61,
-      "hits": 20,
-      "hitPct": 32.8,
-      "chancePct": 29.9,
+      "n": 65,
+      "hits": 21,
+      "hitPct": 32.3,
+      "chancePct": 29.3,
       "lift": 1.1,
-      "p": 0.34183,
-      "pBinomial": 0.356
+      "p": 0.33333,
+      "pBinomial": 0.341
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -7843,45 +7733,22 @@
      "tool": "720 calendar days from a major turn",
      "family": "time counts",
      "sel": {
-      "n": 224,
-      "hits": 100,
-      "hitPct": 44.6,
-      "chancePct": 42.1,
-      "lift": 1.06,
-      "p": 0.23038,
-      "pBinomial": 0.238
+      "n": 214,
+      "hits": 96,
+      "hitPct": 44.9,
+      "chancePct": 41.1,
+      "lift": 1.09,
+      "p": 0.12744,
+      "pBinomial": 0.147
      },
      "hold": {
       "n": 62,
       "hits": 19,
       "hitPct": 30.6,
-      "chancePct": 30.4,
-      "lift": 1.01,
-      "p": 0.52774,
-      "pBinomial": 0.529
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "10-year anniversaries of major turns",
-     "family": "year circle",
-     "sel": {
-      "n": 155,
-      "hits": 75,
-      "hitPct": 48.4,
-      "chancePct": 45.8,
-      "lift": 1.06,
-      "p": 0.26437,
-      "pBinomial": 0.284
-     },
-     "hold": {
-      "n": 91,
-      "hits": 23,
-      "hitPct": 25.3,
-      "chancePct": 30.5,
-      "lift": 0.83,
-      "p": 0.88956,
-      "pBinomial": 0.884
+      "chancePct": 29.9,
+      "lift": 1.02,
+      "p": 0.50125,
+      "pBinomial": 0.499
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -7889,22 +7756,22 @@
      "tool": "Venus returns to its place at the anchor turn",
      "family": "planet degree",
      "sel": {
-      "n": 501,
-      "hits": 241,
-      "hitPct": 48.1,
-      "chancePct": 45.3,
-      "lift": 1.06,
-      "p": 0.09145,
-      "pBinomial": 0.108
+      "n": 480,
+      "hits": 233,
+      "hitPct": 48.5,
+      "chancePct": 44.6,
+      "lift": 1.09,
+      "p": 0.03848,
+      "pBinomial": 0.0449
      },
      "hold": {
-      "n": 140,
+      "n": 139,
       "hits": 36,
-      "hitPct": 25.7,
-      "chancePct": 31.6,
-      "lift": 0.81,
-      "p": 0.95302,
-      "pBinomial": 0.945
+      "hitPct": 25.9,
+      "chancePct": 30.6,
+      "lift": 0.85,
+      "p": 0.91654,
+      "pBinomial": 0.906
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -7912,22 +7779,115 @@
      "tool": "72 calendar days from a major turn",
      "family": "time counts",
      "sel": {
-      "n": 231,
-      "hits": 129,
-      "hitPct": 55.8,
-      "chancePct": 53.1,
-      "lift": 1.05,
-      "p": 0.2059,
-      "pBinomial": 0.224
+      "n": 221,
+      "hits": 125,
+      "hitPct": 56.6,
+      "chancePct": 52.3,
+      "lift": 1.08,
+      "p": 0.09445,
+      "pBinomial": 0.117
      },
      "hold": {
-      "n": 58,
-      "hits": 20,
-      "hitPct": 34.5,
-      "chancePct": 35.8,
+      "n": 56,
+      "hits": 19,
+      "hitPct": 33.9,
+      "chancePct": 35.5,
       "lift": 0.96,
-      "p": 0.62369,
-      "pBinomial": 0.629
+      "p": 0.65017,
+      "pBinomial": 0.644
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "20-year anniversaries of major turns",
+     "family": "year circle",
+     "sel": {
+      "n": 74,
+      "hits": 30,
+      "hitPct": 40.5,
+      "chancePct": 37.7,
+      "lift": 1.08,
+      "p": 0.34533,
+      "pBinomial": 0.344
+     },
+     "hold": {
+      "n": 80,
+      "hits": 21,
+      "hitPct": 26.2,
+      "chancePct": 30.8,
+      "lift": 0.85,
+      "p": 0.84358,
+      "pBinomial": 0.843
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "price squares time, 1 pt/day",
+     "family": "price = time",
+     "sel": {
+      "n": 40,
+      "hits": 34,
+      "hitPct": 85.0,
+      "chancePct": 78.8,
+      "lift": 1.08,
+      "p": 0.1969,
+      "pBinomial": 0.226
+     },
+     "hold": {
+      "n": 27,
+      "hits": 15,
+      "hitPct": 55.6,
+      "chancePct": 44.4,
+      "lift": 1.25,
+      "p": 0.14293,
+      "pBinomial": 0.166
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "1/8ths and 1/3rds of the last major range",
+     "family": "price levels",
+     "tol": "1% of price",
+     "sel": {
+      "n": 718,
+      "hits": 319,
+      "hitPct": 44.4,
+      "chancePct": 41.1,
+      "lift": 1.08,
+      "p": 0.01849,
+      "pBinomial": 0.0387
+     },
+     "hold": {
+      "n": 309,
+      "hits": 151,
+      "hitPct": 48.9,
+      "chancePct": 42.2,
+      "lift": 1.16,
+      "p": 0.0025,
+      "pBinomial": 0.0106
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "prior swing duration x1.618",
+     "family": "swing ratios",
+     "sel": {
+      "n": 689,
+      "hits": 368,
+      "hitPct": 53.4,
+      "chancePct": 49.9,
+      "lift": 1.07,
+      "p": 0.02499,
+      "pBinomial": 0.0338
+     },
+     "hold": {
+      "n": 183,
+      "hits": 68,
+      "hitPct": 37.2,
+      "chancePct": 34.0,
+      "lift": 1.09,
+      "p": 0.18891,
+      "pBinomial": 0.202
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -7935,22 +7895,22 @@
      "tool": "1-year anniversaries of major turns",
      "family": "year circle",
      "sel": {
-      "n": 1232,
-      "hits": 552,
-      "hitPct": 44.8,
-      "chancePct": 42.5,
-      "lift": 1.05,
-      "p": 0.05097,
-      "pBinomial": 0.058
+      "n": 1177,
+      "hits": 518,
+      "hitPct": 44.0,
+      "chancePct": 41.5,
+      "lift": 1.06,
+      "p": 0.03198,
+      "pBinomial": 0.0414
      },
      "hold": {
       "n": 521,
-      "hits": 146,
-      "hitPct": 28.0,
-      "chancePct": 28.6,
-      "lift": 0.98,
-      "p": 0.63418,
-      "pBinomial": 0.635
+      "hits": 144,
+      "hitPct": 27.6,
+      "chancePct": 28.0,
+      "lift": 0.99,
+      "p": 0.5972,
+      "pBinomial": 0.599
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -7958,22 +7918,22 @@
      "tool": "time = price x1 (days = anchor price)",
      "family": "time = price",
      "sel": {
-      "n": 154,
-      "hits": 96,
-      "hitPct": 62.3,
+      "n": 148,
+      "hits": 93,
+      "hitPct": 62.8,
       "chancePct": 59.5,
-      "lift": 1.05,
-      "p": 0.23438,
-      "pBinomial": 0.262
+      "lift": 1.06,
+      "p": 0.2049,
+      "pBinomial": 0.226
      },
      "hold": {
       "n": 55,
       "hits": 23,
       "hitPct": 41.8,
-      "chancePct": 35.0,
-      "lift": 1.2,
-      "p": 0.15692,
-      "pBinomial": 0.178
+      "chancePct": 34.5,
+      "lift": 1.21,
+      "p": 0.14493,
+      "pBinomial": 0.159
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -7981,114 +7941,22 @@
      "tool": "prior swing duration x1",
      "family": "swing ratios",
      "sel": {
-      "n": 599,
-      "hits": 307,
-      "hitPct": 51.3,
-      "chancePct": 49.0,
-      "lift": 1.05,
-      "p": 0.11694,
-      "pBinomial": 0.139
+      "n": 586,
+      "hits": 301,
+      "hitPct": 51.4,
+      "chancePct": 48.4,
+      "lift": 1.06,
+      "p": 0.06647,
+      "pBinomial": 0.0792
      },
      "hold": {
-      "n": 168,
-      "hits": 67,
-      "hitPct": 39.9,
-      "chancePct": 33.1,
-      "lift": 1.2,
-      "p": 0.03198,
-      "pBinomial": 0.0391
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "135 calendar days from a major turn",
-     "family": "time counts",
-     "sel": {
-      "n": 234,
-      "hits": 123,
-      "hitPct": 52.6,
-      "chancePct": 50.4,
-      "lift": 1.04,
-      "p": 0.24888,
-      "pBinomial": 0.271
-     },
-     "hold": {
-      "n": 59,
-      "hits": 23,
-      "hitPct": 39.0,
-      "chancePct": 30.6,
-      "lift": 1.27,
-      "p": 0.10345,
-      "pBinomial": 0.106
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "150 calendar days from a major turn",
-     "family": "time counts",
-     "sel": {
-      "n": 231,
-      "hits": 119,
-      "hitPct": 51.5,
-      "chancePct": 49.8,
-      "lift": 1.04,
-      "p": 0.31234,
-      "pBinomial": 0.321
-     },
-     "hold": {
-      "n": 59,
-      "hits": 16,
-      "hitPct": 27.1,
-      "chancePct": 30.2,
-      "lift": 0.9,
-      "p": 0.74913,
-      "pBinomial": 0.74
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "1/3 divisions of the year",
-     "family": "year circle",
-     "sel": {
-      "n": 1237,
-      "hits": 584,
-      "hitPct": 47.2,
-      "chancePct": 45.4,
-      "lift": 1.04,
-      "p": 0.08496,
-      "pBinomial": 0.103
-     },
-     "hold": {
-      "n": 348,
-      "hits": 112,
-      "hitPct": 32.2,
-      "chancePct": 29.5,
-      "lift": 1.09,
-      "p": 0.14893,
-      "pBinomial": 0.152
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Mercury squares its place at the anchor turn",
-     "family": "planet degree",
-     "sel": {
-      "n": 712,
-      "hits": 342,
-      "hitPct": 48.0,
-      "chancePct": 46.4,
-      "lift": 1.04,
-      "p": 0.18241,
-      "pBinomial": 0.196
-     },
-     "hold": {
-      "n": 200,
-      "hits": 57,
-      "hitPct": 28.5,
-      "chancePct": 31.9,
-      "lift": 0.89,
-      "p": 0.88356,
-      "pBinomial": 0.864
+      "n": 164,
+      "hits": 60,
+      "hitPct": 36.6,
+      "chancePct": 32.6,
+      "lift": 1.12,
+      "p": 0.15142,
+      "pBinomial": 0.159
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8096,22 +7964,131 @@
      "tool": "450 calendar days from a major turn",
      "family": "time counts",
      "sel": {
-      "n": 230,
-      "hits": 105,
-      "hitPct": 45.7,
-      "chancePct": 44.5,
-      "lift": 1.03,
-      "p": 0.3918,
-      "pBinomial": 0.385
+      "n": 220,
+      "hits": 101,
+      "hitPct": 45.9,
+      "chancePct": 43.8,
+      "lift": 1.05,
+      "p": 0.27736,
+      "pBinomial": 0.289
      },
      "hold": {
       "n": 62,
+      "hits": 14,
+      "hitPct": 22.6,
+      "chancePct": 28.3,
+      "lift": 0.8,
+      "p": 0.87406,
+      "pBinomial": 0.876
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Saturn reaches the anchor price's degree",
+     "family": "planet degree",
+     "sel": {
+      "n": 64,
+      "hits": 40,
+      "hitPct": 62.5,
+      "chancePct": 59.4,
+      "lift": 1.05,
+      "p": 0.34933,
+      "pBinomial": 0.356
+     },
+     "hold": {
+      "n": 0
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "150 calendar days from a major turn",
+     "family": "time counts",
+     "sel": {
+      "n": 221,
+      "hits": 113,
+      "hitPct": 51.1,
+      "chancePct": 49.1,
+      "lift": 1.04,
+      "p": 0.28886,
+      "pBinomial": 0.298
+     },
+     "hold": {
+      "n": 59,
       "hits": 15,
-      "hitPct": 24.2,
-      "chancePct": 29.2,
-      "lift": 0.83,
-      "p": 0.84558,
-      "pBinomial": 0.841
+      "hitPct": 25.4,
+      "chancePct": 29.7,
+      "lift": 0.86,
+      "p": 0.81059,
+      "pBinomial": 0.804
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "1/3 divisions of the year",
+     "family": "year circle",
+     "sel": {
+      "n": 1185,
+      "hits": 549,
+      "hitPct": 46.3,
+      "chancePct": 44.7,
+      "lift": 1.04,
+      "p": 0.11594,
+      "pBinomial": 0.131
+     },
+     "hold": {
+      "n": 348,
+      "hits": 112,
+      "hitPct": 32.2,
+      "chancePct": 28.4,
+      "lift": 1.13,
+      "p": 0.06347,
+      "pBinomial": 0.068
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Mercury squares its place at the anchor turn",
+     "family": "planet degree",
+     "sel": {
+      "n": 680,
+      "hits": 324,
+      "hitPct": 47.6,
+      "chancePct": 45.7,
+      "lift": 1.04,
+      "p": 0.15892,
+      "pBinomial": 0.164
+     },
+     "hold": {
+      "n": 200,
+      "hits": 55,
+      "hitPct": 27.5,
+      "chancePct": 31.1,
+      "lift": 0.89,
+      "p": 0.87706,
+      "pBinomial": 0.879
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "330 calendar days from a major turn",
+     "family": "time counts",
+     "sel": {
+      "n": 223,
+      "hits": 106,
+      "hitPct": 47.5,
+      "chancePct": 46.1,
+      "lift": 1.03,
+      "p": 0.34833,
+      "pBinomial": 0.355
+     },
+     "hold": {
+      "n": 61,
+      "hits": 18,
+      "hitPct": 29.5,
+      "chancePct": 28.8,
+      "lift": 1.03,
+      "p": 0.48926,
+      "pBinomial": 0.497
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8119,114 +8096,22 @@
      "tool": "time = price x10 (days = anchor price)",
      "family": "time = price",
      "sel": {
-      "n": 223,
-      "hits": 107,
-      "hitPct": 48.0,
-      "chancePct": 46.5,
+      "n": 214,
+      "hits": 101,
+      "hitPct": 47.2,
+      "chancePct": 46.0,
       "lift": 1.03,
-      "p": 0.34483,
-      "pBinomial": 0.356
+      "p": 0.38181,
+      "pBinomial": 0.389
      },
      "hold": {
       "n": 46,
-      "hits": 16,
-      "hitPct": 34.8,
-      "chancePct": 28.7,
-      "lift": 1.21,
-      "p": 0.22389,
-      "pBinomial": 0.225
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "prior swing duration x2",
-     "family": "swing ratios",
-     "sel": {
-      "n": 729,
-      "hits": 381,
-      "hitPct": 52.3,
-      "chancePct": 50.7,
-      "lift": 1.03,
-      "p": 0.18841,
-      "pBinomial": 0.207
-     },
-     "hold": {
-      "n": 186,
-      "hits": 59,
-      "hitPct": 31.7,
-      "chancePct": 35.0,
-      "lift": 0.91,
-      "p": 0.85807,
-      "pBinomial": 0.848
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "history analog at 1x time scale",
-     "family": "analog scale",
-     "sel": {
-      "n": 1239,
-      "hits": 546,
-      "hitPct": 44.1,
-      "chancePct": 42.8,
-      "lift": 1.03,
-      "p": 0.18491,
-      "pBinomial": 0.196
-     },
-     "hold": {
-      "n": 517,
-      "hits": 135,
-      "hitPct": 26.1,
-      "chancePct": 29.5,
-      "lift": 0.88,
-      "p": 0.96152,
-      "pBinomial": 0.961
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Mercury opposes the anchor price's degree",
-     "family": "planet degree",
-     "sel": {
-      "n": 261,
-      "hits": 124,
-      "hitPct": 47.5,
-      "chancePct": 46.6,
-      "lift": 1.02,
-      "p": 0.38631,
-      "pBinomial": 0.406
-     },
-     "hold": {
-      "n": 132,
-      "hits": 18,
-      "hitPct": 13.6,
-      "chancePct": 29.0,
-      "lift": 0.47,
-      "p": 1.0,
-      "pBinomial": 1.0
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Venus reaches the anchor price's degree",
-     "family": "planet degree",
-     "sel": {
-      "n": 279,
-      "hits": 128,
-      "hitPct": 45.9,
-      "chancePct": 44.8,
-      "lift": 1.02,
-      "p": 0.37731,
-      "pBinomial": 0.381
-     },
-     "hold": {
-      "n": 131,
-      "hits": 39,
-      "hitPct": 29.8,
-      "chancePct": 30.8,
-      "lift": 0.97,
-      "p": 0.64468,
-      "pBinomial": 0.634
+      "hits": 15,
+      "hitPct": 32.6,
+      "chancePct": 28.6,
+      "lift": 1.14,
+      "p": 0.31134,
+      "pBinomial": 0.321
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8234,45 +8119,91 @@
      "tool": "Venus squares the anchor price's degree",
      "family": "planet degree",
      "sel": {
-      "n": 251,
-      "hits": 119,
-      "hitPct": 47.4,
-      "chancePct": 46.4,
-      "lift": 1.02,
-      "p": 0.3958,
-      "pBinomial": 0.403
+      "n": 247,
+      "hits": 116,
+      "hitPct": 47.0,
+      "chancePct": 45.7,
+      "lift": 1.03,
+      "p": 0.36932,
+      "pBinomial": 0.371
      },
      "hold": {
       "n": 136,
-      "hits": 37,
-      "hitPct": 27.2,
-      "chancePct": 29.1,
-      "lift": 0.94,
-      "p": 0.72514,
-      "pBinomial": 0.716
+      "hits": 35,
+      "hitPct": 25.7,
+      "chancePct": 28.2,
+      "lift": 0.91,
+      "p": 0.77711,
+      "pBinomial": 0.765
      },
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "Venus opposes its place at the anchor turn",
+     "tool": "Sun squares the anchor price's degree",
      "family": "planet degree",
      "sel": {
-      "n": 508,
-      "hits": 232,
-      "hitPct": 45.7,
-      "chancePct": 44.7,
+      "n": 264,
+      "hits": 124,
+      "hitPct": 47.0,
+      "chancePct": 46.3,
       "lift": 1.02,
-      "p": 0.34483,
-      "pBinomial": 0.349
+      "p": 0.42129,
+      "pBinomial": 0.432
      },
      "hold": {
-      "n": 151,
-      "hits": 41,
-      "hitPct": 27.2,
-      "chancePct": 28.6,
-      "lift": 0.95,
-      "p": 0.68416,
-      "pBinomial": 0.682
+      "n": 128,
+      "hits": 37,
+      "hitPct": 28.9,
+      "chancePct": 27.9,
+      "lift": 1.04,
+      "p": 0.42829,
+      "pBinomial": 0.428
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Venus reaches the anchor price's degree",
+     "family": "planet degree",
+     "sel": {
+      "n": 273,
+      "hits": 122,
+      "hitPct": 44.7,
+      "chancePct": 43.7,
+      "lift": 1.02,
+      "p": 0.4038,
+      "pBinomial": 0.397
+     },
+     "hold": {
+      "n": 131,
+      "hits": 39,
+      "hitPct": 29.8,
+      "chancePct": 30.2,
+      "lift": 0.99,
+      "p": 0.56572,
+      "pBinomial": 0.577
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "prior swing duration x2",
+     "family": "swing ratios",
+     "sel": {
+      "n": 713,
+      "hits": 364,
+      "hitPct": 51.1,
+      "chancePct": 50.1,
+      "lift": 1.02,
+      "p": 0.30635,
+      "pBinomial": 0.31
+     },
+     "hold": {
+      "n": 181,
+      "hits": 58,
+      "hitPct": 32.0,
+      "chancePct": 34.3,
+      "lift": 0.93,
+      "p": 0.77711,
+      "pBinomial": 0.766
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8283,19 +8214,19 @@
       "n": 15,
       "hits": 13,
       "hitPct": 86.7,
-      "chancePct": 84.9,
+      "chancePct": 85.1,
       "lift": 1.02,
-      "p": 0.58971,
-      "pBinomial": 0.6
+      "p": 0.61219,
+      "pBinomial": 0.608
      },
      "hold": {
       "n": 16,
       "hits": 9,
       "hitPct": 56.2,
-      "chancePct": 40.6,
-      "lift": 1.39,
-      "p": 0.12994,
-      "pBinomial": 0.154
+      "chancePct": 40.8,
+      "lift": 1.38,
+      "p": 0.13943,
+      "pBinomial": 0.157
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8303,45 +8234,22 @@
      "tool": "history analog at 4x time scale",
      "family": "analog scale",
      "sel": {
-      "n": 1445,
-      "hits": 632,
-      "hitPct": 43.7,
-      "chancePct": 43.0,
+      "n": 1442,
+      "hits": 621,
+      "hitPct": 43.1,
+      "chancePct": 42.0,
       "lift": 1.02,
-      "p": 0.28536,
-      "pBinomial": 0.299
+      "p": 0.2099,
+      "pBinomial": 0.223
      },
      "hold": {
-      "n": 663,
-      "hits": 188,
-      "hitPct": 28.4,
-      "chancePct": 28.9,
-      "lift": 0.98,
-      "p": 0.64668,
-      "pBinomial": 0.637
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "history analog at 8x time scale",
-     "family": "analog scale",
-     "sel": {
-      "n": 1352,
-      "hits": 597,
-      "hitPct": 44.2,
-      "chancePct": 43.4,
-      "lift": 1.02,
-      "p": 0.27736,
-      "pBinomial": 0.295
-     },
-     "hold": {
-      "n": 695,
-      "hits": 196,
-      "hitPct": 28.2,
-      "chancePct": 29.1,
-      "lift": 0.97,
-      "p": 0.71114,
-      "pBinomial": 0.705
+      "n": 662,
+      "hits": 186,
+      "hitPct": 28.1,
+      "chancePct": 28.3,
+      "lift": 0.99,
+      "p": 0.56522,
+      "pBinomial": 0.567
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8349,22 +8257,45 @@
      "tool": "60 calendar days from a major turn",
      "family": "time counts",
      "sel": {
-      "n": 226,
-      "hits": 122,
-      "hitPct": 54.0,
-      "chancePct": 53.6,
+      "n": 216,
+      "hits": 116,
+      "hitPct": 53.7,
+      "chancePct": 53.1,
       "lift": 1.01,
-      "p": 0.46527,
-      "pBinomial": 0.477
+      "p": 0.44028,
+      "pBinomial": 0.453
      },
      "hold": {
-      "n": 57,
+      "n": 55,
       "hits": 22,
-      "hitPct": 38.6,
-      "chancePct": 37.1,
-      "lift": 1.04,
-      "p": 0.45027,
-      "pBinomial": 0.458
+      "hitPct": 40.0,
+      "chancePct": 36.9,
+      "lift": 1.08,
+      "p": 0.34283,
+      "pBinomial": 0.364
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Mercury opposes the anchor price's degree",
+     "family": "planet degree",
+     "sel": {
+      "n": 258,
+      "hits": 120,
+      "hitPct": 46.5,
+      "chancePct": 46.0,
+      "lift": 1.01,
+      "p": 0.47326,
+      "pBinomial": 0.463
+     },
+     "hold": {
+      "n": 132,
+      "hits": 18,
+      "hitPct": 13.6,
+      "chancePct": 28.2,
+      "lift": 0.48,
+      "p": 1.0,
+      "pBinomial": 1.0
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8372,68 +8303,161 @@
      "tool": "Venus squares its place at the anchor turn",
      "family": "planet degree",
      "sel": {
-      "n": 613,
-      "hits": 282,
-      "hitPct": 46.0,
-      "chancePct": 46.2,
-      "lift": 1.0,
-      "p": 0.56522,
-      "pBinomial": 0.56
-     },
-     "hold": {
-      "n": 180,
-      "hits": 62,
-      "hitPct": 34.4,
-      "chancePct": 29.2,
-      "lift": 1.18,
-      "p": 0.07296,
-      "pBinomial": 0.0731
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "major cycle / 3 repeating",
-     "family": "swing ratios",
-     "sel": {
-      "n": 468,
-      "hits": 254,
-      "hitPct": 54.3,
-      "chancePct": 54.4,
-      "lift": 1.0,
-      "p": 0.54123,
-      "pBinomial": 0.541
-     },
-     "hold": {
-      "n": 112,
-      "hits": 38,
-      "hitPct": 33.9,
-      "chancePct": 33.6,
+      "n": 588,
+      "hits": 272,
+      "hitPct": 46.3,
+      "chancePct": 45.6,
       "lift": 1.01,
-      "p": 0.50825,
-      "pBinomial": 0.504
+      "p": 0.3918,
+      "pBinomial": 0.393
+     },
+     "hold": {
+      "n": 179,
+      "hits": 60,
+      "hitPct": 33.5,
+      "chancePct": 28.4,
+      "lift": 1.18,
+      "p": 0.06547,
+      "pBinomial": 0.0771
      },
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "seasonal dates (Sun at each 45 degrees)",
-     "family": "year circle",
+     "tool": "history analog at 1x time scale",
+     "family": "analog scale",
      "sel": {
-      "n": 262,
-      "hits": 110,
-      "hitPct": 42.0,
-      "chancePct": 42.1,
-      "lift": 1.0,
-      "p": 0.54823,
-      "pBinomial": 0.538
+      "n": 1240,
+      "hits": 528,
+      "hitPct": 42.6,
+      "chancePct": 42.0,
+      "lift": 1.01,
+      "p": 0.35582,
+      "pBinomial": 0.353
      },
      "hold": {
-      "n": 112,
-      "hits": 37,
-      "hitPct": 33.0,
-      "chancePct": 29.2,
-      "lift": 1.13,
-      "p": 0.1944,
-      "pBinomial": 0.213
+      "n": 515,
+      "hits": 135,
+      "hitPct": 26.2,
+      "chancePct": 28.7,
+      "lift": 0.91,
+      "p": 0.90755,
+      "pBinomial": 0.907
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "history analog at 8x time scale",
+     "family": "analog scale",
+     "sel": {
+      "n": 1351,
+      "hits": 583,
+      "hitPct": 43.2,
+      "chancePct": 42.8,
+      "lift": 1.01,
+      "p": 0.38781,
+      "pBinomial": 0.396
+     },
+     "hold": {
+      "n": 695,
+      "hits": 193,
+      "hitPct": 27.8,
+      "chancePct": 28.4,
+      "lift": 0.98,
+      "p": 0.65067,
+      "pBinomial": 0.658
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Mercury's longitude as a price",
+     "family": "price levels",
+     "tol": "1% of price",
+     "sel": {
+      "n": 718,
+      "hits": 1,
+      "hitPct": 0.1,
+      "chancePct": 0.1,
+      "lift": 1.01,
+      "p": 0.64318,
+      "pBinomial": 0.627
+     },
+     "hold": {
+      "n": 309,
+      "hits": 3,
+      "hitPct": 1.0,
+      "chancePct": 0.5,
+      "lift": 1.8,
+      "p": 0.22439,
+      "pBinomial": 0.235
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "135 calendar days from a major turn",
+     "family": "time counts",
+     "sel": {
+      "n": 224,
+      "hits": 112,
+      "hitPct": 50.0,
+      "chancePct": 50.0,
+      "lift": 1.0,
+      "p": 0.53023,
+      "pBinomial": 0.532
+     },
+     "hold": {
+      "n": 59,
+      "hits": 23,
+      "hitPct": 39.0,
+      "chancePct": 30.1,
+      "lift": 1.29,
+      "p": 0.08296,
+      "pBinomial": 0.0926
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Venus opposes its place at the anchor turn",
+     "family": "planet degree",
+     "sel": {
+      "n": 483,
+      "hits": 214,
+      "hitPct": 44.3,
+      "chancePct": 44.3,
+      "lift": 1.0,
+      "p": 0.50475,
+      "pBinomial": 0.511
+     },
+     "hold": {
+      "n": 151,
+      "hits": 41,
+      "hitPct": 27.2,
+      "chancePct": 27.6,
+      "lift": 0.98,
+      "p": 0.58671,
+      "pBinomial": 0.58
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Mars reaches the anchor price's degree",
+     "family": "planet degree",
+     "sel": {
+      "n": 169,
+      "hits": 76,
+      "hitPct": 45.0,
+      "chancePct": 44.9,
+      "lift": 1.0,
+      "p": 0.52924,
+      "pBinomial": 0.524
+     },
+     "hold": {
+      "n": 75,
+      "hits": 19,
+      "hitPct": 25.3,
+      "chancePct": 26.4,
+      "lift": 0.96,
+      "p": 0.63468,
+      "pBinomial": 0.629
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8441,22 +8465,22 @@
      "tool": "30 calendar days from a major turn",
      "family": "time counts",
      "sel": {
-      "n": 204,
-      "hits": 114,
-      "hitPct": 55.9,
-      "chancePct": 56.5,
+      "n": 193,
+      "hits": 108,
+      "hitPct": 56.0,
+      "chancePct": 56.4,
       "lift": 0.99,
-      "p": 0.61919,
-      "pBinomial": 0.603
+      "p": 0.5902,
+      "pBinomial": 0.581
      },
      "hold": {
-      "n": 46,
-      "hits": 21,
-      "hitPct": 45.7,
-      "chancePct": 37.6,
-      "lift": 1.21,
-      "p": 0.15742,
-      "pBinomial": 0.166
+      "n": 45,
+      "hits": 20,
+      "hitPct": 44.4,
+      "chancePct": 36.9,
+      "lift": 1.2,
+      "p": 0.16442,
+      "pBinomial": 0.186
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8464,45 +8488,22 @@
      "tool": "270 calendar days from a major turn",
      "family": "time counts",
      "sel": {
-      "n": 231,
-      "hits": 110,
-      "hitPct": 47.6,
-      "chancePct": 48.0,
+      "n": 221,
+      "hits": 104,
+      "hitPct": 47.1,
+      "chancePct": 47.7,
       "lift": 0.99,
-      "p": 0.56522,
-      "pBinomial": 0.568
+      "p": 0.61319,
+      "pBinomial": 0.597
      },
      "hold": {
       "n": 61,
       "hits": 21,
       "hitPct": 34.4,
-      "chancePct": 30.5,
-      "lift": 1.13,
-      "p": 0.28636,
-      "pBinomial": 0.295
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "squares of numbers (25..729 days)",
-     "family": "time counts",
-     "sel": {
-      "n": 3465,
-      "hits": 1581,
-      "hitPct": 45.6,
-      "chancePct": 46.3,
-      "lift": 0.99,
-      "p": 0.8031,
-      "pBinomial": 0.791
-     },
-     "hold": {
-      "n": 1092,
-      "hits": 315,
-      "hitPct": 28.8,
-      "chancePct": 30.5,
-      "lift": 0.94,
-      "p": 0.90055,
-      "pBinomial": 0.894
+      "chancePct": 29.3,
+      "lift": 1.18,
+      "p": 0.22189,
+      "pBinomial": 0.226
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8510,114 +8511,22 @@
      "tool": "Square of Nine spiral numbers (days)",
      "family": "time counts",
      "sel": {
-      "n": 6679,
-      "hits": 2934,
-      "hitPct": 43.9,
-      "chancePct": 44.3,
+      "n": 6589,
+      "hits": 2847,
+      "hitPct": 43.2,
+      "chancePct": 43.5,
       "lift": 0.99,
-      "p": 0.73013,
-      "pBinomial": 0.724
+      "p": 0.69765,
+      "pBinomial": 0.68
      },
      "hold": {
-      "n": 2583,
-      "hits": 772,
-      "hitPct": 29.9,
-      "chancePct": 29.9,
+      "n": 2567,
+      "hits": 750,
+      "hitPct": 29.2,
+      "chancePct": 29.2,
       "lift": 1.0,
-      "p": 0.49975,
-      "pBinomial": 0.498
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Sun squares the anchor price's degree",
-     "family": "planet degree",
-     "sel": {
-      "n": 269,
-      "hits": 126,
-      "hitPct": 46.8,
-      "chancePct": 47.5,
-      "lift": 0.99,
-      "p": 0.61719,
-      "pBinomial": 0.605
-     },
-     "hold": {
-      "n": 128,
-      "hits": 37,
-      "hitPct": 28.9,
-      "chancePct": 28.7,
-      "lift": 1.01,
-      "p": 0.51624,
-      "pBinomial": 0.512
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "major cycle / 8 repeating",
-     "family": "swing ratios",
-     "sel": {
-      "n": 1183,
-      "hits": 628,
-      "hitPct": 53.1,
-      "chancePct": 53.9,
-      "lift": 0.99,
-      "p": 0.72864,
-      "pBinomial": 0.718
-     },
-     "hold": {
-      "n": 302,
-      "hits": 110,
-      "hitPct": 36.4,
-      "chancePct": 34.6,
-      "lift": 1.05,
-      "p": 0.25287,
-      "pBinomial": 0.267
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "144 calendar days from a major turn",
-     "family": "time counts",
-     "sel": {
-      "n": 231,
-      "hits": 113,
-      "hitPct": 48.9,
-      "chancePct": 50.0,
-      "lift": 0.98,
-      "p": 0.67116,
-      "pBinomial": 0.658
-     },
-     "hold": {
-      "n": 60,
-      "hits": 15,
-      "hitPct": 25.0,
-      "chancePct": 30.8,
-      "lift": 0.81,
-      "p": 0.87056,
-      "pBinomial": 0.869
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "240 calendar days from a major turn",
-     "family": "time counts",
-     "sel": {
-      "n": 234,
-      "hits": 109,
-      "hitPct": 46.6,
-      "chancePct": 47.7,
-      "lift": 0.98,
-      "p": 0.65717,
-      "pBinomial": 0.657
-     },
-     "hold": {
-      "n": 60,
-      "hits": 19,
-      "hitPct": 31.7,
-      "chancePct": 29.6,
-      "lift": 1.07,
-      "p": 0.41179,
-      "pBinomial": 0.411
+      "p": 0.48076,
+      "pBinomial": 0.482
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8625,22 +8534,22 @@
      "tool": "1/8 divisions of the year",
      "family": "year circle",
      "sel": {
-      "n": 2650,
-      "hits": 1184,
-      "hitPct": 44.7,
-      "chancePct": 45.4,
-      "lift": 0.98,
-      "p": 0.7956,
-      "pBinomial": 0.786
+      "n": 2559,
+      "hits": 1128,
+      "hitPct": 44.1,
+      "chancePct": 44.7,
+      "lift": 0.99,
+      "p": 0.76312,
+      "pBinomial": 0.757
      },
      "hold": {
-      "n": 803,
-      "hits": 247,
-      "hitPct": 30.8,
-      "chancePct": 30.4,
+      "n": 800,
+      "hits": 239,
+      "hitPct": 29.9,
+      "chancePct": 29.5,
       "lift": 1.01,
-      "p": 0.4088,
-      "pBinomial": 0.415
+      "p": 0.43028,
+      "pBinomial": 0.43
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8648,22 +8557,22 @@
      "tool": "Mercury returns to its place at the anchor turn",
      "family": "planet degree",
      "sel": {
-      "n": 557,
-      "hits": 251,
-      "hitPct": 45.1,
-      "chancePct": 46.0,
-      "lift": 0.98,
-      "p": 0.69365,
-      "pBinomial": 0.682
+      "n": 537,
+      "hits": 240,
+      "hitPct": 44.7,
+      "chancePct": 45.2,
+      "lift": 0.99,
+      "p": 0.62969,
+      "pBinomial": 0.613
      },
      "hold": {
       "n": 144,
-      "hits": 32,
-      "hitPct": 22.2,
-      "chancePct": 30.8,
+      "hits": 31,
+      "hitPct": 21.5,
+      "chancePct": 30.1,
       "lift": 0.72,
-      "p": 0.9905,
-      "pBinomial": 0.991
+      "p": 0.991,
+      "pBinomial": 0.992
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8671,22 +8580,22 @@
      "tool": "Mars returns to its place at the anchor turn",
      "family": "planet degree",
      "sel": {
-      "n": 283,
-      "hits": 123,
+      "n": 269,
+      "hits": 117,
       "hitPct": 43.5,
-      "chancePct": 44.5,
-      "lift": 0.98,
-      "p": 0.67766,
-      "pBinomial": 0.655
+      "chancePct": 43.9,
+      "lift": 0.99,
+      "p": 0.58421,
+      "pBinomial": 0.579
      },
      "hold": {
       "n": 76,
-      "hits": 17,
-      "hitPct": 22.4,
-      "chancePct": 31.5,
-      "lift": 0.71,
-      "p": 0.97251,
-      "pBinomial": 0.97
+      "hits": 16,
+      "hitPct": 21.1,
+      "chancePct": 30.9,
+      "lift": 0.68,
+      "p": 0.97851,
+      "pBinomial": 0.979
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8697,19 +8606,19 @@
       "n": 5,
       "hits": 4,
       "hitPct": 80.0,
-      "chancePct": 81.8,
-      "lift": 0.98,
-      "p": 0.77511,
-      "pBinomial": 0.773
+      "chancePct": 80.7,
+      "lift": 0.99,
+      "p": 0.76762,
+      "pBinomial": 0.751
      },
      "hold": {
       "n": 17,
       "hits": 8,
       "hitPct": 47.1,
-      "chancePct": 40.1,
+      "chancePct": 40.3,
       "lift": 1.17,
-      "p": 0.36782,
-      "pBinomial": 0.362
+      "p": 0.35982,
+      "pBinomial": 0.37
      },
      "verdict": "TOO FEW CALLS"
     },
@@ -8717,137 +8626,45 @@
      "tool": "major cycle / 4 repeating",
      "family": "swing ratios",
      "sel": {
-      "n": 614,
-      "hits": 329,
-      "hitPct": 53.6,
-      "chancePct": 54.7,
-      "lift": 0.98,
-      "p": 0.74763,
-      "pBinomial": 0.724
+      "n": 595,
+      "hits": 320,
+      "hitPct": 53.8,
+      "chancePct": 54.4,
+      "lift": 0.99,
+      "p": 0.65567,
+      "pBinomial": 0.641
      },
      "hold": {
-      "n": 151,
-      "hits": 54,
-      "hitPct": 35.8,
-      "chancePct": 34.4,
-      "lift": 1.04,
-      "p": 0.37831,
-      "pBinomial": 0.389
+      "n": 148,
+      "hits": 52,
+      "hitPct": 35.1,
+      "chancePct": 34.1,
+      "lift": 1.03,
+      "p": 0.4098,
+      "pBinomial": 0.421
      },
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "45 calendar days from a major turn",
-     "family": "time counts",
+     "tool": "major cycle / 3 repeating",
+     "family": "swing ratios",
      "sel": {
-      "n": 219,
-      "hits": 115,
-      "hitPct": 52.5,
-      "chancePct": 53.9,
-      "lift": 0.97,
-      "p": 0.70665,
-      "pBinomial": 0.687
+      "n": 456,
+      "hits": 245,
+      "hitPct": 53.7,
+      "chancePct": 54.2,
+      "lift": 0.99,
+      "p": 0.5932,
+      "pBinomial": 0.594
      },
      "hold": {
-      "n": 53,
-      "hits": 17,
-      "hitPct": 32.1,
-      "chancePct": 36.2,
-      "lift": 0.89,
-      "p": 0.8006,
-      "pBinomial": 0.776
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Mercury opposes its place at the anchor turn",
-     "family": "planet degree",
-     "sel": {
-      "n": 557,
-      "hits": 250,
-      "hitPct": 44.9,
-      "chancePct": 46.1,
-      "lift": 0.97,
-      "p": 0.75462,
-      "pBinomial": 0.738
-     },
-     "hold": {
-      "n": 168,
-      "hits": 51,
-      "hitPct": 30.4,
-      "chancePct": 30.9,
-      "lift": 0.98,
-      "p": 0.58471,
-      "pBinomial": 0.585
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Venus opposes the anchor price's degree",
-     "family": "planet degree",
-     "sel": {
-      "n": 289,
-      "hits": 137,
-      "hitPct": 47.4,
-      "chancePct": 48.8,
-      "lift": 0.97,
-      "p": 0.71864,
-      "pBinomial": 0.7
-     },
-     "hold": {
-      "n": 132,
-      "hits": 27,
-      "hitPct": 20.5,
-      "chancePct": 27.6,
-      "lift": 0.74,
-      "p": 0.97451,
-      "pBinomial": 0.976
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Mars reaches the anchor price's degree",
-     "family": "planet degree",
-     "sel": {
-      "n": 171,
-      "hits": 77,
-      "hitPct": 45.0,
-      "chancePct": 46.4,
-      "lift": 0.97,
-      "p": 0.66417,
-      "pBinomial": 0.664
-     },
-     "hold": {
-      "n": 75,
-      "hits": 19,
-      "hitPct": 25.3,
-      "chancePct": 28.5,
-      "lift": 0.89,
-      "p": 0.77561,
-      "pBinomial": 0.766
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Mars opposes its place at the anchor turn",
-     "family": "planet degree",
-     "sel": {
-      "n": 241,
-      "hits": 114,
-      "hitPct": 47.3,
-      "chancePct": 48.6,
-      "lift": 0.97,
-      "p": 0.68966,
-      "pBinomial": 0.685
-     },
-     "hold": {
-      "n": 65,
-      "hits": 21,
-      "hitPct": 32.3,
-      "chancePct": 29.7,
-      "lift": 1.09,
-      "p": 0.36532,
-      "pBinomial": 0.364
+      "n": 111,
+      "hits": 36,
+      "hitPct": 32.4,
+      "chancePct": 32.8,
+      "lift": 0.99,
+      "p": 0.57321,
+      "pBinomial": 0.564
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8855,68 +8672,183 @@
      "tool": "210 calendar days from a major turn",
      "family": "time counts",
      "sel": {
-      "n": 234,
-      "hits": 110,
-      "hitPct": 47.0,
-      "chancePct": 48.8,
-      "lift": 0.96,
-      "p": 0.74713,
-      "pBinomial": 0.731
+      "n": 224,
+      "hits": 105,
+      "hitPct": 46.9,
+      "chancePct": 48.1,
+      "lift": 0.98,
+      "p": 0.66967,
+      "pBinomial": 0.665
      },
      "hold": {
       "n": 61,
       "hits": 18,
       "hitPct": 29.5,
-      "chancePct": 30.1,
-      "lift": 0.98,
-      "p": 0.5947,
-      "pBinomial": 0.586
+      "chancePct": 29.0,
+      "lift": 1.02,
+      "p": 0.51874,
+      "pBinomial": 0.515
      },
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "300 calendar days from a major turn",
+     "tool": "240 calendar days from a major turn",
      "family": "time counts",
      "sel": {
-      "n": 231,
-      "hits": 106,
-      "hitPct": 45.9,
-      "chancePct": 47.7,
-      "lift": 0.96,
-      "p": 0.72914,
-      "pBinomial": 0.726
+      "n": 224,
+      "hits": 104,
+      "hitPct": 46.4,
+      "chancePct": 47.2,
+      "lift": 0.98,
+      "p": 0.63018,
+      "pBinomial": 0.62
      },
      "hold": {
-      "n": 61,
-      "hits": 22,
-      "hitPct": 36.1,
-      "chancePct": 31.1,
-      "lift": 1.16,
-      "p": 0.23138,
-      "pBinomial": 0.241
+      "n": 60,
+      "hits": 19,
+      "hitPct": 31.7,
+      "chancePct": 28.0,
+      "lift": 1.13,
+      "p": 0.31134,
+      "pBinomial": 0.307
      },
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "Mercury reaches the anchor price's degree",
-     "family": "planet degree",
+     "tool": "squares of numbers (25..729 days)",
+     "family": "time counts",
      "sel": {
-      "n": 266,
-      "hits": 111,
-      "hitPct": 41.7,
-      "chancePct": 43.6,
-      "lift": 0.96,
-      "p": 0.76362,
-      "pBinomial": 0.754
+      "n": 3347,
+      "hits": 1498,
+      "hitPct": 44.8,
+      "chancePct": 45.5,
+      "lift": 0.98,
+      "p": 0.84758,
+      "pBinomial": 0.822
      },
      "hold": {
-      "n": 128,
-      "hits": 42,
-      "hitPct": 32.8,
-      "chancePct": 35.1,
+      "n": 1084,
+      "hits": 304,
+      "hitPct": 28.0,
+      "chancePct": 29.9,
       "lift": 0.94,
-      "p": 0.74963,
-      "pBinomial": 0.734
+      "p": 0.92454,
+      "pBinomial": 0.911
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "major cycle / 8 repeating",
+     "family": "swing ratios",
+     "sel": {
+      "n": 1132,
+      "hits": 598,
+      "hitPct": 52.8,
+      "chancePct": 53.7,
+      "lift": 0.98,
+      "p": 0.74363,
+      "pBinomial": 0.731
+     },
+     "hold": {
+      "n": 297,
+      "hits": 105,
+      "hitPct": 35.4,
+      "chancePct": 34.1,
+      "lift": 1.04,
+      "p": 0.32384,
+      "pBinomial": 0.339
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "seasonal dates (Sun at each 45 degrees)",
+     "family": "year circle",
+     "sel": {
+      "n": 262,
+      "hits": 106,
+      "hitPct": 40.5,
+      "chancePct": 41.4,
+      "lift": 0.98,
+      "p": 0.66267,
+      "pBinomial": 0.648
+     },
+     "hold": {
+      "n": 112,
+      "hits": 36,
+      "hitPct": 32.1,
+      "chancePct": 28.8,
+      "lift": 1.12,
+      "p": 0.24388,
+      "pBinomial": 0.245
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "45 calendar days from a major turn",
+     "family": "time counts",
+     "sel": {
+      "n": 209,
+      "hits": 109,
+      "hitPct": 52.2,
+      "chancePct": 54.0,
+      "lift": 0.97,
+      "p": 0.74413,
+      "pBinomial": 0.728
+     },
+     "hold": {
+      "n": 51,
+      "hits": 15,
+      "hitPct": 29.4,
+      "chancePct": 36.2,
+      "lift": 0.81,
+      "p": 0.89355,
+      "pBinomial": 0.878
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Mercury opposes its place at the anchor turn",
+     "family": "planet degree",
+     "sel": {
+      "n": 522,
+      "hits": 229,
+      "hitPct": 43.9,
+      "chancePct": 45.2,
+      "lift": 0.97,
+      "p": 0.74863,
+      "pBinomial": 0.737
+     },
+     "hold": {
+      "n": 168,
+      "hits": 48,
+      "hitPct": 28.6,
+      "chancePct": 30.0,
+      "lift": 0.95,
+      "p": 0.69665,
+      "pBinomial": 0.685
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Venus opposes the anchor price's degree",
+     "family": "planet degree",
+     "sel": {
+      "n": 285,
+      "hits": 133,
+      "hitPct": 46.7,
+      "chancePct": 48.2,
+      "lift": 0.97,
+      "p": 0.72764,
+      "pBinomial": 0.716
+     },
+     "hold": {
+      "n": 132,
+      "hits": 27,
+      "hitPct": 20.5,
+      "chancePct": 27.1,
+      "lift": 0.75,
+      "p": 0.97301,
+      "pBinomial": 0.968
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8924,22 +8856,91 @@
      "tool": "range squared in time, 0.1 pt/day",
      "family": "range squared",
      "sel": {
-      "n": 671,
-      "hits": 336,
-      "hitPct": 50.1,
-      "chancePct": 52.0,
-      "lift": 0.96,
-      "p": 0.87406,
-      "pBinomial": 0.853
+      "n": 656,
+      "hits": 328,
+      "hitPct": 50.0,
+      "chancePct": 51.4,
+      "lift": 0.97,
+      "p": 0.78661,
+      "pBinomial": 0.781
      },
      "hold": {
-      "n": 203,
-      "hits": 58,
-      "hitPct": 28.6,
-      "chancePct": 32.8,
-      "lift": 0.87,
-      "p": 0.91854,
-      "pBinomial": 0.912
+      "n": 198,
+      "hits": 57,
+      "hitPct": 28.8,
+      "chancePct": 31.8,
+      "lift": 0.91,
+      "p": 0.84258,
+      "pBinomial": 0.835
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "144 calendar days from a major turn",
+     "family": "time counts",
+     "sel": {
+      "n": 221,
+      "hits": 105,
+      "hitPct": 47.5,
+      "chancePct": 49.4,
+      "lift": 0.96,
+      "p": 0.75362,
+      "pBinomial": 0.734
+     },
+     "hold": {
+      "n": 60,
+      "hits": 15,
+      "hitPct": 25.0,
+      "chancePct": 30.4,
+      "lift": 0.82,
+      "p": 0.87506,
+      "pBinomial": 0.855
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Mercury reaches the anchor price's degree",
+     "family": "planet degree",
+     "sel": {
+      "n": 262,
+      "hits": 107,
+      "hitPct": 40.8,
+      "chancePct": 42.4,
+      "lift": 0.96,
+      "p": 0.72464,
+      "pBinomial": 0.717
+     },
+     "hold": {
+      "n": 128,
+      "hits": 40,
+      "hitPct": 31.2,
+      "chancePct": 34.4,
+      "lift": 0.91,
+      "p": 0.8021,
+      "pBinomial": 0.797
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Mars opposes its place at the anchor turn",
+     "family": "planet degree",
+     "sel": {
+      "n": 225,
+      "hits": 104,
+      "hitPct": 46.2,
+      "chancePct": 47.9,
+      "lift": 0.96,
+      "p": 0.72914,
+      "pBinomial": 0.717
+     },
+     "hold": {
+      "n": 65,
+      "hits": 19,
+      "hitPct": 29.2,
+      "chancePct": 28.7,
+      "lift": 1.02,
+      "p": 0.50525,
+      "pBinomial": 0.507
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8947,46 +8948,138 @@
      "tool": "major cycle / 2 repeating",
      "family": "swing ratios",
      "sel": {
-      "n": 323,
-      "hits": 169,
-      "hitPct": 52.3,
-      "chancePct": 54.7,
+      "n": 313,
+      "hits": 163,
+      "hitPct": 52.1,
+      "chancePct": 54.1,
       "lift": 0.96,
-      "p": 0.84208,
-      "pBinomial": 0.816
+      "p": 0.8046,
+      "pBinomial": 0.782
      },
      "hold": {
       "n": 80,
       "hits": 27,
       "hitPct": 33.8,
-      "chancePct": 33.5,
-      "lift": 1.01,
-      "p": 0.51524,
-      "pBinomial": 0.522
+      "chancePct": 33.2,
+      "lift": 1.02,
+      "p": 0.49625,
+      "pBinomial": 0.497
      },
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "Mercury's longitude as a price",
+     "tool": "300 calendar days from a major turn",
+     "family": "time counts",
+     "sel": {
+      "n": 221,
+      "hits": 99,
+      "hitPct": 44.8,
+      "chancePct": 47.1,
+      "lift": 0.95,
+      "p": 0.78211,
+      "pBinomial": 0.77
+     },
+     "hold": {
+      "n": 61,
+      "hits": 21,
+      "hitPct": 34.4,
+      "chancePct": 29.9,
+      "lift": 1.15,
+      "p": 0.25287,
+      "pBinomial": 0.258
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Mars's longitude as a price",
      "family": "price levels",
      "tol": "1% of price",
      "sel": {
-      "n": 735,
+      "n": 718,
       "hits": 1,
       "hitPct": 0.1,
       "chancePct": 0.1,
-      "lift": 0.96,
-      "p": 0.67966,
-      "pBinomial": 0.649
+      "lift": 0.95,
+      "p": 0.66817,
+      "pBinomial": 0.653
      },
      "hold": {
-      "n": 316,
+      "n": 309,
       "hits": 3,
-      "hitPct": 0.9,
-      "chancePct": 0.5,
-      "lift": 1.79,
-      "p": 0.22739,
-      "pBinomial": 0.235
+      "hitPct": 1.0,
+      "chancePct": 0.3,
+      "lift": 2.84,
+      "p": 0.07896,
+      "pBinomial": 0.0906
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "180 calendar days from a major turn",
+     "family": "time counts",
+     "sel": {
+      "n": 221,
+      "hits": 101,
+      "hitPct": 45.7,
+      "chancePct": 48.6,
+      "lift": 0.94,
+      "p": 0.83758,
+      "pBinomial": 0.82
+     },
+     "hold": {
+      "n": 61,
+      "hits": 15,
+      "hitPct": 24.6,
+      "chancePct": 30.2,
+      "lift": 0.81,
+      "p": 0.87956,
+      "pBinomial": 0.863
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Mars squares its place at the anchor turn",
+     "family": "planet degree",
+     "sel": {
+      "n": 381,
+      "hits": 167,
+      "hitPct": 43.8,
+      "chancePct": 46.8,
+      "lift": 0.94,
+      "p": 0.91404,
+      "pBinomial": 0.89
+     },
+     "hold": {
+      "n": 121,
+      "hits": 28,
+      "hitPct": 23.1,
+      "chancePct": 29.0,
+      "lift": 0.8,
+      "p": 0.94353,
+      "pBinomial": 0.939
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "history analog at 2x time scale",
+     "family": "analog scale",
+     "sel": {
+      "n": 1431,
+      "hits": 566,
+      "hitPct": 39.6,
+      "chancePct": 42.2,
+      "lift": 0.94,
+      "p": 0.98201,
+      "pBinomial": 0.98
+     },
+     "hold": {
+      "n": 632,
+      "hits": 173,
+      "hitPct": 27.4,
+      "chancePct": 28.2,
+      "lift": 0.97,
+      "p": 0.70565,
+      "pBinomial": 0.693
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -8995,16 +9088,16 @@
      "family": "price levels",
      "tol": "1% of price",
      "sel": {
-      "n": 735,
+      "n": 718,
       "hits": 2,
       "hitPct": 0.3,
       "chancePct": 0.3,
-      "lift": 0.96,
-      "p": 0.62419,
-      "pBinomial": 0.614
+      "lift": 0.93,
+      "p": 0.64768,
+      "pBinomial": 0.632
      },
      "hold": {
-      "n": 316,
+      "n": 309,
       "hits": 0,
       "hitPct": 0.0,
       "chancePct": 0.1,
@@ -9018,114 +9111,22 @@
      "tool": "315 calendar days from a major turn",
      "family": "time counts",
      "sel": {
-      "n": 232,
-      "hits": 104,
-      "hitPct": 44.8,
-      "chancePct": 47.0,
+      "n": 222,
+      "hits": 94,
+      "hitPct": 42.3,
+      "chancePct": 46.6,
+      "lift": 0.91,
+      "p": 0.92154,
+      "pBinomial": 0.908
+     },
+     "hold": {
+      "n": 61,
+      "hits": 17,
+      "hitPct": 27.9,
+      "chancePct": 29.3,
       "lift": 0.95,
-      "p": 0.78061,
-      "pBinomial": 0.768
-     },
-     "hold": {
-      "n": 61,
-      "hits": 18,
-      "hitPct": 29.5,
-      "chancePct": 30.3,
-      "lift": 0.97,
-      "p": 0.6052,
-      "pBinomial": 0.602
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "180 calendar days from a major turn",
-     "family": "time counts",
-     "sel": {
-      "n": 231,
-      "hits": 107,
-      "hitPct": 46.3,
-      "chancePct": 49.4,
-      "lift": 0.94,
-      "p": 0.86507,
-      "pBinomial": 0.843
-     },
-     "hold": {
-      "n": 61,
-      "hits": 15,
-      "hitPct": 24.6,
-      "chancePct": 31.0,
-      "lift": 0.79,
-      "p": 0.88856,
-      "pBinomial": 0.891
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Mars squares its place at the anchor turn",
-     "family": "planet degree",
-     "sel": {
-      "n": 398,
-      "hits": 177,
-      "hitPct": 44.5,
-      "chancePct": 47.7,
-      "lift": 0.93,
-      "p": 0.91404,
-      "pBinomial": 0.907
-     },
-     "hold": {
-      "n": 121,
-      "hits": 28,
-      "hitPct": 23.1,
-      "chancePct": 30.0,
-      "lift": 0.77,
-      "p": 0.97651,
-      "pBinomial": 0.963
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "history analog at 2x time scale",
-     "family": "analog scale",
-     "sel": {
-      "n": 1437,
-      "hits": 577,
-      "hitPct": 40.2,
-      "chancePct": 43.0,
-      "lift": 0.93,
-      "p": 0.9905,
-      "pBinomial": 0.988
-     },
-     "hold": {
-      "n": 633,
-      "hits": 176,
-      "hitPct": 27.8,
-      "chancePct": 28.9,
-      "lift": 0.96,
-      "p": 0.75562,
-      "pBinomial": 0.742
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Jupiter returns to its place at the anchor turn",
-     "family": "planet degree",
-     "sel": {
-      "n": 142,
-      "hits": 65,
-      "hitPct": 45.8,
-      "chancePct": 49.6,
-      "lift": 0.92,
-      "p": 0.85057,
-      "pBinomial": 0.84
-     },
-     "hold": {
-      "n": 51,
-      "hits": 20,
-      "hitPct": 39.2,
-      "chancePct": 33.5,
-      "lift": 1.17,
-      "p": 0.21889,
-      "pBinomial": 0.234
+      "p": 0.65067,
+      "pBinomial": 0.645
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -9133,22 +9134,22 @@
      "tool": "360 calendar days from a major turn",
      "family": "time counts",
      "sel": {
-      "n": 229,
-      "hits": 97,
-      "hitPct": 42.4,
-      "chancePct": 46.7,
+      "n": 219,
+      "hits": 92,
+      "hitPct": 42.0,
+      "chancePct": 46.1,
       "lift": 0.91,
-      "p": 0.93453,
-      "pBinomial": 0.919
+      "p": 0.92254,
+      "pBinomial": 0.9
      },
      "hold": {
       "n": 59,
-      "hits": 23,
-      "hitPct": 39.0,
-      "chancePct": 29.2,
-      "lift": 1.34,
-      "p": 0.06397,
-      "pBinomial": 0.0682
+      "hits": 22,
+      "hitPct": 37.3,
+      "chancePct": 27.4,
+      "lift": 1.36,
+      "p": 0.05397,
+      "pBinomial": 0.0634
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -9156,22 +9157,22 @@
      "tool": "Mars opposes the anchor price's degree",
      "family": "planet degree",
      "sel": {
-      "n": 198,
-      "hits": 84,
-      "hitPct": 42.4,
-      "chancePct": 46.5,
+      "n": 195,
+      "hits": 82,
+      "hitPct": 42.1,
+      "chancePct": 46.2,
       "lift": 0.91,
-      "p": 0.90455,
-      "pBinomial": 0.891
+      "p": 0.90605,
+      "pBinomial": 0.889
      },
      "hold": {
-      "n": 87,
-      "hits": 28,
-      "hitPct": 32.2,
-      "chancePct": 30.7,
-      "lift": 1.05,
-      "p": 0.42529,
-      "pBinomial": 0.422
+      "n": 86,
+      "hits": 27,
+      "hitPct": 31.4,
+      "chancePct": 30.5,
+      "lift": 1.03,
+      "p": 0.46827,
+      "pBinomial": 0.471
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -9182,19 +9183,19 @@
       "n": 34,
       "hits": 13,
       "hitPct": 38.2,
-      "chancePct": 42.3,
-      "lift": 0.9,
-      "p": 0.75812,
-      "pBinomial": 0.741
+      "chancePct": 42.1,
+      "lift": 0.91,
+      "p": 0.75612,
+      "pBinomial": 0.732
      },
      "hold": {
       "n": 13,
       "hits": 4,
       "hitPct": 30.8,
-      "chancePct": 27.7,
-      "lift": 1.11,
-      "p": 0.50275,
-      "pBinomial": 0.506
+      "chancePct": 26.8,
+      "lift": 1.15,
+      "p": 0.48476,
+      "pBinomial": 0.474
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -9203,22 +9204,22 @@
      "family": "price levels",
      "tol": "1% of price",
      "sel": {
-      "n": 735,
-      "hits": 127,
-      "hitPct": 17.3,
+      "n": 718,
+      "hits": 125,
+      "hitPct": 17.4,
       "chancePct": 19.2,
-      "lift": 0.9,
-      "p": 0.92204,
-      "pBinomial": 0.915
+      "lift": 0.91,
+      "p": 0.90155,
+      "pBinomial": 0.895
      },
      "hold": {
-      "n": 316,
-      "hits": 124,
-      "hitPct": 39.2,
-      "chancePct": 33.6,
-      "lift": 1.17,
-      "p": 0.01849,
-      "pBinomial": 0.02
+      "n": 309,
+      "hits": 119,
+      "hitPct": 38.5,
+      "chancePct": 33.7,
+      "lift": 1.14,
+      "p": 0.03848,
+      "pBinomial": 0.0422
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -9226,46 +9227,68 @@
      "tool": "120 calendar days from a major turn",
      "family": "time counts",
      "sel": {
-      "n": 234,
-      "hits": 106,
-      "hitPct": 45.3,
-      "chancePct": 51.2,
+      "n": 224,
+      "hits": 101,
+      "hitPct": 45.1,
+      "chancePct": 50.7,
       "lift": 0.89,
-      "p": 0.97701,
-      "pBinomial": 0.969
+      "p": 0.97451,
+      "pBinomial": 0.959
      },
      "hold": {
       "n": 61,
       "hits": 12,
       "hitPct": 19.7,
-      "chancePct": 32.0,
-      "lift": 0.62,
-      "p": 0.993,
-      "pBinomial": 0.989
+      "chancePct": 31.0,
+      "lift": 0.63,
+      "p": 0.98801,
+      "pBinomial": 0.983
      },
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "Mars's longitude as a price",
-     "family": "price levels",
-     "tol": "1% of price",
+     "tool": "Jupiter returns to its place at the anchor turn",
+     "family": "planet degree",
      "sel": {
-      "n": 735,
-      "hits": 1,
-      "hitPct": 0.1,
-      "chancePct": 0.2,
-      "lift": 0.87,
-      "p": 0.69715,
-      "pBinomial": 0.683
+      "n": 134,
+      "hits": 57,
+      "hitPct": 42.5,
+      "chancePct": 48.5,
+      "lift": 0.88,
+      "p": 0.94203,
+      "pBinomial": 0.928
      },
      "hold": {
-      "n": 316,
-      "hits": 3,
-      "hitPct": 0.9,
-      "chancePct": 0.3,
-      "lift": 2.96,
-      "p": 0.07346,
-      "pBinomial": 0.0823
+      "n": 50,
+      "hits": 19,
+      "hitPct": 38.0,
+      "chancePct": 32.4,
+      "lift": 1.17,
+      "p": 0.22689,
+      "pBinomial": 0.241
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Saturn returns to its place at the anchor turn",
+     "family": "planet degree",
+     "sel": {
+      "n": 183,
+      "hits": 82,
+      "hitPct": 44.8,
+      "chancePct": 50.9,
+      "lift": 0.88,
+      "p": 0.97151,
+      "pBinomial": 0.957
+     },
+     "hold": {
+      "n": 56,
+      "hits": 17,
+      "hitPct": 30.4,
+      "chancePct": 31.2,
+      "lift": 0.97,
+      "p": 0.61819,
+      "pBinomial": 0.605
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -9276,65 +9299,19 @@
       "n": 39,
       "hits": 14,
       "hitPct": 35.9,
-      "chancePct": 41.6,
-      "lift": 0.86,
-      "p": 0.83508,
-      "pBinomial": 0.81
+      "chancePct": 42.1,
+      "lift": 0.85,
+      "p": 0.84308,
+      "pBinomial": 0.827
      },
      "hold": {
       "n": 12,
       "hits": 5,
       "hitPct": 41.7,
-      "chancePct": 29.0,
-      "lift": 1.44,
-      "p": 0.25787,
-      "pBinomial": 0.25
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Saturn returns to its place at the anchor turn",
-     "family": "planet degree",
-     "sel": {
-      "n": 189,
-      "hits": 83,
-      "hitPct": 43.9,
-      "chancePct": 51.5,
-      "lift": 0.85,
-      "p": 0.9925,
-      "pBinomial": 0.984
-     },
-     "hold": {
-      "n": 57,
-      "hits": 17,
-      "hitPct": 29.8,
-      "chancePct": 32.6,
-      "lift": 0.91,
-      "p": 0.74113,
-      "pBinomial": 0.719
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Jupiter opposes the anchor price's degree",
-     "family": "planet degree",
-     "sel": {
-      "n": 72,
-      "hits": 21,
-      "hitPct": 29.2,
-      "chancePct": 41.4,
-      "lift": 0.7,
-      "p": 0.98851,
-      "pBinomial": 0.988
-     },
-     "hold": {
-      "n": 19,
-      "hits": 4,
-      "hitPct": 21.1,
-      "chancePct": 39.2,
-      "lift": 0.54,
-      "p": 0.97951,
-      "pBinomial": 0.973
+      "chancePct": 28.4,
+      "lift": 1.47,
+      "p": 0.23838,
+      "pBinomial": 0.235
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -9345,10 +9322,10 @@
       "n": 11,
       "hits": 4,
       "hitPct": 36.4,
-      "chancePct": 52.1,
-      "lift": 0.7,
-      "p": 0.92554,
-      "pBinomial": 0.912
+      "chancePct": 50.2,
+      "lift": 0.72,
+      "p": 0.89755,
+      "pBinomial": 0.89
      },
      "hold": {
       "n": 0
@@ -9362,19 +9339,42 @@
       "n": 21,
       "hits": 5,
       "hitPct": 23.8,
-      "chancePct": 37.6,
-      "lift": 0.63,
-      "p": 0.94453,
-      "pBinomial": 0.941
+      "chancePct": 36.5,
+      "lift": 0.65,
+      "p": 0.94103,
+      "pBinomial": 0.928
      },
      "hold": {
       "n": 51,
       "hits": 10,
       "hitPct": 19.6,
-      "chancePct": 32.4,
-      "lift": 0.61,
-      "p": 0.98751,
-      "pBinomial": 0.986
+      "chancePct": 31.6,
+      "lift": 0.62,
+      "p": 0.97851,
+      "pBinomial": 0.981
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Jupiter opposes the anchor price's degree",
+     "family": "planet degree",
+     "sel": {
+      "n": 67,
+      "hits": 17,
+      "hitPct": 25.4,
+      "chancePct": 40.4,
+      "lift": 0.63,
+      "p": 0.9965,
+      "pBinomial": 0.997
+     },
+     "hold": {
+      "n": 19,
+      "hits": 4,
+      "hitPct": 21.1,
+      "chancePct": 37.2,
+      "lift": 0.57,
+      "p": 0.97101,
+      "pBinomial": 0.96
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -9385,19 +9385,19 @@
       "n": 18,
       "hits": 3,
       "hitPct": 16.7,
-      "chancePct": 37.9,
-      "lift": 0.44,
-      "p": 0.9945,
-      "pBinomial": 0.987
+      "chancePct": 36.7,
+      "lift": 0.45,
+      "p": 0.98901,
+      "pBinomial": 0.983
      },
      "hold": {
       "n": 9,
       "hits": 1,
       "hitPct": 11.1,
-      "chancePct": 30.4,
+      "chancePct": 30.1,
       "lift": 0.37,
-      "p": 0.96402,
-      "pBinomial": 0.962
+      "p": 0.96302,
+      "pBinomial": 0.96
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -9408,13 +9408,13 @@
       "n": 0
      },
      "hold": {
-      "n": 11,
-      "hits": 5,
-      "hitPct": 45.5,
-      "chancePct": 29.0,
-      "lift": 1.57,
-      "p": 0.1919,
-      "pBinomial": 0.189
+      "n": 10,
+      "hits": 4,
+      "hitPct": 40.0,
+      "chancePct": 29.1,
+      "lift": 1.37,
+      "p": 0.32184,
+      "pBinomial": 0.327
      },
      "verdict": "TOO FEW CALLS"
     },
@@ -9428,10 +9428,10 @@
       "n": 1,
       "hits": 1,
       "hitPct": 100.0,
-      "chancePct": 64.1,
-      "lift": 1.56,
-      "p": 0.64118,
-      "pBinomial": 0.641
+      "chancePct": 63.4,
+      "lift": 1.58,
+      "p": 0.63418,
+      "pBinomial": 0.634
      },
      "verdict": "TOO FEW CALLS"
     }
@@ -9447,15 +9447,15 @@
    ],
    "nullInPlay": [
     11,
-    10,
-    9
+    11,
+    8
    ]
   },
   "GOOGL": {
    "history": {
     "from": "2004-08-19",
-    "to": "2026-12-23",
-    "sessions": 5623
+    "to": "2026-12-31",
+    "sessions": 5628
    },
    "swingThresholdPct": 5.0,
    "majorThresholdPct": 12.5,
@@ -11780,15 +11780,15 @@
    "upcoming": [],
    "nullInPlay": [
     0,
-    0,
+    1,
     2
    ]
   },
   "NVDA": {
    "history": {
     "from": "1999-01-22",
-    "to": "2026-12-23",
-    "sessions": 7024
+    "to": "2026-12-31",
+    "sessions": 7029
    },
    "swingThresholdPct": 10.0,
    "majorThresholdPct": 25.0,
@@ -14048,14 +14048,14 @@
    "nullInPlay": [
     0,
     0,
-    0
+    1
    ]
   },
   "AMZN": {
    "history": {
     "from": "1997-05-15",
-    "to": "2026-12-23",
-    "sessions": 7449
+    "to": "2026-12-31",
+    "sessions": 7454
    },
    "swingThresholdPct": 10.0,
    "majorThresholdPct": 25.0,
@@ -16343,16 +16343,16 @@
    ],
    "upcoming": [],
    "nullInPlay": [
-    1,
+    0,
     2,
-    2
+    1
    ]
   },
   "SPY": {
    "history": {
     "from": "1993-01-29",
-    "to": "2026-12-23",
-    "sessions": 8534
+    "to": "2026-12-31",
+    "sessions": 8539
    },
    "swingThresholdPct": 6.0,
    "majorThresholdPct": 15.0,
@@ -18726,8 +18726,8 @@
   "VOO": {
    "history": {
     "from": "2010-09-09",
-    "to": "2026-12-23",
-    "sessions": 4098
+    "to": "2026-12-31",
+    "sessions": 4103
    },
    "swingThresholdPct": 6.0,
    "majorThresholdPct": 15.0,
@@ -21053,14 +21053,14 @@
   "GC=F": {
    "history": {
     "from": "2000-08-30",
-    "to": "2026-12-24",
-    "sessions": 6606
+    "to": "2026-12-30",
+    "sessions": 6609
    },
    "swingThresholdPct": 5.8,
    "majorThresholdPct": 14.5,
-   "turns": 154,
+   "turns": 155,
    "majorTurns": 30,
-   "split": "2019-01-28",
+   "split": "2019-02-12",
    "tested": 84,
    "inPlay": 0,
    "tools": [
@@ -21071,16 +21071,16 @@
       "n": 2,
       "hits": 1,
       "hitPct": 50.0,
-      "chancePct": 8.3,
-      "lift": 6.04,
-      "p": 0.15992,
-      "pBinomial": 0.159
+      "chancePct": 8.5,
+      "lift": 5.92,
+      "p": 0.16292,
+      "pBinomial": 0.162
      },
      "hold": {
       "n": 6,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 11.0,
+      "chancePct": 11.7,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -21094,10 +21094,10 @@
       "n": 3,
       "hits": 2,
       "hitPct": 66.7,
-      "chancePct": 12.8,
-      "lift": 5.19,
-      "p": 0.04748,
-      "pBinomial": 0.0452
+      "chancePct": 12.3,
+      "lift": 5.43,
+      "p": 0.04248,
+      "pBinomial": 0.0416
      },
      "hold": {
       "n": 0
@@ -21134,10 +21134,10 @@
       "n": 3,
       "hits": 1,
       "hitPct": 33.3,
-      "chancePct": 16.9,
-      "lift": 1.97,
-      "p": 0.43178,
-      "pBinomial": 0.426
+      "chancePct": 16.7,
+      "lift": 1.99,
+      "p": 0.41929,
+      "pBinomial": 0.423
      },
      "hold": {
       "n": 0
@@ -21151,19 +21151,19 @@
       "n": 3,
       "hits": 2,
       "hitPct": 66.7,
-      "chancePct": 34.1,
-      "lift": 1.95,
-      "p": 0.26787,
-      "pBinomial": 0.27
+      "chancePct": 34.9,
+      "lift": 1.91,
+      "p": 0.27686,
+      "pBinomial": 0.28
      },
      "hold": {
       "n": 12,
       "hits": 2,
       "hitPct": 16.7,
-      "chancePct": 20.0,
-      "lift": 0.83,
-      "p": 0.73613,
-      "pBinomial": 0.726
+      "chancePct": 21.1,
+      "lift": 0.79,
+      "p": 0.76012,
+      "pBinomial": 0.756
      },
      "verdict": "TOO FEW CALLS"
     },
@@ -21200,10 +21200,10 @@
       "n": 2,
       "hits": 1,
       "hitPct": 50.0,
-      "chancePct": 22.5,
-      "lift": 2.22,
-      "p": 0.4018,
-      "pBinomial": 0.4
+      "chancePct": 23.2,
+      "lift": 2.16,
+      "p": 0.41129,
+      "pBinomial": 0.41
      },
      "verdict": "TOO FEW CALLS"
     },
@@ -21214,19 +21214,19 @@
       "n": 17,
       "hits": 4,
       "hitPct": 23.5,
-      "chancePct": 14.0,
-      "lift": 1.69,
-      "p": 0.1949,
-      "pBinomial": 0.205
+      "chancePct": 13.7,
+      "lift": 1.71,
+      "p": 0.17991,
+      "pBinomial": 0.197
      },
      "hold": {
-      "n": 7,
+      "n": 8,
       "hits": 1,
-      "hitPct": 14.3,
-      "chancePct": 11.6,
-      "lift": 1.23,
-      "p": 0.57471,
-      "pBinomial": 0.578
+      "hitPct": 12.5,
+      "chancePct": 11.7,
+      "lift": 1.07,
+      "p": 0.63368,
+      "pBinomial": 0.63
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -21237,16 +21237,16 @@
       "n": 22,
       "hits": 13,
       "hitPct": 59.1,
-      "chancePct": 36.1,
-      "lift": 1.63,
-      "p": 0.01499,
-      "pBinomial": 0.0238
+      "chancePct": 35.8,
+      "lift": 1.65,
+      "p": 0.02099,
+      "pBinomial": 0.0218
      },
      "hold": {
       "n": 4,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 11.2,
+      "chancePct": 13.2,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -21260,19 +21260,19 @@
       "n": 51,
       "hits": 11,
       "hitPct": 21.6,
-      "chancePct": 13.7,
+      "chancePct": 13.8,
       "lift": 1.57,
-      "p": 0.07546,
-      "pBinomial": 0.0829
+      "p": 0.07496,
+      "pBinomial": 0.0843
      },
      "hold": {
       "n": 8,
       "hits": 1,
       "hitPct": 12.5,
-      "chancePct": 7.5,
-      "lift": 1.66,
-      "p": 0.47226,
-      "pBinomial": 0.465
+      "chancePct": 7.3,
+      "lift": 1.71,
+      "p": 0.46177,
+      "pBinomial": 0.456
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -21283,19 +21283,19 @@
       "n": 53,
       "hits": 12,
       "hitPct": 22.6,
-      "chancePct": 14.6,
-      "lift": 1.55,
-      "p": 0.07196,
-      "pBinomial": 0.0773
+      "chancePct": 14.9,
+      "lift": 1.52,
+      "p": 0.07246,
+      "pBinomial": 0.0882
      },
      "hold": {
       "n": 8,
       "hits": 1,
       "hitPct": 12.5,
-      "chancePct": 5.3,
-      "lift": 2.34,
-      "p": 0.36032,
-      "pBinomial": 0.355
+      "chancePct": 5.1,
+      "lift": 2.46,
+      "p": 0.34733,
+      "pBinomial": 0.341
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -21306,19 +21306,19 @@
       "n": 49,
       "hits": 16,
       "hitPct": 32.7,
-      "chancePct": 21.1,
-      "lift": 1.55,
-      "p": 0.02899,
-      "pBinomial": 0.0407
+      "chancePct": 21.5,
+      "lift": 1.52,
+      "p": 0.03498,
+      "pBinomial": 0.0475
      },
      "hold": {
       "n": 14,
       "hits": 3,
       "hitPct": 21.4,
-      "chancePct": 9.7,
-      "lift": 2.21,
-      "p": 0.14643,
-      "pBinomial": 0.148
+      "chancePct": 11.0,
+      "lift": 1.95,
+      "p": 0.18841,
+      "pBinomial": 0.193
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -21329,44 +21329,21 @@
       "n": 27,
       "hits": 8,
       "hitPct": 29.6,
-      "chancePct": 19.9,
+      "chancePct": 19.8,
       "lift": 1.49,
-      "p": 0.14243,
-      "pBinomial": 0.154
+      "p": 0.12844,
+      "pBinomial": 0.15
      },
      "hold": {
       "n": 7,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 10.4,
+      "chancePct": 11.2,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
      },
      "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Saturn returns to its place at the anchor turn",
-     "family": "planet degree",
-     "sel": {
-      "n": 9,
-      "hits": 2,
-      "hitPct": 22.2,
-      "chancePct": 15.3,
-      "lift": 1.45,
-      "p": 0.41529,
-      "pBinomial": 0.412
-     },
-     "hold": {
-      "n": 2,
-      "hits": 0,
-      "hitPct": 0.0,
-      "chancePct": 12.5,
-      "lift": 0.0,
-      "p": 1.0,
-      "pBinomial": 1.0
-     },
-     "verdict": "TOO FEW CALLS"
     },
     {
      "tool": "price squares time, 0.25 pt/day",
@@ -21375,16 +21352,16 @@
       "n": 48,
       "hits": 8,
       "hitPct": 16.7,
-      "chancePct": 11.5,
-      "lift": 1.45,
-      "p": 0.18191,
-      "pBinomial": 0.182
+      "chancePct": 11.4,
+      "lift": 1.47,
+      "p": 0.17391,
+      "pBinomial": 0.173
      },
      "hold": {
       "n": 6,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 6.4,
+      "chancePct": 10.1,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -21398,21 +21375,44 @@
       "n": 37,
       "hits": 10,
       "hitPct": 27.0,
-      "chancePct": 18.9,
-      "lift": 1.43,
-      "p": 0.13643,
-      "pBinomial": 0.146
+      "chancePct": 18.8,
+      "lift": 1.44,
+      "p": 0.13593,
+      "pBinomial": 0.142
      },
      "hold": {
       "n": 12,
       "hits": 2,
       "hitPct": 16.7,
-      "chancePct": 10.3,
-      "lift": 1.62,
-      "p": 0.35782,
-      "pBinomial": 0.355
+      "chancePct": 12.2,
+      "lift": 1.36,
+      "p": 0.44428,
+      "pBinomial": 0.441
      },
      "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Saturn returns to its place at the anchor turn",
+     "family": "planet degree",
+     "sel": {
+      "n": 9,
+      "hits": 2,
+      "hitPct": 22.2,
+      "chancePct": 15.9,
+      "lift": 1.4,
+      "p": 0.43378,
+      "pBinomial": 0.43
+     },
+     "hold": {
+      "n": 2,
+      "hits": 0,
+      "hitPct": 0.0,
+      "chancePct": 11.5,
+      "lift": 0.0,
+      "p": 1.0,
+      "pBinomial": 1.0
+     },
+     "verdict": "TOO FEW CALLS"
     },
     {
      "tool": "time = price x0.1 (days = anchor price)",
@@ -21423,17 +21423,17 @@
       "hitPct": 35.7,
       "chancePct": 25.7,
       "lift": 1.39,
-      "p": 0.26887,
-      "pBinomial": 0.28
+      "p": 0.27036,
+      "pBinomial": 0.278
      },
      "hold": {
       "n": 3,
       "hits": 1,
       "hitPct": 33.3,
-      "chancePct": 10.4,
-      "lift": 3.2,
-      "p": 0.28386,
-      "pBinomial": 0.281
+      "chancePct": 10.6,
+      "lift": 3.14,
+      "p": 0.28686,
+      "pBinomial": 0.286
      },
      "verdict": "TOO FEW CALLS"
     },
@@ -21444,19 +21444,19 @@
       "n": 49,
       "hits": 10,
       "hitPct": 20.4,
-      "chancePct": 15.1,
-      "lift": 1.35,
-      "p": 0.18941,
-      "pBinomial": 0.195
+      "chancePct": 14.8,
+      "lift": 1.38,
+      "p": 0.17941,
+      "pBinomial": 0.181
      },
      "hold": {
       "n": 3,
       "hits": 1,
       "hitPct": 33.3,
-      "chancePct": 6.2,
-      "lift": 5.33,
-      "p": 0.17491,
-      "pBinomial": 0.176
+      "chancePct": 5.6,
+      "lift": 5.97,
+      "p": 0.15592,
+      "pBinomial": 0.158
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -21467,16 +21467,16 @@
       "n": 35,
       "hits": 10,
       "hitPct": 28.6,
-      "chancePct": 22.0,
+      "chancePct": 22.1,
       "lift": 1.3,
-      "p": 0.2099,
-      "pBinomial": 0.225
+      "p": 0.21489,
+      "pBinomial": 0.228
      },
      "hold": {
-      "n": 11,
+      "n": 12,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 10.5,
+      "chancePct": 10.6,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -21490,65 +21490,19 @@
       "n": 19,
       "hits": 5,
       "hitPct": 26.3,
-      "chancePct": 21.1,
-      "lift": 1.25,
-      "p": 0.36882,
-      "pBinomial": 0.373
-     },
-     "hold": {
-      "n": 3,
-      "hits": 1,
-      "hitPct": 33.3,
-      "chancePct": 13.8,
-      "lift": 2.42,
-      "p": 0.36132,
+      "chancePct": 20.8,
+      "lift": 1.27,
+      "p": 0.35082,
       "pBinomial": 0.359
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "major cycle / 8 repeating",
-     "family": "swing ratios",
-     "sel": {
-      "n": 89,
-      "hits": 23,
-      "hitPct": 25.8,
-      "chancePct": 21.2,
-      "lift": 1.22,
-      "p": 0.16442,
-      "pBinomial": 0.173
-     },
-     "hold": {
-      "n": 26,
-      "hits": 4,
-      "hitPct": 15.4,
-      "chancePct": 9.9,
-      "lift": 1.56,
-      "p": 0.24838,
-      "pBinomial": 0.251
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "720 calendar days from a major turn",
-     "family": "time counts",
-     "sel": {
-      "n": 23,
-      "hits": 4,
-      "hitPct": 17.4,
-      "chancePct": 14.4,
-      "lift": 1.21,
-      "p": 0.42879,
-      "pBinomial": 0.427
      },
      "hold": {
       "n": 4,
-      "hits": 1,
-      "hitPct": 25.0,
-      "chancePct": 6.0,
-      "lift": 4.18,
-      "p": 0.21939,
-      "pBinomial": 0.218
+      "hits": 2,
+      "hitPct": 50.0,
+      "chancePct": 11.6,
+      "lift": 4.31,
+      "p": 0.06647,
+      "pBinomial": 0.0688
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -21560,19 +21514,65 @@
       "n": 100,
       "hits": 7,
       "hitPct": 7.0,
-      "chancePct": 5.8,
-      "lift": 1.21,
-      "p": 0.34083,
-      "pBinomial": 0.356
+      "chancePct": 5.6,
+      "lift": 1.25,
+      "p": 0.31584,
+      "pBinomial": 0.328
      },
      "hold": {
-      "n": 43,
+      "n": 44,
       "hits": 6,
-      "hitPct": 14.0,
-      "chancePct": 14.9,
-      "lift": 0.94,
-      "p": 0.63268,
-      "pBinomial": 0.633
+      "hitPct": 13.6,
+      "chancePct": 15.2,
+      "lift": 0.9,
+      "p": 0.68866,
+      "pBinomial": 0.678
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "720 calendar days from a major turn",
+     "family": "time counts",
+     "sel": {
+      "n": 23,
+      "hits": 4,
+      "hitPct": 17.4,
+      "chancePct": 14.1,
+      "lift": 1.23,
+      "p": 0.42929,
+      "pBinomial": 0.412
+     },
+     "hold": {
+      "n": 4,
+      "hits": 1,
+      "hitPct": 25.0,
+      "chancePct": 6.3,
+      "lift": 3.98,
+      "p": 0.22839,
+      "pBinomial": 0.229
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "major cycle / 8 repeating",
+     "family": "swing ratios",
+     "sel": {
+      "n": 89,
+      "hits": 23,
+      "hitPct": 25.8,
+      "chancePct": 21.1,
+      "lift": 1.23,
+      "p": 0.14893,
+      "pBinomial": 0.164
+     },
+     "hold": {
+      "n": 28,
+      "hits": 4,
+      "hitPct": 14.3,
+      "chancePct": 10.2,
+      "lift": 1.4,
+      "p": 0.32984,
+      "pBinomial": 0.318
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -21585,84 +21585,14 @@
       "hitPct": 16.7,
       "chancePct": 14.0,
       "lift": 1.19,
-      "p": 0.43578,
+      "p": 0.44128,
       "pBinomial": 0.441
      },
      "hold": {
       "n": 5,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 9.6,
-      "lift": 0.0,
-      "p": 1.0,
-      "pBinomial": 1.0
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "range squared in time, 1 pt/day",
-     "family": "range squared",
-     "sel": {
-      "n": 101,
-      "hits": 19,
-      "hitPct": 18.8,
-      "chancePct": 16.0,
-      "lift": 1.18,
-      "p": 0.24738,
-      "pBinomial": 0.256
-     },
-     "hold": {
-      "n": 29,
-      "hits": 3,
-      "hitPct": 10.3,
-      "chancePct": 9.1,
-      "lift": 1.13,
-      "p": 0.50325,
-      "pBinomial": 0.501
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "1/8ths and 1/3rds of the last major range",
-     "family": "price levels",
-     "tol": "1% of price",
-     "sel": {
-      "n": 100,
-      "hits": 42,
-      "hitPct": 42.0,
-      "chancePct": 36.2,
-      "lift": 1.16,
-      "p": 0.08446,
-      "pBinomial": 0.136
-     },
-     "hold": {
-      "n": 43,
-      "hits": 13,
-      "hitPct": 30.2,
-      "chancePct": 21.8,
-      "lift": 1.39,
-      "p": 0.07146,
-      "pBinomial": 0.126
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "450 calendar days from a major turn",
-     "family": "time counts",
-     "sel": {
-      "n": 23,
-      "hits": 3,
-      "hitPct": 13.0,
-      "chancePct": 11.4,
-      "lift": 1.15,
-      "p": 0.48876,
-      "pBinomial": 0.495
-     },
-     "hold": {
-      "n": 4,
-      "hits": 0,
-      "hitPct": 0.0,
-      "chancePct": 8.0,
+      "chancePct": 8.8,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -21676,16 +21606,109 @@
       "n": 23,
       "hits": 3,
       "hitPct": 13.0,
-      "chancePct": 11.5,
-      "lift": 1.13,
-      "p": 0.49875,
-      "pBinomial": 0.505
+      "chancePct": 11.3,
+      "lift": 1.16,
+      "p": 0.48126,
+      "pBinomial": 0.488
      },
      "hold": {
       "n": 4,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 7.4,
+      "chancePct": 6.9,
+      "lift": 0.0,
+      "p": 1.0,
+      "pBinomial": 1.0
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "450 calendar days from a major turn",
+     "family": "time counts",
+     "sel": {
+      "n": 23,
+      "hits": 3,
+      "hitPct": 13.0,
+      "chancePct": 11.2,
+      "lift": 1.16,
+      "p": 0.48626,
+      "pBinomial": 0.486
+     },
+     "hold": {
+      "n": 4,
+      "hits": 0,
+      "hitPct": 0.0,
+      "chancePct": 8.4,
+      "lift": 0.0,
+      "p": 1.0,
+      "pBinomial": 1.0
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "range squared in time, 1 pt/day",
+     "family": "range squared",
+     "sel": {
+      "n": 101,
+      "hits": 19,
+      "hitPct": 18.8,
+      "chancePct": 16.2,
+      "lift": 1.16,
+      "p": 0.26887,
+      "pBinomial": 0.274
+     },
+     "hold": {
+      "n": 30,
+      "hits": 4,
+      "hitPct": 13.3,
+      "chancePct": 8.8,
+      "lift": 1.51,
+      "p": 0.27086,
+      "pBinomial": 0.271
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "1/8ths and 1/3rds of the last major range",
+     "family": "price levels",
+     "tol": "1% of price",
+     "sel": {
+      "n": 100,
+      "hits": 42,
+      "hitPct": 42.0,
+      "chancePct": 36.3,
+      "lift": 1.16,
+      "p": 0.08796,
+      "pBinomial": 0.14
+     },
+     "hold": {
+      "n": 44,
+      "hits": 13,
+      "hitPct": 29.5,
+      "chancePct": 22.1,
+      "lift": 1.34,
+      "p": 0.09745,
+      "pBinomial": 0.157
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "price on Mars's degree (price mod 360)",
+     "family": "planet degree",
+     "sel": {
+      "n": 25,
+      "hits": 3,
+      "hitPct": 12.0,
+      "chancePct": 10.5,
+      "lift": 1.14,
+      "p": 0.48926,
+      "pBinomial": 0.497
+     },
+     "hold": {
+      "n": 11,
+      "hits": 0,
+      "hitPct": 0.0,
+      "chancePct": 12.3,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -21699,42 +21722,42 @@
       "n": 65,
       "hits": 11,
       "hitPct": 16.9,
-      "chancePct": 15.0,
-      "lift": 1.13,
-      "p": 0.38831,
-      "pBinomial": 0.382
+      "chancePct": 15.1,
+      "lift": 1.12,
+      "p": 0.38981,
+      "pBinomial": 0.39
      },
      "hold": {
       "n": 9,
       "hits": 1,
       "hitPct": 11.1,
-      "chancePct": 10.8,
-      "lift": 1.02,
-      "p": 0.65867,
-      "pBinomial": 0.644
+      "chancePct": 10.6,
+      "lift": 1.05,
+      "p": 0.64618,
+      "pBinomial": 0.635
      },
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "price on Mars's degree (price mod 360)",
+     "tool": "Mars opposes the anchor price's degree",
      "family": "planet degree",
      "sel": {
-      "n": 25,
-      "hits": 3,
-      "hitPct": 12.0,
-      "chancePct": 10.7,
-      "lift": 1.12,
-      "p": 0.51624,
-      "pBinomial": 0.509
+      "n": 24,
+      "hits": 4,
+      "hitPct": 16.7,
+      "chancePct": 15.0,
+      "lift": 1.11,
+      "p": 0.49675,
+      "pBinomial": 0.494
      },
      "hold": {
-      "n": 11,
-      "hits": 0,
-      "hitPct": 0.0,
-      "chancePct": 12.0,
-      "lift": 0.0,
-      "p": 1.0,
-      "pBinomial": 1.0
+      "n": 6,
+      "hits": 1,
+      "hitPct": 16.7,
+      "chancePct": 7.7,
+      "lift": 2.16,
+      "p": 0.38631,
+      "pBinomial": 0.382
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -21742,19 +21765,19 @@
      "tool": "range squared in time, 0.25 pt/day",
      "family": "range squared",
      "sel": {
-      "n": 92,
+      "n": 93,
       "hits": 12,
-      "hitPct": 13.0,
-      "chancePct": 11.8,
+      "hitPct": 12.9,
+      "chancePct": 11.7,
       "lift": 1.11,
-      "p": 0.3953,
-      "pBinomial": 0.398
+      "p": 0.3963,
+      "pBinomial": 0.401
      },
      "hold": {
-      "n": 18,
+      "n": 17,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 8.2,
+      "chancePct": 9.2,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -21768,65 +21791,19 @@
       "n": 68,
       "hits": 16,
       "hitPct": 23.5,
-      "chancePct": 21.3,
-      "lift": 1.11,
-      "p": 0.37181,
-      "pBinomial": 0.369
-     },
-     "hold": {
-      "n": 36,
-      "hits": 5,
-      "hitPct": 13.9,
-      "chancePct": 14.3,
-      "lift": 0.97,
-      "p": 0.5997,
-      "pBinomial": 0.598
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Mercury opposes its place at the anchor turn",
-     "family": "planet degree",
-     "sel": {
-      "n": 56,
-      "hits": 8,
-      "hitPct": 14.3,
-      "chancePct": 13.0,
+      "chancePct": 21.4,
       "lift": 1.1,
-      "p": 0.44578,
-      "pBinomial": 0.45
+      "p": 0.3918,
+      "pBinomial": 0.382
      },
      "hold": {
-      "n": 14,
-      "hits": 0,
-      "hitPct": 0.0,
-      "chancePct": 6.8,
-      "lift": 0.0,
-      "p": 1.0,
-      "pBinomial": 1.0
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Mars opposes the anchor price's degree",
-     "family": "planet degree",
-     "sel": {
-      "n": 24,
-      "hits": 4,
-      "hitPct": 16.7,
-      "chancePct": 15.4,
-      "lift": 1.08,
-      "p": 0.52074,
-      "pBinomial": 0.518
-     },
-     "hold": {
-      "n": 6,
-      "hits": 1,
-      "hitPct": 16.7,
-      "chancePct": 7.8,
-      "lift": 2.15,
-      "p": 0.3948,
-      "pBinomial": 0.384
+      "n": 37,
+      "hits": 5,
+      "hitPct": 13.5,
+      "chancePct": 14.3,
+      "lift": 0.95,
+      "p": 0.63118,
+      "pBinomial": 0.623
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -21837,16 +21814,16 @@
       "n": 23,
       "hits": 4,
       "hitPct": 17.4,
-      "chancePct": 16.2,
-      "lift": 1.07,
-      "p": 0.53623,
-      "pBinomial": 0.526
+      "chancePct": 15.9,
+      "lift": 1.09,
+      "p": 0.51424,
+      "pBinomial": 0.509
      },
      "hold": {
       "n": 4,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 10.7,
+      "chancePct": 12.4,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -21854,22 +21831,22 @@
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "Mercury opposes the anchor price's degree",
+     "tool": "Mercury opposes its place at the anchor turn",
      "family": "planet degree",
      "sel": {
-      "n": 54,
+      "n": 56,
       "hits": 8,
-      "hitPct": 14.8,
-      "chancePct": 13.8,
-      "lift": 1.07,
-      "p": 0.47876,
-      "pBinomial": 0.475
+      "hitPct": 14.3,
+      "chancePct": 13.2,
+      "lift": 1.08,
+      "p": 0.46977,
+      "pBinomial": 0.465
      },
      "hold": {
-      "n": 10,
+      "n": 14,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 11.9,
+      "chancePct": 6.9,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -21885,17 +21862,17 @@
       "hitPct": 16.0,
       "chancePct": 15.2,
       "lift": 1.06,
-      "p": 0.34283,
-      "pBinomial": 0.337
+      "p": 0.32784,
+      "pBinomial": 0.336
      },
      "hold": {
-      "n": 74,
-      "hits": 8,
-      "hitPct": 10.8,
-      "chancePct": 9.1,
-      "lift": 1.18,
-      "p": 0.35882,
-      "pBinomial": 0.365
+      "n": 77,
+      "hits": 9,
+      "hitPct": 11.7,
+      "chancePct": 9.5,
+      "lift": 1.23,
+      "p": 0.30985,
+      "pBinomial": 0.31
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -21906,19 +21883,42 @@
       "n": 23,
       "hits": 3,
       "hitPct": 13.0,
-      "chancePct": 12.4,
-      "lift": 1.05,
-      "p": 0.55672,
-      "pBinomial": 0.555
+      "chancePct": 12.5,
+      "lift": 1.04,
+      "p": 0.57421,
+      "pBinomial": 0.563
      },
      "hold": {
       "n": 4,
       "hits": 1,
       "hitPct": 25.0,
-      "chancePct": 5.8,
-      "lift": 4.28,
-      "p": 0.21439,
-      "pBinomial": 0.214
+      "chancePct": 5.7,
+      "lift": 4.42,
+      "p": 0.21189,
+      "pBinomial": 0.208
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Mercury opposes the anchor price's degree",
+     "family": "planet degree",
+     "sel": {
+      "n": 54,
+      "hits": 8,
+      "hitPct": 14.8,
+      "chancePct": 14.2,
+      "lift": 1.04,
+      "p": 0.51274,
+      "pBinomial": 0.509
+     },
+     "hold": {
+      "n": 10,
+      "hits": 0,
+      "hitPct": 0.0,
+      "chancePct": 12.3,
+      "lift": 0.0,
+      "p": 1.0,
+      "pBinomial": 1.0
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -21929,19 +21929,42 @@
       "n": 50,
       "hits": 7,
       "hitPct": 14.0,
-      "chancePct": 13.5,
-      "lift": 1.04,
-      "p": 0.52124,
-      "pBinomial": 0.518
+      "chancePct": 13.6,
+      "lift": 1.03,
+      "p": 0.53873,
+      "pBinomial": 0.527
      },
      "hold": {
       "n": 8,
       "hits": 2,
       "hitPct": 25.0,
-      "chancePct": 9.0,
-      "lift": 2.77,
-      "p": 0.15692,
-      "pBinomial": 0.158
+      "chancePct": 9.1,
+      "lift": 2.75,
+      "p": 0.15042,
+      "pBinomial": 0.161
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Mars squares its place at the anchor turn",
+     "family": "planet degree",
+     "sel": {
+      "n": 40,
+      "hits": 7,
+      "hitPct": 17.5,
+      "chancePct": 17.1,
+      "lift": 1.03,
+      "p": 0.54423,
+      "pBinomial": 0.536
+     },
+     "hold": {
+      "n": 7,
+      "hits": 0,
+      "hitPct": 0.0,
+      "chancePct": 10.7,
+      "lift": 0.0,
+      "p": 1.0,
+      "pBinomial": 1.0
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -21953,19 +21976,19 @@
       "n": 100,
       "hits": 6,
       "hitPct": 6.0,
-      "chancePct": 5.7,
-      "lift": 1.04,
-      "p": 0.52674,
-      "pBinomial": 0.517
+      "chancePct": 5.8,
+      "lift": 1.03,
+      "p": 0.53023,
+      "pBinomial": 0.525
      },
      "hold": {
-      "n": 43,
+      "n": 44,
       "hits": 6,
-      "hitPct": 14.0,
+      "hitPct": 13.6,
       "chancePct": 15.6,
-      "lift": 0.89,
-      "p": 0.69215,
-      "pBinomial": 0.681
+      "lift": 0.87,
+      "p": 0.71414,
+      "pBinomial": 0.704
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -21973,45 +21996,22 @@
      "tool": "seasonal dates (Sun at each 45 degrees)",
      "family": "year circle",
      "sel": {
-      "n": 147,
+      "n": 148,
       "hits": 18,
       "hitPct": 12.2,
-      "chancePct": 12.0,
-      "lift": 1.02,
-      "p": 0.49775,
-      "pBinomial": 0.503
+      "chancePct": 12.1,
+      "lift": 1.01,
+      "p": 0.52024,
+      "pBinomial": 0.521
      },
      "hold": {
       "n": 63,
       "hits": 7,
       "hitPct": 11.1,
-      "chancePct": 10.2,
-      "lift": 1.09,
-      "p": 0.47176,
-      "pBinomial": 0.464
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Mars squares its place at the anchor turn",
-     "family": "planet degree",
-     "sel": {
-      "n": 40,
-      "hits": 7,
-      "hitPct": 17.5,
-      "chancePct": 17.4,
-      "lift": 1.01,
-      "p": 0.56972,
-      "pBinomial": 0.557
-     },
-     "hold": {
-      "n": 7,
-      "hits": 0,
-      "hitPct": 0.0,
-      "chancePct": 10.2,
-      "lift": 0.0,
-      "p": 1.0,
-      "pBinomial": 1.0
+      "chancePct": 10.4,
+      "lift": 1.07,
+      "p": 0.49225,
+      "pBinomial": 0.489
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22024,8 +22024,8 @@
       "hitPct": 6.9,
       "chancePct": 6.8,
       "lift": 1.01,
-      "p": 0.56972,
-      "pBinomial": 0.566
+      "p": 0.57371,
+      "pBinomial": 0.565
      },
      "hold": {
       "n": 0
@@ -22041,86 +22041,17 @@
       "hitPct": 13.3,
       "chancePct": 13.4,
       "lift": 1.0,
-      "p": 0.54873,
-      "pBinomial": 0.567
+      "p": 0.57221,
+      "pBinomial": 0.568
      },
      "hold": {
       "n": 9,
       "hits": 2,
       "hitPct": 22.2,
-      "chancePct": 7.0,
-      "lift": 3.19,
-      "p": 0.11644,
-      "pBinomial": 0.126
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "135 calendar days from a major turn",
-     "family": "time counts",
-     "sel": {
-      "n": 19,
-      "hits": 4,
-      "hitPct": 21.1,
-      "chancePct": 21.5,
-      "lift": 0.98,
-      "p": 0.62819,
-      "pBinomial": 0.61
-     },
-     "hold": {
-      "n": 4,
-      "hits": 2,
-      "hitPct": 50.0,
-      "chancePct": 10.9,
-      "lift": 4.59,
-      "p": 0.05897,
-      "pBinomial": 0.0612
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "1/3 divisions of the year",
-     "family": "year circle",
-     "sel": {
-      "n": 130,
-      "hits": 18,
-      "hitPct": 13.8,
-      "chancePct": 14.1,
-      "lift": 0.98,
-      "p": 0.57871,
-      "pBinomial": 0.578
-     },
-     "hold": {
-      "n": 21,
-      "hits": 2,
-      "hitPct": 9.5,
       "chancePct": 7.3,
-      "lift": 1.31,
-      "p": 0.46977,
-      "pBinomial": 0.457
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "range squared in time, 8 pt/day",
-     "family": "range squared",
-     "sel": {
-      "n": 39,
-      "hits": 8,
-      "hitPct": 20.5,
-      "chancePct": 21.0,
-      "lift": 0.98,
-      "p": 0.5967,
-      "pBinomial": 0.594
-     },
-     "hold": {
-      "n": 28,
-      "hits": 5,
-      "hitPct": 17.9,
-      "chancePct": 15.6,
-      "lift": 1.14,
-      "p": 0.44828,
-      "pBinomial": 0.449
+      "lift": 3.05,
+      "p": 0.14093,
+      "pBinomial": 0.136
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22131,19 +22062,65 @@
       "n": 23,
       "hits": 3,
       "hitPct": 13.0,
-      "chancePct": 13.4,
-      "lift": 0.97,
-      "p": 0.62619,
-      "pBinomial": 0.613
+      "chancePct": 13.2,
+      "lift": 0.99,
+      "p": 0.6097,
+      "pBinomial": 0.601
      },
      "hold": {
       "n": 4,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 11.0,
+      "chancePct": 12.2,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "range squared in time, 8 pt/day",
+     "family": "range squared",
+     "sel": {
+      "n": 39,
+      "hits": 8,
+      "hitPct": 20.5,
+      "chancePct": 20.9,
+      "lift": 0.98,
+      "p": 0.6012,
+      "pBinomial": 0.589
+     },
+     "hold": {
+      "n": 28,
+      "hits": 5,
+      "hitPct": 17.9,
+      "chancePct": 15.9,
+      "lift": 1.12,
+      "p": 0.46077,
+      "pBinomial": 0.466
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "135 calendar days from a major turn",
+     "family": "time counts",
+     "sel": {
+      "n": 19,
+      "hits": 4,
+      "hitPct": 21.1,
+      "chancePct": 21.7,
+      "lift": 0.97,
+      "p": 0.62619,
+      "pBinomial": 0.618
+     },
+     "hold": {
+      "n": 4,
+      "hits": 2,
+      "hitPct": 50.0,
+      "chancePct": 11.0,
+      "lift": 4.54,
+      "p": 0.05797,
+      "pBinomial": 0.0625
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22156,17 +22133,40 @@
       "hitPct": 14.5,
       "chancePct": 14.9,
       "lift": 0.97,
-      "p": 0.67916,
-      "pBinomial": 0.678
+      "p": 0.66967,
+      "pBinomial": 0.669
      },
      "hold": {
-      "n": 269,
-      "hits": 33,
-      "hitPct": 12.3,
-      "chancePct": 9.5,
-      "lift": 1.29,
-      "p": 0.07946,
-      "pBinomial": 0.0817
+      "n": 277,
+      "hits": 35,
+      "hitPct": 12.6,
+      "chancePct": 10.0,
+      "lift": 1.27,
+      "p": 0.07596,
+      "pBinomial": 0.0859
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "1/3 divisions of the year",
+     "family": "year circle",
+     "sel": {
+      "n": 130,
+      "hits": 18,
+      "hitPct": 13.8,
+      "chancePct": 14.3,
+      "lift": 0.97,
+      "p": 0.6077,
+      "pBinomial": 0.596
+     },
+     "hold": {
+      "n": 22,
+      "hits": 2,
+      "hitPct": 9.1,
+      "chancePct": 7.8,
+      "lift": 1.17,
+      "p": 0.52074,
+      "pBinomial": 0.521
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22183,13 +22183,36 @@
       "pBinomial": 0.625
      },
      "hold": {
-      "n": 3,
+      "n": 4,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 12.9,
+      "chancePct": 13.4,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "1-year anniversaries of major turns",
+     "family": "year circle",
+     "sel": {
+      "n": 132,
+      "hits": 15,
+      "hitPct": 11.4,
+      "chancePct": 11.9,
+      "lift": 0.96,
+      "p": 0.62919,
+      "pBinomial": 0.613
+     },
+     "hold": {
+      "n": 39,
+      "hits": 4,
+      "hitPct": 10.3,
+      "chancePct": 10.3,
+      "lift": 1.0,
+      "p": 0.57471,
+      "pBinomial": 0.58
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22202,40 +22225,17 @@
       "hitPct": 16.8,
       "chancePct": 17.6,
       "lift": 0.96,
-      "p": 0.63018,
+      "p": 0.62969,
       "pBinomial": 0.619
      },
      "hold": {
-      "n": 40,
+      "n": 41,
       "hits": 3,
-      "hitPct": 7.5,
-      "chancePct": 14.3,
-      "lift": 0.52,
-      "p": 0.95152,
-      "pBinomial": 0.939
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "1-year anniversaries of major turns",
-     "family": "year circle",
-     "sel": {
-      "n": 132,
-      "hits": 15,
-      "hitPct": 11.4,
-      "chancePct": 12.0,
-      "lift": 0.95,
-      "p": 0.63718,
-      "pBinomial": 0.628
-     },
-     "hold": {
-      "n": 39,
-      "hits": 4,
-      "hitPct": 10.3,
-      "chancePct": 9.9,
-      "lift": 1.04,
-      "p": 0.55372,
-      "pBinomial": 0.549
+      "hitPct": 7.3,
+      "chancePct": 14.6,
+      "lift": 0.5,
+      "p": 0.95002,
+      "pBinomial": 0.95
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22248,18 +22248,18 @@
       "hits": 5,
       "hitPct": 5.0,
       "chancePct": 5.2,
-      "lift": 0.95,
-      "p": 0.61369,
-      "pBinomial": 0.607
+      "lift": 0.96,
+      "p": 0.6017,
+      "pBinomial": 0.604
      },
      "hold": {
-      "n": 43,
+      "n": 44,
       "hits": 3,
-      "hitPct": 7.0,
-      "chancePct": 16.4,
-      "lift": 0.43,
-      "p": 0.97851,
-      "pBinomial": 0.98
+      "hitPct": 6.8,
+      "chancePct": 16.3,
+      "lift": 0.42,
+      "p": 0.98051,
+      "pBinomial": 0.982
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22272,63 +22272,17 @@
       "hitPct": 14.9,
       "chancePct": 15.8,
       "lift": 0.94,
-      "p": 0.64468,
-      "pBinomial": 0.632
+      "p": 0.65517,
+      "pBinomial": 0.633
      },
      "hold": {
-      "n": 9,
+      "n": 10,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 11.0,
+      "chancePct": 10.4,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "history analog at 4x time scale",
-     "family": "analog scale",
-     "sel": {
-      "n": 620,
-      "hits": 70,
-      "hitPct": 11.3,
-      "chancePct": 12.2,
-      "lift": 0.93,
-      "p": 0.78111,
-      "pBinomial": 0.77
-     },
-     "hold": {
-      "n": 322,
-      "hits": 34,
-      "hitPct": 10.6,
-      "chancePct": 9.9,
-      "lift": 1.06,
-      "p": 0.38631,
-      "pBinomial": 0.382
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "history analog at 8x time scale",
-     "family": "analog scale",
-     "sel": {
-      "n": 581,
-      "hits": 69,
-      "hitPct": 11.9,
-      "chancePct": 12.8,
-      "lift": 0.93,
-      "p": 0.77111,
-      "pBinomial": 0.766
-     },
-     "hold": {
-      "n": 340,
-      "hits": 38,
-      "hitPct": 11.2,
-      "chancePct": 10.1,
-      "lift": 1.11,
-      "p": 0.28086,
-      "pBinomial": 0.28
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22339,16 +22293,16 @@
       "n": 29,
       "hits": 4,
       "hitPct": 13.8,
-      "chancePct": 14.9,
-      "lift": 0.92,
-      "p": 0.66917,
-      "pBinomial": 0.648
+      "chancePct": 14.8,
+      "lift": 0.93,
+      "p": 0.65367,
+      "pBinomial": 0.642
      },
      "hold": {
       "n": 4,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 5.1,
+      "chancePct": 6.4,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -22363,41 +22317,64 @@
       "hits": 14,
       "hitPct": 13.2,
       "chancePct": 14.3,
-      "lift": 0.92,
-      "p": 0.66817,
-      "pBinomial": 0.669
+      "lift": 0.93,
+      "p": 0.66867,
+      "pBinomial": 0.663
      },
      "hold": {
       "n": 26,
       "hits": 2,
       "hitPct": 7.7,
-      "chancePct": 10.8,
-      "lift": 0.71,
-      "p": 0.7936,
-      "pBinomial": 0.789
+      "chancePct": 11.0,
+      "lift": 0.7,
+      "p": 0.8011,
+      "pBinomial": 0.795
      },
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "price squares time, 1 pt/day",
-     "family": "price = time",
+     "tool": "history analog at 4x time scale",
+     "family": "analog scale",
      "sel": {
-      "n": 58,
-      "hits": 7,
-      "hitPct": 12.1,
-      "chancePct": 13.2,
-      "lift": 0.91,
-      "p": 0.66467,
-      "pBinomial": 0.661
+      "n": 623,
+      "hits": 70,
+      "hitPct": 11.2,
+      "chancePct": 12.1,
+      "lift": 0.93,
+      "p": 0.78561,
+      "pBinomial": 0.772
      },
      "hold": {
-      "n": 21,
-      "hits": 2,
-      "hitPct": 9.5,
-      "chancePct": 4.8,
-      "lift": 2.0,
+      "n": 323,
+      "hits": 35,
+      "hitPct": 10.8,
+      "chancePct": 10.2,
+      "lift": 1.06,
+      "p": 0.38181,
+      "pBinomial": 0.379
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "history analog at 8x time scale",
+     "family": "analog scale",
+     "sel": {
+      "n": 584,
+      "hits": 69,
+      "hitPct": 11.8,
+      "chancePct": 12.7,
+      "lift": 0.93,
+      "p": 0.77611,
+      "pBinomial": 0.758
+     },
+     "hold": {
+      "n": 342,
+      "hits": 39,
+      "hitPct": 11.4,
+      "chancePct": 10.2,
+      "lift": 1.11,
       "p": 0.26437,
-      "pBinomial": 0.263
+      "pBinomial": 0.264
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22409,19 +22386,42 @@
       "n": 100,
       "hits": 28,
       "hitPct": 28.0,
-      "chancePct": 30.8,
+      "chancePct": 30.9,
       "lift": 0.91,
-      "p": 0.82509,
-      "pBinomial": 0.761
+      "p": 0.82259,
+      "pBinomial": 0.765
      },
      "hold": {
-      "n": 43,
+      "n": 44,
       "hits": 2,
-      "hitPct": 4.7,
-      "chancePct": 10.6,
-      "lift": 0.44,
-      "p": 0.98701,
-      "pBinomial": 0.952
+      "hitPct": 4.5,
+      "chancePct": 10.2,
+      "lift": 0.45,
+      "p": 0.98651,
+      "pBinomial": 0.948
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "price squares time, 1 pt/day",
+     "family": "price = time",
+     "sel": {
+      "n": 58,
+      "hits": 7,
+      "hitPct": 12.1,
+      "chancePct": 13.3,
+      "lift": 0.9,
+      "p": 0.67166,
+      "pBinomial": 0.67
+     },
+     "hold": {
+      "n": 21,
+      "hits": 2,
+      "hitPct": 9.5,
+      "chancePct": 5.2,
+      "lift": 1.84,
+      "p": 0.30785,
+      "pBinomial": 0.296
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22432,10 +22432,10 @@
       "n": 83,
       "hits": 13,
       "hitPct": 15.7,
-      "chancePct": 17.4,
-      "lift": 0.9,
-      "p": 0.72314,
-      "pBinomial": 0.708
+      "chancePct": 17.6,
+      "lift": 0.89,
+      "p": 0.73863,
+      "pBinomial": 0.724
      },
      "hold": {
       "n": 35,
@@ -22443,7 +22443,7 @@
       "hitPct": 20.0,
       "chancePct": 14.9,
       "lift": 1.34,
-      "p": 0.25187,
+      "p": 0.25837,
       "pBinomial": 0.258
      },
      "verdict": "NOT ABOVE CHANCE"
@@ -22455,42 +22455,19 @@
       "n": 49,
       "hits": 6,
       "hitPct": 12.2,
-      "chancePct": 13.7,
-      "lift": 0.89,
-      "p": 0.68916,
-      "pBinomial": 0.68
+      "chancePct": 13.9,
+      "lift": 0.88,
+      "p": 0.70515,
+      "pBinomial": 0.693
      },
      "hold": {
       "n": 11,
       "hits": 1,
       "hitPct": 9.1,
-      "chancePct": 10.3,
-      "lift": 0.88,
-      "p": 0.71664,
-      "pBinomial": 0.698
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "time = price x1 (days = anchor price)",
-     "family": "time = price",
-     "sel": {
-      "n": 18,
-      "hits": 2,
-      "hitPct": 11.1,
-      "chancePct": 12.6,
-      "lift": 0.88,
-      "p": 0.69165,
-      "pBinomial": 0.682
-     },
-     "hold": {
-      "n": 2,
-      "hits": 0,
-      "hitPct": 0.0,
-      "chancePct": 19.3,
-      "lift": 0.0,
-      "p": 1.0,
-      "pBinomial": 1.0
+      "chancePct": 10.7,
+      "lift": 0.85,
+      "p": 0.70965,
+      "pBinomial": 0.711
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22502,19 +22479,42 @@
       "n": 100,
       "hits": 5,
       "hitPct": 5.0,
-      "chancePct": 5.7,
-      "lift": 0.88,
-      "p": 0.69065,
-      "pBinomial": 0.676
+      "chancePct": 5.8,
+      "lift": 0.87,
+      "p": 0.69765,
+      "pBinomial": 0.689
      },
      "hold": {
-      "n": 43,
+      "n": 44,
       "hits": 6,
-      "hitPct": 14.0,
-      "chancePct": 15.5,
-      "lift": 0.9,
-      "p": 0.67966,
-      "pBinomial": 0.674
+      "hitPct": 13.6,
+      "chancePct": 15.3,
+      "lift": 0.89,
+      "p": 0.70715,
+      "pBinomial": 0.685
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "time = price x1 (days = anchor price)",
+     "family": "time = price",
+     "sel": {
+      "n": 18,
+      "hits": 2,
+      "hitPct": 11.1,
+      "chancePct": 13.0,
+      "lift": 0.86,
+      "p": 0.71314,
+      "pBinomial": 0.697
+     },
+     "hold": {
+      "n": 2,
+      "hits": 0,
+      "hitPct": 0.0,
+      "chancePct": 19.9,
+      "lift": 0.0,
+      "p": 1.0,
+      "pBinomial": 1.0
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22525,16 +22525,16 @@
       "n": 23,
       "hits": 3,
       "hitPct": 13.0,
-      "chancePct": 15.5,
-      "lift": 0.84,
-      "p": 0.71864,
-      "pBinomial": 0.713
+      "chancePct": 15.4,
+      "lift": 0.85,
+      "p": 0.72464,
+      "pBinomial": 0.712
      },
      "hold": {
       "n": 4,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 9.9,
+      "chancePct": 11.7,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -22550,40 +22550,17 @@
       "hitPct": 14.7,
       "chancePct": 17.6,
       "lift": 0.84,
-      "p": 0.82059,
-      "pBinomial": 0.804
+      "p": 0.82009,
+      "pBinomial": 0.808
      },
      "hold": {
       "n": 38,
       "hits": 7,
       "hitPct": 18.4,
-      "chancePct": 13.1,
-      "lift": 1.4,
-      "p": 0.22039,
-      "pBinomial": 0.226
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "history analog at 1x time scale",
-     "family": "analog scale",
-     "sel": {
-      "n": 566,
-      "hits": 56,
-      "hitPct": 9.9,
-      "chancePct": 11.8,
-      "lift": 0.84,
-      "p": 0.93953,
-      "pBinomial": 0.936
-     },
-     "hold": {
-      "n": 267,
-      "hits": 31,
-      "hitPct": 11.6,
-      "chancePct": 9.4,
-      "lift": 1.24,
-      "p": 0.11294,
-      "pBinomial": 0.124
+      "chancePct": 13.4,
+      "lift": 1.38,
+      "p": 0.23538,
+      "pBinomial": 0.241
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22603,7 +22580,7 @@
       "n": 4,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 14.1,
+      "chancePct": 16.6,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -22611,25 +22588,48 @@
      "verdict": "TOO FEW CALLS"
     },
     {
+     "tool": "history analog at 1x time scale",
+     "family": "analog scale",
+     "sel": {
+      "n": 569,
+      "hits": 56,
+      "hitPct": 9.8,
+      "chancePct": 11.8,
+      "lift": 0.83,
+      "p": 0.94653,
+      "pBinomial": 0.938
+     },
+     "hold": {
+      "n": 264,
+      "hits": 31,
+      "hitPct": 11.7,
+      "chancePct": 9.7,
+      "lift": 1.21,
+      "p": 0.12944,
+      "pBinomial": 0.151
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
      "tool": "history analog at 2x time scale",
      "family": "analog scale",
      "sel": {
-      "n": 656,
+      "n": 659,
       "hits": 65,
       "hitPct": 9.9,
       "chancePct": 11.9,
       "lift": 0.83,
-      "p": 0.95602,
-      "pBinomial": 0.952
+      "p": 0.96152,
+      "pBinomial": 0.954
      },
      "hold": {
-      "n": 293,
+      "n": 291,
       "hits": 49,
-      "hitPct": 16.7,
-      "chancePct": 10.0,
-      "lift": 1.67,
-      "p": 0.0005,
-      "pBinomial": 0.00027
+      "hitPct": 16.8,
+      "chancePct": 10.3,
+      "lift": 1.63,
+      "p": 0.001,
+      "pBinomial": 0.000443
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22640,19 +22640,19 @@
       "n": 337,
       "hits": 40,
       "hitPct": 11.9,
-      "chancePct": 14.4,
+      "chancePct": 14.5,
       "lift": 0.82,
-      "p": 0.94003,
-      "pBinomial": 0.923
+      "p": 0.93953,
+      "pBinomial": 0.931
      },
      "hold": {
-      "n": 53,
+      "n": 54,
       "hits": 6,
-      "hitPct": 11.3,
-      "chancePct": 8.0,
-      "lift": 1.42,
-      "p": 0.25437,
-      "pBinomial": 0.248
+      "hitPct": 11.1,
+      "chancePct": 8.1,
+      "lift": 1.36,
+      "p": 0.27186,
+      "pBinomial": 0.275
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22663,42 +22663,19 @@
       "n": 20,
       "hits": 3,
       "hitPct": 15.0,
-      "chancePct": 18.8,
+      "chancePct": 18.6,
       "lift": 0.8,
-      "p": 0.77511,
-      "pBinomial": 0.754
+      "p": 0.77111,
+      "pBinomial": 0.749
      },
      "hold": {
-      "n": 3,
+      "n": 4,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 14.4,
+      "chancePct": 12.1,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "Venus opposes its place at the anchor turn",
-     "family": "planet degree",
-     "sel": {
-      "n": 56,
-      "hits": 7,
-      "hitPct": 12.5,
-      "chancePct": 15.9,
-      "lift": 0.79,
-      "p": 0.82059,
-      "pBinomial": 0.806
-     },
-     "hold": {
-      "n": 9,
-      "hits": 1,
-      "hitPct": 11.1,
-      "chancePct": 9.6,
-      "lift": 1.16,
-      "p": 0.5967,
-      "pBinomial": 0.596
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22712,17 +22689,40 @@
       "hitPct": 4.0,
       "chancePct": 5.1,
       "lift": 0.79,
-      "p": 0.77611,
-      "pBinomial": 0.754
+      "p": 0.77111,
+      "pBinomial": 0.752
      },
      "hold": {
-      "n": 43,
+      "n": 44,
       "hits": 4,
-      "hitPct": 9.3,
-      "chancePct": 16.6,
-      "lift": 0.56,
-      "p": 0.95202,
-      "pBinomial": 0.942
+      "hitPct": 9.1,
+      "chancePct": 16.8,
+      "lift": 0.54,
+      "p": 0.95652,
+      "pBinomial": 0.951
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "Venus opposes its place at the anchor turn",
+     "family": "planet degree",
+     "sel": {
+      "n": 56,
+      "hits": 7,
+      "hitPct": 12.5,
+      "chancePct": 16.0,
+      "lift": 0.78,
+      "p": 0.83058,
+      "pBinomial": 0.814
+     },
+     "hold": {
+      "n": 9,
+      "hits": 1,
+      "hitPct": 11.1,
+      "chancePct": 9.4,
+      "lift": 1.18,
+      "p": 0.6032,
+      "pBinomial": 0.588
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22735,14 +22735,14 @@
       "hitPct": 12.0,
       "chancePct": 15.7,
       "lift": 0.77,
-      "p": 0.83058,
-      "pBinomial": 0.816
+      "p": 0.83308,
+      "pBinomial": 0.817
      },
      "hold": {
       "n": 8,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 7.4,
+      "chancePct": 7.5,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -22758,17 +22758,17 @@
       "hitPct": 13.3,
       "chancePct": 17.4,
       "lift": 0.76,
-      "p": 0.91804,
+      "p": 0.90705,
       "pBinomial": 0.892
      },
      "hold": {
       "n": 37,
       "hits": 7,
       "hitPct": 18.9,
-      "chancePct": 13.5,
-      "lift": 1.4,
-      "p": 0.22839,
-      "pBinomial": 0.228
+      "chancePct": 13.6,
+      "lift": 1.39,
+      "p": 0.22239,
+      "pBinomial": 0.23
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22779,44 +22779,21 @@
       "n": 5,
       "hits": 1,
       "hitPct": 20.0,
-      "chancePct": 27.1,
-      "lift": 0.74,
-      "p": 0.8081,
-      "pBinomial": 0.794
+      "chancePct": 28.5,
+      "lift": 0.7,
+      "p": 0.82659,
+      "pBinomial": 0.814
      },
      "hold": {
       "n": 3,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 11.0,
+      "chancePct": 11.3,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
      },
      "verdict": "TOO FEW CALLS"
-    },
-    {
-     "tool": "315 calendar days from a major turn",
-     "family": "time counts",
-     "sel": {
-      "n": 23,
-      "hits": 2,
-      "hitPct": 8.7,
-      "chancePct": 12.3,
-      "lift": 0.7,
-      "p": 0.7916,
-      "pBinomial": 0.795
-     },
-     "hold": {
-      "n": 3,
-      "hits": 0,
-      "hitPct": 0.0,
-      "chancePct": 8.8,
-      "lift": 0.0,
-      "p": 1.0,
-      "pBinomial": 1.0
-     },
-     "verdict": "NOT ABOVE CHANCE"
     },
     {
      "tool": "range squared in time, 2 pt/day",
@@ -22827,63 +22804,40 @@
       "hitPct": 13.6,
       "chancePct": 19.6,
       "lift": 0.7,
-      "p": 0.95002,
-      "pBinomial": 0.944
+      "p": 0.94753,
+      "pBinomial": 0.943
      },
      "hold": {
-      "n": 31,
+      "n": 32,
       "hits": 5,
-      "hitPct": 16.1,
-      "chancePct": 12.0,
-      "lift": 1.35,
-      "p": 0.30985,
-      "pBinomial": 0.311
+      "hitPct": 15.6,
+      "chancePct": 12.1,
+      "lift": 1.3,
+      "p": 0.33383,
+      "pBinomial": 0.341
      },
      "verdict": "NOT ABOVE CHANCE"
     },
     {
-     "tool": "price on Venus's degree (price mod 360)",
-     "family": "planet degree",
+     "tool": "315 calendar days from a major turn",
+     "family": "time counts",
      "sel": {
-      "n": 11,
-      "hits": 1,
-      "hitPct": 9.1,
-      "chancePct": 13.7,
-      "lift": 0.66,
-      "p": 0.82259,
-      "pBinomial": 0.802
+      "n": 23,
+      "hits": 2,
+      "hitPct": 8.7,
+      "chancePct": 12.9,
+      "lift": 0.67,
+      "p": 0.81559,
+      "pBinomial": 0.816
      },
      "hold": {
-      "n": 5,
+      "n": 4,
       "hits": 1,
-      "hitPct": 20.0,
-      "chancePct": 7.7,
-      "lift": 2.61,
-      "p": 0.33233,
-      "pBinomial": 0.329
-     },
-     "verdict": "TOO FEW CALLS"
-    },
-    {
-     "tool": "price squares time, 0.5 pt/day",
-     "family": "price = time",
-     "sel": {
-      "n": 98,
-      "hits": 7,
-      "hitPct": 7.1,
-      "chancePct": 11.0,
-      "lift": 0.65,
-      "p": 0.91704,
-      "pBinomial": 0.922
-     },
-     "hold": {
-      "n": 22,
-      "hits": 0,
-      "hitPct": 0.0,
-      "chancePct": 9.5,
-      "lift": 0.0,
-      "p": 1.0,
-      "pBinomial": 1.0
+      "hitPct": 25.0,
+      "chancePct": 8.5,
+      "lift": 2.93,
+      "p": 0.30735,
+      "pBinomial": 0.3
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22894,15 +22848,61 @@
       "n": 7,
       "hits": 1,
       "hitPct": 14.3,
-      "chancePct": 22.2,
-      "lift": 0.64,
-      "p": 0.84008,
-      "pBinomial": 0.827
+      "chancePct": 21.3,
+      "lift": 0.67,
+      "p": 0.83758,
+      "pBinomial": 0.813
      },
      "hold": {
       "n": 0
      },
      "verdict": "TOO FEW CALLS"
+    },
+    {
+     "tool": "price on Venus's degree (price mod 360)",
+     "family": "planet degree",
+     "sel": {
+      "n": 11,
+      "hits": 1,
+      "hitPct": 9.1,
+      "chancePct": 13.5,
+      "lift": 0.67,
+      "p": 0.81709,
+      "pBinomial": 0.798
+     },
+     "hold": {
+      "n": 5,
+      "hits": 1,
+      "hitPct": 20.0,
+      "chancePct": 8.3,
+      "lift": 2.41,
+      "p": 0.35382,
+      "pBinomial": 0.352
+     },
+     "verdict": "TOO FEW CALLS"
+    },
+    {
+     "tool": "price squares time, 0.5 pt/day",
+     "family": "price = time",
+     "sel": {
+      "n": 98,
+      "hits": 7,
+      "hitPct": 7.1,
+      "chancePct": 10.9,
+      "lift": 0.66,
+      "p": 0.92454,
+      "pBinomial": 0.918
+     },
+     "hold": {
+      "n": 22,
+      "hits": 0,
+      "hitPct": 0.0,
+      "chancePct": 9.2,
+      "lift": 0.0,
+      "p": 1.0,
+      "pBinomial": 1.0
+     },
+     "verdict": "NOT ABOVE CHANCE"
     },
     {
      "tool": "Mercury squares the anchor price's degree",
@@ -22911,19 +22911,19 @@
       "n": 58,
       "hits": 5,
       "hitPct": 8.6,
-      "chancePct": 13.6,
-      "lift": 0.63,
-      "p": 0.92554,
-      "pBinomial": 0.91
+      "chancePct": 13.4,
+      "lift": 0.64,
+      "p": 0.92704,
+      "pBinomial": 0.905
      },
      "hold": {
       "n": 10,
       "hits": 2,
       "hitPct": 20.0,
-      "chancePct": 8.1,
-      "lift": 2.48,
-      "p": 0.17341,
-      "pBinomial": 0.191
+      "chancePct": 8.0,
+      "lift": 2.5,
+      "p": 0.18441,
+      "pBinomial": 0.188
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22934,19 +22934,19 @@
       "n": 57,
       "hits": 5,
       "hitPct": 8.8,
-      "chancePct": 14.3,
-      "lift": 0.61,
-      "p": 0.93403,
-      "pBinomial": 0.924
+      "chancePct": 14.1,
+      "lift": 0.62,
+      "p": 0.93503,
+      "pBinomial": 0.92
      },
      "hold": {
       "n": 8,
       "hits": 2,
       "hitPct": 25.0,
-      "chancePct": 7.4,
-      "lift": 3.37,
-      "p": 0.10895,
-      "pBinomial": 0.114
+      "chancePct": 7.1,
+      "lift": 3.51,
+      "p": 0.11144,
+      "pBinomial": 0.107
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -22960,40 +22960,17 @@
       "hitPct": 3.0,
       "chancePct": 4.9,
       "lift": 0.61,
-      "p": 0.88106,
+      "p": 0.89005,
       "pBinomial": 0.874
      },
      "hold": {
-      "n": 43,
-      "hits": 8,
-      "hitPct": 18.6,
-      "chancePct": 16.3,
-      "lift": 1.14,
-      "p": 0.3928,
-      "pBinomial": 0.399
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "prior swing duration x0.5",
-     "family": "swing ratios",
-     "sel": {
-      "n": 59,
-      "hits": 6,
-      "hitPct": 10.2,
-      "chancePct": 17.5,
-      "lift": 0.58,
-      "p": 0.96852,
-      "pBinomial": 0.96
-     },
-     "hold": {
-      "n": 21,
-      "hits": 3,
-      "hitPct": 14.3,
-      "chancePct": 15.3,
-      "lift": 0.94,
-      "p": 0.65167,
-      "pBinomial": 0.643
+      "n": 44,
+      "hits": 9,
+      "hitPct": 20.5,
+      "chancePct": 16.4,
+      "lift": 1.25,
+      "p": 0.28886,
+      "pBinomial": 0.286
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -23004,19 +22981,42 @@
       "n": 55,
       "hits": 5,
       "hitPct": 9.1,
-      "chancePct": 16.1,
+      "chancePct": 15.9,
       "lift": 0.57,
-      "p": 0.96252,
-      "pBinomial": 0.954
+      "p": 0.96052,
+      "pBinomial": 0.951
      },
      "hold": {
       "n": 8,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 7.6,
+      "chancePct": 7.5,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "prior swing duration x0.5",
+     "family": "swing ratios",
+     "sel": {
+      "n": 59,
+      "hits": 6,
+      "hitPct": 10.2,
+      "chancePct": 17.7,
+      "lift": 0.57,
+      "p": 0.97201,
+      "pBinomial": 0.962
+     },
+     "hold": {
+      "n": 21,
+      "hits": 3,
+      "hitPct": 14.3,
+      "chancePct": 15.6,
+      "lift": 0.92,
+      "p": 0.64818,
+      "pBinomial": 0.657
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -23029,17 +23029,17 @@
       "hitPct": 8.0,
       "chancePct": 14.2,
       "lift": 0.56,
-      "p": 0.94153,
+      "p": 0.93503,
       "pBinomial": 0.939
      },
      "hold": {
-      "n": 11,
-      "hits": 2,
-      "hitPct": 18.2,
-      "chancePct": 11.5,
-      "lift": 1.58,
-      "p": 0.36732,
-      "pBinomial": 0.366
+      "n": 12,
+      "hits": 3,
+      "hitPct": 25.0,
+      "chancePct": 11.0,
+      "lift": 2.27,
+      "p": 0.13643,
+      "pBinomial": 0.138
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -23052,17 +23052,17 @@
       "hitPct": 10.0,
       "chancePct": 18.3,
       "lift": 0.55,
-      "p": 0.91254,
+      "p": 0.90705,
       "pBinomial": 0.904
      },
      "hold": {
       "n": 3,
       "hits": 1,
       "hitPct": 33.3,
-      "chancePct": 12.2,
-      "lift": 2.72,
-      "p": 0.32134,
-      "pBinomial": 0.324
+      "chancePct": 11.5,
+      "lift": 2.91,
+      "p": 0.31434,
+      "pBinomial": 0.306
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -23075,7 +23075,7 @@
       "hitPct": 9.1,
       "chancePct": 16.8,
       "lift": 0.54,
-      "p": 0.98051,
+      "p": 0.97601,
       "pBinomial": 0.975
      },
      "hold": {
@@ -23083,9 +23083,9 @@
       "hits": 3,
       "hitPct": 12.5,
       "chancePct": 15.9,
-      "lift": 0.79,
-      "p": 0.75512,
-      "pBinomial": 0.757
+      "lift": 0.78,
+      "p": 0.75262,
+      "pBinomial": 0.76
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -23096,42 +23096,19 @@
       "n": 22,
       "hits": 2,
       "hitPct": 9.1,
-      "chancePct": 17.6,
-      "lift": 0.52,
-      "p": 0.92454,
-      "pBinomial": 0.92
+      "chancePct": 17.2,
+      "lift": 0.53,
+      "p": 0.92054,
+      "pBinomial": 0.913
      },
      "hold": {
       "n": 4,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 11.0,
+      "chancePct": 11.4,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
-     },
-     "verdict": "NOT ABOVE CHANCE"
-    },
-    {
-     "tool": "price on Sun's degree (price mod 360)",
-     "family": "planet degree",
-     "sel": {
-      "n": 18,
-      "hits": 1,
-      "hitPct": 5.6,
-      "chancePct": 10.9,
-      "lift": 0.51,
-      "p": 0.88156,
-      "pBinomial": 0.876
-     },
-     "hold": {
-      "n": 12,
-      "hits": 1,
-      "hitPct": 8.3,
-      "chancePct": 8.6,
-      "lift": 0.97,
-      "p": 0.67616,
-      "pBinomial": 0.661
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -23142,19 +23119,42 @@
       "n": 17,
       "hits": 1,
       "hitPct": 5.9,
-      "chancePct": 11.8,
-      "lift": 0.5,
-      "p": 0.88706,
-      "pBinomial": 0.881
+      "chancePct": 11.2,
+      "lift": 0.53,
+      "p": 0.87656,
+      "pBinomial": 0.867
      },
      "hold": {
-      "n": 14,
-      "hits": 2,
-      "hitPct": 14.3,
-      "chancePct": 10.7,
-      "lift": 1.34,
-      "p": 0.44728,
-      "pBinomial": 0.45
+      "n": 15,
+      "hits": 3,
+      "hitPct": 20.0,
+      "chancePct": 10.9,
+      "lift": 1.83,
+      "p": 0.2074,
+      "pBinomial": 0.221
+     },
+     "verdict": "NOT ABOVE CHANCE"
+    },
+    {
+     "tool": "price on Sun's degree (price mod 360)",
+     "family": "planet degree",
+     "sel": {
+      "n": 18,
+      "hits": 1,
+      "hitPct": 5.6,
+      "chancePct": 11.0,
+      "lift": 0.51,
+      "p": 0.88706,
+      "pBinomial": 0.877
+     },
+     "hold": {
+      "n": 12,
+      "hits": 1,
+      "hitPct": 8.3,
+      "chancePct": 8.5,
+      "lift": 0.98,
+      "p": 0.66117,
+      "pBinomial": 0.657
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -23165,19 +23165,19 @@
       "n": 34,
       "hits": 2,
       "hitPct": 5.9,
-      "chancePct": 14.5,
+      "chancePct": 14.7,
       "lift": 0.4,
-      "p": 0.97501,
-      "pBinomial": 0.968
+      "p": 0.96852,
+      "pBinomial": 0.969
      },
      "hold": {
       "n": 6,
       "hits": 1,
       "hitPct": 16.7,
-      "chancePct": 10.5,
-      "lift": 1.58,
-      "p": 0.50675,
-      "pBinomial": 0.487
+      "chancePct": 10.8,
+      "lift": 1.54,
+      "p": 0.51724,
+      "pBinomial": 0.496
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -23188,19 +23188,19 @@
       "n": 23,
       "hits": 1,
       "hitPct": 4.3,
-      "chancePct": 12.1,
-      "lift": 0.36,
-      "p": 0.94953,
-      "pBinomial": 0.949
+      "chancePct": 12.6,
+      "lift": 0.34,
+      "p": 0.95352,
+      "pBinomial": 0.955
      },
      "hold": {
-      "n": 3,
+      "n": 4,
       "hits": 1,
-      "hitPct": 33.3,
-      "chancePct": 7.1,
-      "lift": 4.72,
-      "p": 0.2059,
-      "pBinomial": 0.197
+      "hitPct": 25.0,
+      "chancePct": 7.8,
+      "lift": 3.21,
+      "p": 0.28336,
+      "pBinomial": 0.277
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -23211,19 +23211,19 @@
       "n": 14,
       "hits": 1,
       "hitPct": 7.1,
-      "chancePct": 23.0,
-      "lift": 0.31,
-      "p": 0.97851,
-      "pBinomial": 0.974
+      "chancePct": 22.5,
+      "lift": 0.32,
+      "p": 0.98051,
+      "pBinomial": 0.972
      },
      "hold": {
       "n": 1,
       "hits": 1,
       "hitPct": 100.0,
-      "chancePct": 28.5,
-      "lift": 3.51,
-      "p": 0.28536,
-      "pBinomial": 0.285
+      "chancePct": 29.4,
+      "lift": 3.4,
+      "p": 0.29485,
+      "pBinomial": 0.294
      },
      "verdict": "TOO FEW CALLS"
     },
@@ -23234,19 +23234,19 @@
       "n": 21,
       "hits": 1,
       "hitPct": 4.8,
-      "chancePct": 17.1,
+      "chancePct": 16.9,
       "lift": 0.28,
-      "p": 0.98851,
-      "pBinomial": 0.98
+      "p": 0.98601,
+      "pBinomial": 0.979
      },
      "hold": {
       "n": 4,
       "hits": 1,
       "hitPct": 25.0,
       "chancePct": 9.5,
-      "lift": 2.62,
-      "p": 0.33583,
-      "pBinomial": 0.33
+      "lift": 2.64,
+      "p": 0.33933,
+      "pBinomial": 0.328
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -23266,10 +23266,10 @@
       "n": 4,
       "hits": 2,
       "hitPct": 50.0,
-      "chancePct": 10.6,
-      "lift": 4.73,
-      "p": 0.03748,
-      "pBinomial": 0.058
+      "chancePct": 13.0,
+      "lift": 3.85,
+      "p": 0.06897,
+      "pBinomial": 0.0845
      },
      "verdict": "NOT ABOVE CHANCE"
     },
@@ -23280,7 +23280,7 @@
       "n": 23,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 11.1,
+      "chancePct": 11.0,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -23289,7 +23289,7 @@
       "n": 4,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 6.5,
+      "chancePct": 5.9,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -23303,16 +23303,16 @@
       "n": 13,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 6.1,
+      "chancePct": 6.2,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
      },
      "hold": {
-      "n": 9,
+      "n": 10,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 9.2,
+      "chancePct": 8.7,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -23329,10 +23329,10 @@
       "n": 7,
       "hits": 2,
       "hitPct": 28.6,
-      "chancePct": 16.5,
-      "lift": 1.73,
-      "p": 0.33633,
-      "pBinomial": 0.325
+      "chancePct": 17.6,
+      "lift": 1.63,
+      "p": 0.36432,
+      "pBinomial": 0.356
      },
      "verdict": "TOO FEW CALLS"
     },
@@ -23343,7 +23343,7 @@
       "n": 7,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 10.5,
+      "chancePct": 10.7,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -23352,10 +23352,10 @@
       "n": 2,
       "hits": 1,
       "hitPct": 50.0,
-      "chancePct": 4.9,
-      "lift": 10.26,
-      "p": 0.09795,
-      "pBinomial": 0.0951
+      "chancePct": 4.8,
+      "lift": 10.47,
+      "p": 0.09595,
+      "pBinomial": 0.0932
      },
      "verdict": "TOO FEW CALLS"
     },
@@ -23366,7 +23366,7 @@
       "n": 1,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 5.0,
+      "chancePct": 4.8,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -23375,7 +23375,7 @@
       "n": 1,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 3.9,
+      "chancePct": 4.5,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -23389,7 +23389,7 @@
       "n": 13,
       "hits": 0,
       "hitPct": 0.0,
-      "chancePct": 11.8,
+      "chancePct": 11.7,
       "lift": 0.0,
       "p": 1.0,
       "pBinomial": 1.0
@@ -23398,10 +23398,10 @@
       "n": 7,
       "hits": 1,
       "hitPct": 14.3,
-      "chancePct": 11.9,
-      "lift": 1.2,
-      "p": 0.6032,
-      "pBinomial": 0.589
+      "chancePct": 12.9,
+      "lift": 1.11,
+      "p": 0.63268,
+      "pBinomial": 0.618
      },
      "verdict": "TOO FEW CALLS"
     }
@@ -23416,8 +23416,8 @@
   "META": {
    "history": {
     "from": "2012-05-18",
-    "to": "2026-12-23",
-    "sessions": 3671
+    "to": "2026-12-31",
+    "sessions": 3676
    },
    "swingThresholdPct": 10.0,
    "majorThresholdPct": 25.0,
