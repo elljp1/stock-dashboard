@@ -61,7 +61,19 @@ for t, D in d.items():
             m = re.search(r"already set .*?(\d{2})/(\d{2})", cell["date"])
             if m:
                 mo_, dy = int(m.group(1)), int(m.group(2))
-                if (mo_, dy) > (today.month, today.day) and k != "yearly":
+                # The label carries no year, so pick whichever nearby calendar
+                # year puts this month/day closest to today - otherwise a
+                # December date reads as "future" once the clock rolls into
+                # January (12 > 1), and January dates would wrongly look past
+                # once the clock is still in December of the prior year.
+                candidates = []
+                for yr in (today.year - 1, today.year, today.year + 1):
+                    try:
+                        candidates.append(date(yr, mo_, dy))
+                    except ValueError:
+                        continue
+                nearest = min(candidates, key=lambda c: abs((c - today).days))
+                if nearest > today and k != "yearly":
                     fails.append(f"{t}: {k} {side} says 'already set' with future date {cell['date']}")
 
 
